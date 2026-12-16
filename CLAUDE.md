@@ -16,9 +16,9 @@ over-engineer, and cut scope before quality.
 - React Router (client-side routing)
 - Zustand for app state, persisted to localStorage (session, favourites, compare, recently viewed)
 - Static JSON dataset at `src/data/properties.json`, filtered client-side
-- One Netlify Function (`netlify/functions/assistant.ts`) for the AI assistant
-- Hosting: Netlify. `public/_redirects` contains `/* /index.html 200`
-- Secrets: `ANTHROPIC_API_KEY` only in Netlify env vars and a git-ignored `.env`. Never in front-end code.
+- No backend and no paid APIs. The AI assistant is a rule-based natural-language parser that runs in the browser
+- Hosting: Netlify (static). `public/_redirects` contains `/* /index.html 200`
+- No secrets or API keys anywhere in the project
 
 ## Product principles
 - The user is a sophisticated investor. They screen by numbers first: yield, net income, price, tenure.
@@ -126,17 +126,27 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
   never lose the other active filters unless they no longer apply.
 
 ## AI assistant
-- The LLM turns a user question into a structured filter object (region, country, assetClass,
-  min/max price, min/max yield, tenure, min income, size, sort, intent: search | compare).
-  It does not invent properties and does not answer from memory.
-- The Netlify Function calls the model, validates the JSON, and returns it. The filter
-  is applied in the browser by the same pure functions used by the filter UI.
-- Filtering logic lives only in `src/lib/filters.ts`. The filter UI and the assistant both use it.
-  Do not duplicate it.
-- A rule-based fallback parser (`src/lib/fallbackParser.ts`) handles the example queries
-  if the API fails or times out, so the demo never breaks.
-- Model: Claude Haiku 5.5 in the app. Move to Sonnet 5.5 only if it misreads the brief's example queries.
-- The assistant must show what it understood (filter chips) so the user can correct it.
+- The assistant is a rule-based proof of concept, not a live LLM. There is no paid API and no
+  backend. Be honest about this in the UI copy and in the tech note: it simulates conversational
+  search against the sample dataset.
+- `src/lib/queryParser.ts` turns a user question into a structured filter object (region, country,
+  city, assetClass, min/max price, min/max yield, tenure include/exclude, min income, size,
+  sort, limit, intent: search | compare). It never invents properties.
+- The parser must handle: synonyms (logistics / warehouse / industrial; hotel / hospitality),
+  region, country and city names, number formats ("€50m", "AED 500 million", "$1.2bn", "6.5%"),
+  comparators (above, over, below, under, at least, between X and Y), exclusions ("excluding
+  leasehold", "freehold only"), ranking ("three highest-yielding", "top 5 by income"), and
+  "compare" requests.
+- The parser's output is the same filter object the filter UI uses. The filter is applied by the
+  pure functions in `src/lib/filters.ts`. Filtering logic lives only there. Do not duplicate it.
+- The parser is designed behind a single function `parseQuery(text): ParsedQuery`. This is the
+  seam where a real LLM call could replace it later without touching the UI.
+- The assistant must show what it understood as filter chips so the user can correct it, and
+  must reply with a short sentence ("Showing 6 freehold logistics assets in Europe with yield
+  above 6%").
+- If it cannot parse a query, it says so plainly, keeps any parts it did understand, and offers
+  3 example queries. It must never fail silently or return a random result.
+- Unit-test the parser with the four example queries below plus at least 15 variations.
 - Example queries that must work:
   - "Show me all logistics assets in Europe yielding above 6.5%."
   - "What hotels are available in the Middle East below AED 500 million?"
@@ -169,8 +179,9 @@ I am new to React and must be able to explain every part of this code in a live 
 - `npm run dev` start locally
 - `npm run build` production build
 - `npm run lint` lint
-- `netlify dev` run with the Netlify Function locally (needs `.env`)
+- `npm test` run the parser and filter unit tests
 
 ## Not building (document in the tech note)
 Production authentication, real IM/NDA signing, back-office admin, real payments,
-real-time data, multi-user accounts. Login uses demo credentials only.
+real-time data, multi-user accounts, and a live LLM-powered assistant (the assistant is
+rule-based; a real LLM would plug in behind `parseQuery`). Login uses demo credentials only.
