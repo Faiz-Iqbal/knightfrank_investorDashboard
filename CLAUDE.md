@@ -175,6 +175,18 @@ I am new to React and must be able to explain every part of this code in a live 
 - If something fails twice, stop and explain the root cause rather than trying a third patch.
 - If a requirement is ambiguous, ask one short question instead of guessing.
 
+## Deployment (Netlify, static site)
+- The app deploys as a static Vite site on Netlify from the repo root. Build command
+  `npm run build`, publish directory `dist`.
+- Include `public/_redirects` with `/* /index.html 200` so deep links and refreshes work.
+- Include an `.nvmrc` (and, if needed, a `netlify.toml`) that pins the same Node major version
+  used locally, so Netlify builds match.
+- Use lowercase, hyphenated filenames for images, data and assets. macOS ignores filename
+  case but Netlify's Linux build does not, so mismatched case breaks the live site.
+- Never commit `node_modules`, `dist` or `.env`. Keep the default Vite `.gitignore`.
+- The repo already contains `CLAUDE.md`, `docs/` and `public/brand/`. When scaffolding, never
+  overwrite or delete existing files; merge into the existing folders.
+
 ## Commands
 - `npm run dev` start locally
 - `npm run build` production build
