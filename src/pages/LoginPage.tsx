@@ -44,16 +44,13 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      {/* Image placeholder: hidden on small screens */}
-      <div
-        aria-hidden="true"
-        className="hidden items-center justify-center bg-kf-green text-sm text-white/60 lg:flex"
-      >
-        Image Placeholder
+      {/* Cover photo: decorative (the page has its own text), so empty alt. Hidden on small screens. */}
+      <div className="relative hidden bg-kf-green lg:block">
+        <img src="/images/login-cover.webp" alt="" className="absolute inset-0 size-full object-cover" />
       </div>
 
       <main className="flex flex-col justify-between gap-12 px-6 py-8 sm:px-12 lg:px-20">
-        <Logo />
+        <Logo className="h-8 self-start" />
 
         <section className="w-full max-w-md self-center">
           <h1 className="mb-8 font-serif text-5xl">Login</h1>

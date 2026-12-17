@@ -1,18 +1,21 @@
 import { cn } from '@/lib/utils'
 
 interface Props {
-  /** white on dark green, red on white, black where red does not suit. */
-  variant?: 'red' | 'white' | 'black'
+  /** white on the dark green header, red on white. */
+  variant?: 'red' | 'white'
   className?: string
 }
 
-const colours = { red: 'text-kf-red', white: 'text-white', black: 'text-black' }
+// The only place that knows the logo files. Never recolour or redraw them.
+// Size it by height only, so the file's own shape sets the width.
+// Clear space (CLAUDE.md): keep at least 2/3 of the logo's height free on every side.
+const logos = {
+  red: { src: '/brand/knight-frank-logo-red.svg', width: 158, height: 65 },
+  white: { src: '/brand/knight-frank-logo-white.png', width: 1331, height: 496 },
+}
 
-// TODO: replace with official logo. Swap the real files from public/brand/ in here only.
 export function Logo({ variant = 'red', className }: Props) {
-  return (
-    <span className={cn('text-2xl font-semibold tracking-tight leading-none', colours[variant], className)}>
-      Knight Frank
-    </span>
-  )
+  const { src, width, height } = logos[variant]
+  // width and height reserve the right shape before the file loads; CSS sets the real size.
+  return <img src={src} width={width} height={height} alt="Knight Frank" className={cn('h-7 w-auto', className)} />
 }

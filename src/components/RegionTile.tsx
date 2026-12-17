@@ -1,20 +1,33 @@
 import { ArrowRight } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { ImagePlaceholder } from '@/components/ImagePlaceholder'
+import { getRegionBySlug } from '@/data/regions'
 import { formatYield } from '@/lib/format'
 import type { RegionStats } from '@/lib/regionStats'
 
 export function RegionTile({ stats }: { stats: RegionStats }) {
   const { region, slug, count, minYield, maxYield } = stats
+  const image = getRegionBySlug(slug)?.image
+  const [imageFailed, setImageFailed] = useState(false)
   return (
     <Link
       to={`/region/${slug}`}
       className="group @container flex flex-col border border-border bg-white transition-colors hover:border-kf-green"
     >
       {/* Fixed 3:2 on smaller screens; on desktop it fills whatever height the row gives it.
-          A future photo goes here as <img className="absolute inset-0 size-full object-cover" /> */}
+          The photo is absolutely positioned so it can never make the row taller. */}
       <div className="relative aspect-[3/2] w-full overflow-hidden fit:aspect-auto fit:min-h-0 fit:flex-1">
-        <ImagePlaceholder label="Region Image" className="absolute inset-0" />
+        {image && !imageFailed ? (
+          <img
+            src={image}
+            alt={region}
+            onError={() => setImageFailed(true)}
+            className="absolute inset-0 size-full object-cover"
+          />
+        ) : (
+          <ImagePlaceholder label="Region Image" className="absolute inset-0" />
+        )}
       </div>
       <div className="flex flex-col gap-3 px-5 pb-[22px] pt-5">
         <div className="flex items-center justify-between gap-3">

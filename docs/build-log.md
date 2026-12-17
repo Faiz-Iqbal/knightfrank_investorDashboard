@@ -46,3 +46,8 @@ Entry format:
 - Built: a small `IconLabel` component (icon plus label that becomes screen-reader-only below 640px); icons on the header Regions, Favourites and Account controls and the Log Out menu item, with 44px touch targets and `title` tooltips on mobile; white focus outlines on the green header (the default green one was invisible there); login spinner set to the same line weight. Checked in Chrome at five window sizes, including the accessibility tree and keyboard focus.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-17: Brand logo, favicon and photography
+- Built: real logos (red SVG on the login page, white PNG on the green header) in `Logo.tsx`, sized by height only; favicon and page title; login cover photo; region photos on the gateway tiles with the placeholder as fallback if a file fails to load; 8 region photos resized with `sips` to 1200px wide (144 to 385 KB each, from 0.9 to 4 MB); a test that every region has an image file with exact filename case; `docs/image-credits.md`. Fixed a stretched login logo found in the Chrome check. Checked at five window sizes.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

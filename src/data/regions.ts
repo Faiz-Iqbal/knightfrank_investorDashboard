@@ -3,10 +3,12 @@ import type { Region } from '@/types/property'
 export interface RegionInfo {
   name: Region
   slug: string
+  /** Photo in public/images/regions. Optional: the tile shows a placeholder without it. */
+  image?: string
 }
 
 // Order here is the order of the tiles on the gateway page.
-export const REGIONS: RegionInfo[] = [
+const REGION_NAMES: { name: Region; slug: string }[] = [
   { name: 'Asia', slug: 'asia' },
   { name: 'Australia', slug: 'australia' },
   { name: 'Europe', slug: 'europe' },
@@ -16,6 +18,9 @@ export const REGIONS: RegionInfo[] = [
   { name: 'Middle East', slug: 'middle-east' },
   { name: 'Rest of the World', slug: 'rest-of-the-world' },
 ]
+
+// Each photo is named after its slug: /images/regions/<slug>.jpg
+export const REGIONS: RegionInfo[] = REGION_NAMES.map((r) => ({ ...r, image: `/images/regions/${r.slug}.jpg` }))
 
 export function getRegionBySlug(slug: string | undefined): RegionInfo | undefined {
   return REGIONS.find((r) => r.slug === slug)
