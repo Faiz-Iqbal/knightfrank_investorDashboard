@@ -51,3 +51,8 @@ Entry format:
 - Built: real logos (red SVG on the login page, white PNG on the green header) in `Logo.tsx`, sized by height only; favicon and page title; login cover photo; region photos on the gateway tiles with the placeholder as fallback if a file fails to load; 8 region photos resized with `sips` to 1200px wide (144 to 385 KB each, from 0.9 to 4 MB); a test that every region has an image file with exact filename case; `docs/image-credits.md`. Fixed a stretched login logo found in the Chrome check. Checked at five window sizes.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-17: Login cover banner on small screens
+- Built: the login cover photo now shows as a flat banner above the logo and form below 1024px (160px tall on phones, 220px from 640px), and stays the left half of the page from 1024px up. It is one image element, so it is fetched once at every size. Checked in Chrome at six window sizes, including the wrong-password error at 390px.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

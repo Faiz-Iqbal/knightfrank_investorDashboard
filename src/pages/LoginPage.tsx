@@ -43,9 +43,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      {/* Cover photo: decorative (the page has its own text), so empty alt. Hidden on small screens. */}
-      <div className="relative hidden bg-kf-green lg:block">
+    <div className="grid min-h-screen grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1">
+      {/* Cover photo: decorative (the page has its own text), so empty alt. One image, two shapes:
+          a banner above the form below lg, and the left half of the page from lg up. */}
+      <div className="relative h-40 bg-kf-green sm:h-[220px] lg:h-auto">
         <img src="/images/login-cover.webp" alt="" className="absolute inset-0 size-full object-cover" />
       </div>
 
