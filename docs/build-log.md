@@ -41,3 +41,8 @@ Entry format:
 - Built: 48 real UK listings from a Knight Frank brochure (October 2024) with photos, replacing the 6 fictional UK records (78 properties in total; the other 30 are unchanged and fictional); nullable figures plus new fields such as `priceType`, `incomeBasis` and `source`; the generator merges both sets and adds fictional advisors; `summarise` skips missing figures; tests split into fictional and real rules (27 in total); CLAUDE.md, `readme.md` and the footer wording corrected. Gateway rechecked in Chrome at five window sizes.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-17: Header and button icons
+- Built: a small `IconLabel` component (icon plus label that becomes screen-reader-only below 640px); icons on the header Regions, Favourites and Account controls and the Log Out menu item, with 44px touch targets and `title` tooltips on mobile; white focus outlines on the green header (the default green one was invisible there); login spinner set to the same line weight. Checked in Chrome at five window sizes, including the accessibility tree and keyboard focus.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

@@ -99,7 +99,7 @@ export default function LoginPage() {
 
             <div className="flex items-center justify-between gap-4">
               <Button type="submit" disabled={loading}>
-                {loading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+                {loading && <Loader2 className="size-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />}
                 {loading ? 'Signing In' : 'Login'}
               </Button>
               <button
