@@ -1,0 +1,9 @@
+{
+  "note": "Fixed, illustrative rates for the prototype. USD per one unit of currency.",
+  "asOf": "2026-12-17",
+  "usdPerUnit": {
+    "USD": 1, "EUR": 1.08, "GBP": 1.27, "AUD": 0.65, "CAD": 0.73, "SGD": 0.74,
+    "JPY": 0.0067, "INR": 0.012, "THB": 0.028, "AED": 0.2723, "SAR": 0.2666,
+    "ZAR": 0.054, "KES": 0.0077, "MAD": 0.1, "BRL": 0.18, "MXN": 0.055
+  }
+}

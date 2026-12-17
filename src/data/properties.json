@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "as-001",
+    "name": "Jurong Logistics Hub",
+    "region": "Asia",
+    "country": "Singapore",
+    "city": "Singapore",
+    "coordinates": {
+      "lat": 1.3329,
+      "lng": 103.7436
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Logistics",
+    "sizeSqm": 46000,
+    "netIncome": 12000000,
+    "yieldPct": 5.4,
+    "askingPrice": 222000000,
+    "currency": "SGD",
+    "askingPriceUSD": 164280000,
+    "tenure": "Leasehold",
+    "leaseYearsRemaining": 30,
+    "occupancyPct": 98,
+    "waultYears": 6.2,
+    "summary": "Modern multi-tenant logistics hub close to the western port gateway.",
+    "highlights": [
+      "Ramp-up access to every level",
+      "Tenants include regional 3PL operators"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Hiroshi Aoki",
+      "title": "Partner, Capital Markets",
+      "phone": "+81 3 5555 0142",
+      "email": "hiroshi.aoki@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "as-002",
+    "name": "Shibuya Terrace Offices",
+    "region": "Asia",
+    "country": "Japan",
+    "city": "Tokyo",
+    "coordinates": {
+      "lat": 35.6595,
+      "lng": 139.7005
+    },
+    "assetClass": "Offices",
+    "subType": "Grade A Office",
+    "sizeSqm": 14500,
+    "netIncome": 1500000000,
+    "yieldPct": 4.2,
+    "askingPrice": 35700000000,
+    "currency": "JPY",
+    "askingPriceUSD": 239190000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 96,
+    "waultYears": 4.8,
+    "summary": "Prime office building in a leading technology and creative district.",
+    "highlights": [
+      "Five minutes from the main station",
+      "Seismic upgrade completed in 2022"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Mei Lin Tan",
+      "title": "Partner, Capital Markets",
+      "phone": "+65 6555 0141",
+      "email": "mei.lin tan@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "as-003",
+    "name": "Navi Mumbai Data Campus",
+    "region": "Asia",
+    "country": "India",
+    "city": "Mumbai",
+    "coordinates": {
+      "lat": 19.033,
+      "lng": 73.0297
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Data Centre",
+    "sizeSqm": 21000,
+    "netIncome": 1000000000,
+    "yieldPct": 7.9,
+    "askingPrice": 12700000000,
+    "currency": "INR",
+    "askingPriceUSD": 152400000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 9.5,
+    "summary": "Operational data centre campus let to two hyperscale tenants.",
+    "highlights": [
+      "Dual power substations",
+      "Land available for phase two"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Hiroshi Aoki",
+      "title": "Partner, Capital Markets",
+      "phone": "+81 3 5555 0142",
+      "email": "hiroshi.aoki@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "as-004",
+    "name": "Sukhumvit Boutique Hotel",
+    "region": "Asia",
+    "country": "Thailand",
+    "city": "Bangkok",
+    "coordinates": {
+      "lat": 13.7367,
+      "lng": 100.5601
+    },
+    "assetClass": "Hotels",
+    "subType": "Boutique Hotel",
+    "sizeSqm": 9200,
+    "netIncome": 310000000,
+    "yieldPct": 6.5,
+    "askingPrice": 4770000000,
+    "currency": "THB",
+    "askingPriceUSD": 133560000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 81,
+    "waultYears": null,
+    "summary": "Upper-upscale hotel with 210 rooms, operated under a long management agreement.",
+    "highlights": [
+      "Walking distance to the metro",
+      "Rooftop bar and conference floor"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Mei Lin Tan",
+      "title": "Partner, Capital Markets",
+      "phone": "+65 6555 0141",
+      "email": "mei.lin tan@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "au-001",
+    "name": "Harbourside Offices",
+    "region": "Australia",
+    "country": "Australia",
+    "city": "Sydney",
+    "coordinates": {
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "assetClass": "Offices",
+    "subType": "Premium Office",
+    "sizeSqm": 18200,
+    "netIncome": 21500000,
+    "yieldPct": 4.8,
+    "askingPrice": 448000000,
+    "currency": "AUD",
+    "askingPriceUSD": 291200000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 94,
+    "waultYears": 5.1,
+    "summary": "Premium waterfront office tower with a strong government and finance tenant base.",
+    "highlights": [
+      "Harbour views from level 6 upwards",
+      "6 Star Green Star rating"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Daniel Pryce",
+      "title": "Partner, Capital Markets",
+      "phone": "+61 3 5550 0143",
+      "email": "daniel.pryce@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "au-002",
+    "name": "Tullamarine Logistics Estate",
+    "region": "Australia",
+    "country": "Australia",
+    "city": "Melbourne",
+    "coordinates": {
+      "lat": -37.7,
+      "lng": 144.8667
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Logistics",
+    "sizeSqm": 72000,
+    "netIncome": 16400000,
+    "yieldPct": 7.2,
+    "askingPrice": 228000000,
+    "currency": "AUD",
+    "askingPriceUSD": 148200000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 7.4,
+    "summary": "Four-building estate next to the airport and the Calder Freeway.",
+    "highlights": [
+      "Annual rent reviews at 3.5%",
+      "Rooftop solar on all buildings"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Olivia Hart",
+      "title": "Partner, Capital Markets",
+      "phone": "+61 2 5550 0187",
+      "email": "olivia.hart@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "au-003",
+    "name": "Fortitude Valley Retail Centre",
+    "region": "Australia",
+    "country": "Australia",
+    "city": "Brisbane",
+    "coordinates": {
+      "lat": -27.4575,
+      "lng": 153.0355
+    },
+    "assetClass": "Retail",
+    "subType": "Neighbourhood Centre",
+    "sizeSqm": 19800,
+    "netIncome": 9200000,
+    "yieldPct": 5.9,
+    "askingPrice": 156000000,
+    "currency": "AUD",
+    "askingPriceUSD": 101400000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 97,
+    "waultYears": 4.3,
+    "summary": "Supermarket-anchored centre in an established inner-city neighbourhood.",
+    "highlights": [
+      "Major supermarket tenant to 2032",
+      "Growing residential catchment"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Daniel Pryce",
+      "title": "Partner, Capital Markets",
+      "phone": "+61 3 5550 0143",
+      "email": "daniel.pryce@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "eu-001",
+    "name": "Vistula Data Centre",
+    "region": "Europe",
+    "country": "Poland",
+    "city": "Warsaw",
+    "coordinates": {
+      "lat": 52.2297,
+      "lng": 21.0122
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Data Centre",
+    "sizeSqm": 11000,
+    "netIncome": 8200000,
+    "yieldPct": 7.2,
+    "askingPrice": 114000000,
+    "currency": "EUR",
+    "askingPriceUSD": 123120000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 8.6,
+    "summary": "Purpose-built colocation facility let to a pan-European cloud provider.",
+    "highlights": [
+      "Two independent power feeds",
+      "Expansion capacity of 6 MW"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Lukas Brandt",
+      "title": "Partner, Capital Markets",
+      "phone": "+49 40 5550 0194",
+      "email": "lukas.brandt@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "eu-002",
+    "name": "Rhine Gateway Logistics Park",
+    "region": "Europe",
+    "country": "Netherlands",
+    "city": "Venlo",
+    "coordinates": {
+      "lat": 51.3704,
+      "lng": 6.1724
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Logistics",
+    "sizeSqm": 58000,
+    "netIncome": 6150000,
+    "yieldPct": 6.6,
+    "askingPrice": 93200000,
+    "currency": "EUR",
+    "askingPriceUSD": 100656000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 6.8,
+    "summary": "Cross-border distribution park on the Dutch and German border.",
+    "highlights": [
+      "Rail connection on site",
+      "Let to four international retailers"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Katarzyna Nowak",
+      "title": "Partner, Capital Markets",
+      "phone": "+48 22 555 0176",
+      "email": "katarzyna.nowak@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "eu-003",
+    "name": "Scheldt Port Distribution Centre",
+    "region": "Europe",
+    "country": "Belgium",
+    "city": "Antwerp",
+    "coordinates": {
+      "lat": 51.2194,
+      "lng": 4.4025
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Logistics",
+    "sizeSqm": 49000,
+    "netIncome": 7500000,
+    "yieldPct": 8.1,
+    "askingPrice": 92600000,
+    "currency": "EUR",
+    "askingPriceUSD": 100008000,
+    "tenure": "Leasehold",
+    "leaseYearsRemaining": 45,
+    "occupancyPct": 100,
+    "waultYears": 5.4,
+    "summary": "Port-side distribution centre held on a long concession from the port authority.",
+    "highlights": [
+      "Direct quay access",
+      "Index-linked rents"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Lukas Brandt",
+      "title": "Partner, Capital Markets",
+      "phone": "+49 40 5550 0194",
+      "email": "lukas.brandt@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "eu-004",
+    "name": "Rhône Retail Park",
+    "region": "Europe",
+    "country": "France",
+    "city": "Lyon",
+    "coordinates": {
+      "lat": 45.764,
+      "lng": 4.8357
+    },
+    "assetClass": "Retail",
+    "subType": "Retail Park",
+    "sizeSqm": 24000,
+    "netIncome": 5200000,
+    "yieldPct": 6.2,
+    "askingPrice": 83900000,
+    "currency": "EUR",
+    "askingPriceUSD": 90612000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 95,
+    "waultYears": 4.9,
+    "summary": "Open-air retail park with food, homeware and leisure tenants.",
+    "highlights": [
+      "Free parking for 1,100 cars",
+      "Low rents relative to the catchment"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Katarzyna Nowak",
+      "title": "Partner, Capital Markets",
+      "phone": "+48 22 555 0176",
+      "email": "katarzyna.nowak@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "eu-005",
+    "name": "Prado Boutique Hotel",
+    "region": "Europe",
+    "country": "Spain",
+    "city": "Madrid",
+    "coordinates": {
+      "lat": 40.4138,
+      "lng": -3.6921
+    },
+    "assetClass": "Hotels",
+    "subType": "Boutique Hotel",
+    "sizeSqm": 9800,
+    "netIncome": 6400000,
+    "yieldPct": 6,
+    "askingPrice": 107000000,
+    "currency": "EUR",
+    "askingPriceUSD": 115560000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 84,
+    "waultYears": null,
+    "summary": "Five-star hotel with 140 rooms in a restored nineteenth-century building.",
+    "highlights": [
+      "Opposite the Prado Museum",
+      "Refurbished in 2023"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Lukas Brandt",
+      "title": "Partner, Capital Markets",
+      "phone": "+49 40 5550 0194",
+      "email": "lukas.brandt@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "eu-006",
+    "name": "Navigli Offices",
+    "region": "Europe",
+    "country": "Italy",
+    "city": "Milan",
+    "coordinates": {
+      "lat": 45.4524,
+      "lng": 9.1781
+    },
+    "assetClass": "Offices",
+    "subType": "Grade A Office",
+    "sizeSqm": 15200,
+    "netIncome": 10100000,
+    "yieldPct": 5.6,
+    "askingPrice": 180000000,
+    "currency": "EUR",
+    "askingPriceUSD": 194400000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 97,
+    "waultYears": 6.1,
+    "summary": "Newly redeveloped office campus beside the canal district.",
+    "highlights": [
+      "LEED Platinum certified",
+      "Fashion and design tenants"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Katarzyna Nowak",
+      "title": "Partner, Capital Markets",
+      "phone": "+48 22 555 0176",
+      "email": "katarzyna.nowak@example.com"
+    },
+    "confidential": true,
+    "isSampleData": true
+  },
+  {
+    "id": "eu-007",
+    "name": "Alster Quarter",
+    "region": "Europe",
+    "country": "Germany",
+    "city": "Hamburg",
+    "coordinates": {
+      "lat": 53.5511,
+      "lng": 9.9937
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Office and Retail",
+    "sizeSqm": 41000,
+    "netIncome": 9800000,
+    "yieldPct": 5.4,
+    "askingPrice": 181000000,
+    "currency": "EUR",
+    "askingPriceUSD": 195480000,
+    "tenure": "Leasehold",
+    "leaseYearsRemaining": 112,
+    "occupancyPct": 93,
+    "waultYears": 5.7,
+    "summary": "City-centre block combining offices, shops and residential on a long ground lease.",
+    "highlights": [
+      "Pedestrian frontage on two streets",
+      "Ground lease runs to 2138"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Lukas Brandt",
+      "title": "Partner, Capital Markets",
+      "phone": "+49 40 5550 0194",
+      "email": "lukas.brandt@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "eu-008",
+    "name": "Nordhavn Student Residences",
+    "region": "Europe",
+    "country": "Denmark",
+    "city": "Copenhagen",
+    "coordinates": {
+      "lat": 55.7122,
+      "lng": 12.5993
+    },
+    "assetClass": "Other",
+    "subType": "Student Housing",
+    "sizeSqm": 27500,
+    "netIncome": 6100000,
+    "yieldPct": 4.9,
+    "askingPrice": 124000000,
+    "currency": "EUR",
+    "askingPriceUSD": 133920000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 99,
+    "waultYears": null,
+    "summary": "Purpose-built student housing with 820 beds close to two universities.",
+    "highlights": [
+      "Waiting list every autumn",
+      "Operated by a specialist manager"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Katarzyna Nowak",
+      "title": "Partner, Capital Markets",
+      "phone": "+48 22 555 0176",
+      "email": "katarzyna.nowak@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "uk-001",
+    "name": "Bishopsgate Court",
+    "region": "UK",
+    "country": "United Kingdom",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.5185,
+      "lng": -0.0807
+    },
+    "assetClass": "Offices",
+    "subType": "Grade A Office",
+    "sizeSqm": 21500,
+    "netIncome": 14200000,
+    "yieldPct": 4.6,
+    "askingPrice": 309000000,
+    "currency": "GBP",
+    "askingPriceUSD": 392430000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 95,
+    "waultYears": 6.4,
+    "summary": "City of London office building with a diversified financial tenant base.",
+    "highlights": [
+      "Moments from Liverpool Street",
+      "Refurbished reception and terraces"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": true,
+    "isSampleData": true
+  },
+  {
+    "id": "uk-002",
+    "name": "Spinningfields House",
+    "region": "UK",
+    "country": "United Kingdom",
+    "city": "Manchester",
+    "coordinates": {
+      "lat": 53.4808,
+      "lng": -2.2511
+    },
+    "assetClass": "Offices",
+    "subType": "Grade A Office",
+    "sizeSqm": 12800,
+    "netIncome": 5400000,
+    "yieldPct": 6.1,
+    "askingPrice": 88500000,
+    "currency": "GBP",
+    "askingPriceUSD": 112395000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 92,
+    "waultYears": 4.6,
+    "summary": "Prominent office building in the city's main business district.",
+    "highlights": [
+      "EPC A rating",
+      "Law and professional services tenants"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "uk-003",
+    "name": "Colmore Row Tower",
+    "region": "UK",
+    "country": "United Kingdom",
+    "city": "Birmingham",
+    "coordinates": {
+      "lat": 52.4814,
+      "lng": -1.8998
+    },
+    "assetClass": "Offices",
+    "subType": "Office Tower",
+    "sizeSqm": 9600,
+    "netIncome": 4100000,
+    "yieldPct": 6.8,
+    "askingPrice": 60300000,
+    "currency": "GBP",
+    "askingPriceUSD": 76581000,
+    "tenure": "Leasehold",
+    "leaseYearsRemaining": 98,
+    "occupancyPct": 89,
+    "waultYears": 3.9,
+    "summary": "Landmark tower in the central business district with room to add value.",
+    "highlights": [
+      "Floors available to re-let at higher rents",
+      "Next to the new tram extension"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "uk-004",
+    "name": "Fountainbridge Offices",
+    "region": "UK",
+    "country": "United Kingdom",
+    "city": "Edinburgh",
+    "coordinates": {
+      "lat": 55.9411,
+      "lng": -3.2169
+    },
+    "assetClass": "Offices",
+    "subType": "Grade A Office",
+    "sizeSqm": 8900,
+    "netIncome": 3800000,
+    "yieldPct": 5.7,
+    "askingPrice": 66700000,
+    "currency": "GBP",
+    "askingPriceUSD": 84709000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 7.2,
+    "summary": "Modern office building let to a single financial services occupier.",
+    "highlights": [
+      "Fully let on a 10-year lease",
+      "Canal-side setting"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "uk-005",
+    "name": "Doncaster Logistics Park",
+    "region": "UK",
+    "country": "United Kingdom",
+    "city": "Doncaster",
+    "coordinates": {
+      "lat": 53.5228,
+      "lng": -1.1285
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Logistics",
+    "sizeSqm": 64000,
+    "netIncome": 6600000,
+    "yieldPct": 7.4,
+    "askingPrice": 89200000,
+    "currency": "GBP",
+    "askingPriceUSD": 113284000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 8.1,
+    "summary": "Big-box logistics park at the junction of the M18 and A1(M).",
+    "highlights": [
+      "Within four hours of 90% of the UK",
+      "Open-market rent reviews every five years"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "uk-006",
+    "name": "Leeds Wharf",
+    "region": "UK",
+    "country": "United Kingdom",
+    "city": "Leeds",
+    "coordinates": {
+      "lat": 53.7919,
+      "lng": -1.5384
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Office and Leisure",
+    "sizeSqm": 17400,
+    "netIncome": 4500000,
+    "yieldPct": 6,
+    "askingPrice": 75000000,
+    "currency": "GBP",
+    "askingPriceUSD": 95250000,
+    "tenure": "Leasehold",
+    "leaseYearsRemaining": 140,
+    "occupancyPct": 94,
+    "waultYears": 5.2,
+    "summary": "Waterfront scheme with offices, restaurants and a cinema.",
+    "highlights": [
+      "Pedestrian route to the station",
+      "Varied covenant strength"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "us-001",
+    "name": "Trinity Logistics Center",
+    "region": "USA",
+    "country": "United States",
+    "city": "Dallas",
+    "coordinates": {
+      "lat": 32.7767,
+      "lng": -96.797
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Logistics",
+    "sizeSqm": 83000,
+    "netIncome": 14500000,
+    "yieldPct": 6.2,
+    "askingPrice": 234000000,
+    "currency": "USD",
+    "askingPriceUSD": 234000000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 6.5,
+    "summary": "Cross-dock distribution centre near the main interstate junction.",
+    "highlights": [
+      "36-foot clear height",
+      "Investment-grade tenants"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Priya Raman",
+      "title": "Partner, Capital Markets",
+      "phone": "+1 312 555 0128",
+      "email": "priya.raman@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "us-002",
+    "name": "Peachtree Offices",
+    "region": "USA",
+    "country": "United States",
+    "city": "Atlanta",
+    "coordinates": {
+      "lat": 33.7756,
+      "lng": -84.3963
+    },
+    "assetClass": "Offices",
+    "subType": "Office",
+    "sizeSqm": 31000,
+    "netIncome": 12900000,
+    "yieldPct": 8.6,
+    "askingPrice": 150000000,
+    "currency": "USD",
+    "askingPriceUSD": 150000000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 82,
+    "waultYears": 3.8,
+    "summary": "Midtown office tower with scope to lease up vacant floors.",
+    "highlights": [
+      "Priced below replacement cost",
+      "Recent lobby and amenity upgrade"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Marcus Ellery",
+      "title": "Partner, Capital Markets",
+      "phone": "+1 212 555 0136",
+      "email": "marcus.ellery@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "us-003",
+    "name": "Brickell Waterfront Hotel",
+    "region": "USA",
+    "country": "United States",
+    "city": "Miami",
+    "coordinates": {
+      "lat": 25.7617,
+      "lng": -80.1918
+    },
+    "assetClass": "Hotels",
+    "subType": "Full-Service Hotel",
+    "sizeSqm": 24000,
+    "netIncome": 11200000,
+    "yieldPct": 7,
+    "askingPrice": 160000000,
+    "currency": "USD",
+    "askingPriceUSD": 160000000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 78,
+    "waultYears": null,
+    "summary": "Full-service hotel with 330 rooms on Biscayne Bay.",
+    "highlights": [
+      "Strong year-round leisure demand",
+      "Flagged by a global brand"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Priya Raman",
+      "title": "Partner, Capital Markets",
+      "phone": "+1 312 555 0128",
+      "email": "priya.raman@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "us-004",
+    "name": "Fulton Market Exchange",
+    "region": "USA",
+    "country": "United States",
+    "city": "Chicago",
+    "coordinates": {
+      "lat": 41.8869,
+      "lng": -87.6487
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Office and Retail",
+    "sizeSqm": 38000,
+    "netIncome": 15000000,
+    "yieldPct": 5,
+    "askingPrice": 300000000,
+    "currency": "USD",
+    "askingPriceUSD": 300000000,
+    "tenure": "Leasehold",
+    "leaseYearsRemaining": 87,
+    "occupancyPct": 96,
+    "waultYears": 6.9,
+    "summary": "Converted market building with offices, restaurants and a food hall.",
+    "highlights": [
+      "Technology and media tenants",
+      "Ground lease with fixed escalations"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Marcus Ellery",
+      "title": "Partner, Capital Markets",
+      "phone": "+1 212 555 0136",
+      "email": "marcus.ellery@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "us-005",
+    "name": "Camelback Retail Plaza",
+    "region": "USA",
+    "country": "United States",
+    "city": "Phoenix",
+    "coordinates": {
+      "lat": 33.5092,
+      "lng": -112
+    },
+    "assetClass": "Retail",
+    "subType": "Shopping Centre",
+    "sizeSqm": 22000,
+    "netIncome": 7400000,
+    "yieldPct": 5.8,
+    "askingPrice": 128000000,
+    "currency": "USD",
+    "askingPriceUSD": 128000000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 96,
+    "waultYears": 5.5,
+    "summary": "Grocery-anchored plaza in a high-income suburb.",
+    "highlights": [
+      "Population growth above 2% a year",
+      "Long leases to national tenants"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Priya Raman",
+      "title": "Partner, Capital Markets",
+      "phone": "+1 312 555 0128",
+      "email": "priya.raman@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "af-001",
+    "name": "Sandton Gateway Offices",
+    "region": "Africa",
+    "country": "South Africa",
+    "city": "Johannesburg",
+    "coordinates": {
+      "lat": -26.1076,
+      "lng": 28.0567
+    },
+    "assetClass": "Offices",
+    "subType": "Premium Office",
+    "sizeSqm": 24000,
+    "netIncome": 168000000,
+    "yieldPct": 9.5,
+    "askingPrice": 1770000000,
+    "currency": "ZAR",
+    "askingPriceUSD": 95580000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 91,
+    "waultYears": 4.2,
+    "summary": "Premium office building in the main business node, with backup power and water.",
+    "highlights": [
+      "Rand-denominated rents with escalations",
+      "Next to the Gautrain station"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Amina Diallo",
+      "title": "Partner, Capital Markets",
+      "phone": "+212 522 555 011",
+      "email": "amina.diallo@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "af-002",
+    "name": "Westlands Retail Centre",
+    "region": "Africa",
+    "country": "Kenya",
+    "city": "Nairobi",
+    "coordinates": {
+      "lat": -1.2676,
+      "lng": 36.8108
+    },
+    "assetClass": "Retail",
+    "subType": "Shopping Centre",
+    "sizeSqm": 17500,
+    "netIncome": 640000000,
+    "yieldPct": 8.1,
+    "askingPrice": 7900000000,
+    "currency": "KES",
+    "askingPriceUSD": 60830000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 95,
+    "waultYears": 5,
+    "summary": "Established shopping centre in one of the city's main commercial districts.",
+    "highlights": [
+      "Rents partly linked to US dollars",
+      "Strong footfall from nearby offices"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Thabo Mokoena",
+      "title": "Partner, Capital Markets",
+      "phone": "+27 11 555 0119",
+      "email": "thabo.mokoena@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "af-003",
+    "name": "Casablanca Logistics Park",
+    "region": "Africa",
+    "country": "Morocco",
+    "city": "Casablanca",
+    "coordinates": {
+      "lat": 33.5731,
+      "lng": -7.5898
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Logistics",
+    "sizeSqm": 52000,
+    "netIncome": 78000000,
+    "yieldPct": 6.8,
+    "askingPrice": 1150000000,
+    "currency": "MAD",
+    "askingPriceUSD": 115000000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 7,
+    "summary": "Modern distribution park serving the port and the industrial zone.",
+    "highlights": [
+      "Ten minutes from Casablanca port",
+      "Let to global manufacturers"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Amina Diallo",
+      "title": "Partner, Capital Markets",
+      "phone": "+212 522 555 011",
+      "email": "amina.diallo@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "me-001",
+    "name": "Palm Crescent Beach Hotel",
+    "region": "Middle East",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "coordinates": {
+      "lat": 25.1124,
+      "lng": 55.139
+    },
+    "assetClass": "Hotels",
+    "subType": "Resort Hotel",
+    "sizeSqm": 31000,
+    "netIncome": 28500000,
+    "yieldPct": 6.4,
+    "askingPrice": 445000000,
+    "currency": "AED",
+    "askingPriceUSD": 121173500,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 82,
+    "waultYears": null,
+    "summary": "Beachfront resort with 260 keys, run by an international operator.",
+    "highlights": [
+      "Private beach and marina access",
+      "Freehold title for foreign investors"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Layla Haddad",
+      "title": "Partner, Capital Markets",
+      "phone": "+971 2 555 0147",
+      "email": "layla.haddad@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "me-002",
+    "name": "Downtown Grand Hotel",
+    "region": "Middle East",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "coordinates": {
+      "lat": 25.1972,
+      "lng": 55.2744
+    },
+    "assetClass": "Hotels",
+    "subType": "Luxury Hotel",
+    "sizeSqm": 52000,
+    "netIncome": 41600000,
+    "yieldPct": 5.9,
+    "askingPrice": 705000000,
+    "currency": "AED",
+    "askingPriceUSD": 191971500,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 79,
+    "waultYears": null,
+    "summary": "Luxury tower hotel of 480 rooms beside the city's main landmarks.",
+    "highlights": [
+      "Averaged 80% occupancy for three years",
+      "Fifteen-year management contract"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Omar Al Farsi",
+      "title": "Partner, Capital Markets",
+      "phone": "+971 4 555 0123",
+      "email": "omar.al farsi@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "me-003",
+    "name": "Riyadh Logistics Hub",
+    "region": "Middle East",
+    "country": "Saudi Arabia",
+    "city": "Riyadh",
+    "coordinates": {
+      "lat": 24.7136,
+      "lng": 46.6753
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Logistics",
+    "sizeSqm": 95000,
+    "netIncome": 52000000,
+    "yieldPct": 8.2,
+    "askingPrice": 634000000,
+    "currency": "SAR",
+    "askingPriceUSD": 169024400,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 9,
+    "summary": "Large logistics complex in a special economic zone close to the dry port.",
+    "highlights": [
+      "Long leases to retail and e-commerce",
+      "Customs-bonded space available"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Layla Haddad",
+      "title": "Partner, Capital Markets",
+      "phone": "+971 2 555 0147",
+      "email": "layla.haddad@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "me-004",
+    "name": "Corniche Offices",
+    "region": "Middle East",
+    "country": "United Arab Emirates",
+    "city": "Abu Dhabi",
+    "coordinates": {
+      "lat": 24.4539,
+      "lng": 54.3773
+    },
+    "assetClass": "Offices",
+    "subType": "Grade A Office",
+    "sizeSqm": 18500,
+    "netIncome": 33000000,
+    "yieldPct": 7.1,
+    "askingPrice": 465000000,
+    "currency": "AED",
+    "askingPriceUSD": 126619500,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 93,
+    "waultYears": 3.7,
+    "summary": "Waterfront office building with government-related tenants.",
+    "highlights": [
+      "Sea views on the upper floors",
+      "Direct access to the new business district"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Omar Al Farsi",
+      "title": "Partner, Capital Markets",
+      "phone": "+971 4 555 0123",
+      "email": "omar.al farsi@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "rw-001",
+    "name": "Cajamar Logistics Centre",
+    "region": "Rest of the World",
+    "country": "Brazil",
+    "city": "São Paulo",
+    "coordinates": {
+      "lat": -23.3549,
+      "lng": -46.8791
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Logistics",
+    "sizeSqm": 78000,
+    "netIncome": 70000000,
+    "yieldPct": 9.1,
+    "askingPrice": 769000000,
+    "currency": "BRL",
+    "askingPriceUSD": 138420000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 100,
+    "waultYears": 5.6,
+    "summary": "Class-A distribution centre on the main highway north of the city.",
+    "highlights": [
+      "Rents indexed to inflation",
+      "Large e-commerce tenants"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Sophie Tremblay",
+      "title": "Partner, Capital Markets",
+      "phone": "+1 416 555 0168",
+      "email": "sophie.tremblay@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "rw-002",
+    "name": "King West Offices",
+    "region": "Rest of the World",
+    "country": "Canada",
+    "city": "Toronto",
+    "coordinates": {
+      "lat": 43.6444,
+      "lng": -79.4003
+    },
+    "assetClass": "Offices",
+    "subType": "Grade A Office",
+    "sizeSqm": 16800,
+    "netIncome": 21000000,
+    "yieldPct": 5.5,
+    "askingPrice": 382000000,
+    "currency": "CAD",
+    "askingPriceUSD": 278860000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 95,
+    "waultYears": 5.9,
+    "summary": "Recently built office tower in a popular downtown neighbourhood.",
+    "highlights": [
+      "LEED Gold certified",
+      "Technology and media tenants"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Rafael Duarte",
+      "title": "Partner, Capital Markets",
+      "phone": "+55 11 5550 0152",
+      "email": "rafael.duarte@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  },
+  {
+    "id": "rw-003",
+    "name": "Polanco Business Hotel",
+    "region": "Rest of the World",
+    "country": "Mexico",
+    "city": "Mexico City",
+    "coordinates": {
+      "lat": 19.4326,
+      "lng": -99.1962
+    },
+    "assetClass": "Hotels",
+    "subType": "Business Hotel",
+    "sizeSqm": 14500,
+    "netIncome": 190000000,
+    "yieldPct": 7.3,
+    "askingPrice": 2600000000,
+    "currency": "MXN",
+    "askingPriceUSD": 143000000,
+    "tenure": "Freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": 80,
+    "waultYears": null,
+    "summary": "Business and leisure hotel with 280 rooms near the main embassy district.",
+    "highlights": [
+      "Strong weekday corporate demand",
+      "Rooms renovated in 2024"
+    ],
+    "images": [],
+    "advisor": {
+      "name": "Sophie Tremblay",
+      "title": "Partner, Capital Markets",
+      "phone": "+1 416 555 0168",
+      "email": "sophie.tremblay@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true
+  }
+]
