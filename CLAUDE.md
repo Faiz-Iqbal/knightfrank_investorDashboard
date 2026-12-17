@@ -77,7 +77,9 @@ Logo and tagline:
 - Vision line, usable on the login page: "Partnership. Integrity. Prosperity."
 
 Style rules:
-- Generous white space, disciplined grid, 4px radius, thin borders, shadows only on hover.
+- Generous white space, disciplined grid, SQUARE corners everywhere (border-radius 0, per the brand
+  guide), thin borders, no shadows, no gradients.
+- Header is Knight Frank green with the white logo and white text. Never red text on green.
 - Photography does the visual work. Cards lead with metrics, not marketing text.
 - One primary button per view. Everything else is secondary or text-only.
 
@@ -93,14 +95,27 @@ Style rules:
 ## Screens (core scope)
 1. Login: branded, demo credentials shown in a small note, error and loading states.
    Tagline and vision line at the foot.
-2. Region landing: 8 region tiles (Asia, Australia, Europe, UK, USA, Africa, Middle East,
-   Rest of the World) with opportunity counts.
-3. Listings: persistent top bar with Region, Country and Asset Class switchers; left filter
-   rail (sheet on mobile); active filter chips; sort; visual property cards.
+2. Region landing (gateway): header, greeting, 8 square region tiles (Asia, Australia, Europe, UK,
+   USA, Africa, Middle East, Rest of the World) each with an image, opportunity count and yield
+   range. No AI assistant here. The goal is investment OPPORTUNITIES, not existing holdings.
+3. Region dashboard (listings), top to bottom: green header; greeting and region title with
+   Region and Country dropdowns; asset class TABS with counts (All Assets, Industrial Logistics
+   & Data Centres, Retail, Offices, Hotels, Mixed Use, Other); summary strip (opportunities,
+   average yield, total asking value, all computed from the current filtered set); left filter
+   rail (Asking Price, Yield, Tenure, Minimum Net Income, Size, Clear All); toolbar with result
+   count and sort; 3-column card grid (2 on tablet, 1 on mobile; filters become a sheet on
+   mobile); "Showing N of M" with Show All. Active filter chips appear only when filters are
+   applied. Keep it simple: no featured strip, map or recommendations in the core build.
 4. Property detail: image gallery, key metrics strip, summary, highlights, advisor (name in red),
    sticky action panel (Download Investment Memorandum, Request Access / Sign NDA, Speak to
    Knight Frank) with simple mock modals.
-5. AI assistant: docked side panel that turns questions into filters and updates the listings.
+5. AI assistant: a floating "Ask The Assistant" button on the dashboard opens a right-side
+   slide-over panel. It turns questions into filters (shown as chips) and updates the listings.
+   It is not a permanent column and is not on the gateway.
+
+Design mockups for screens 2 and 3 exist in the Claude Design canvas "Knight Frank region
+landing". Use them as the layout reference; use the brand tokens in this file, not the mockup's
+placeholder fonts. Placeholder text such as "[Investor Name]" becomes a demo investor name.
 
 Stretch (only after core is solid, in this order): favourites, compare, recently viewed,
 recommended for you, map view. Admin back-office is NOT built; describe it in the tech note.
