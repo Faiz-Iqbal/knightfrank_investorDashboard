@@ -2,7 +2,7 @@
 
 A working prototype of a global real estate investment portal for institutional investors, built for the Knight Frank AI Intern Technical Challenge.
 
-> All property data in this prototype is **fictional sample data** and is clearly labelled as such in the interface.
+> UK listings are real and come from a Knight Frank brochure (October 2024). All other property data in this prototype is **fictional sample data**. The interface labels which is which.
 
 **Live demo:** [Netlify URL]
 **Demo login:** [email] / [password]

@@ -35,34 +35,60 @@ export interface PropertyImage {
   alt: string
 }
 
+/** 'on-application' means the brochure gives no price. */
+export type PriceType = 'asking' | 'guide' | 'on-application'
+
+/** Where a real listing was published. */
+export interface PropertySource {
+  document: string
+  page: number
+  section: string
+}
+
+// null always means "not stated", never zero. Real listings often leave figures out.
 export interface Property {
   id: string
   name: string
   region: Region
   country: string
+  /** Part of the country, e.g. "South East". */
+  area: string | null
   city: string
   coordinates: { lat: number; lng: number }
   assetClass: AssetClass
   subType: string
-  sizeSqm: number
-  /** Annual, in local currency. */
-  netIncome: number
+  sizeSqm: number | null
+  /** Size detail that is not a floor area, e.g. "193 beds". */
+  sizeNote: string | null
+  /** Annual, in local currency. Check incomeBasis: real listings may quote rent before costs. */
+  netIncome: number | null
+  /** What the income figure is, e.g. "Passing rent". */
+  incomeBasis: string | null
   /** Net initial yield in percent, e.g. 6.6. */
-  yieldPct: number
+  yieldPct: number | null
   /** Local currency. */
-  askingPrice: number
+  askingPrice: number | null
   currency: Currency
   /** Used for filtering and sorting so currencies compare fairly. */
-  askingPriceUSD: number
+  askingPriceUSD: number | null
+  priceType: PriceType
   tenure: Tenure
-  /** Only for leasehold. */
+  tenureNote: string | null
+  /** Only for leasehold, and null when the term is not stated. */
   leaseYearsRemaining: number | null
-  occupancyPct: number
+  occupancyPct: number | null
   waultYears: number | null
+  tenants: string | null
+  vacant: boolean
   summary: string
   highlights: string[]
   images: PropertyImage[]
+  /** Always fictional, even on real listings. */
   advisor: Advisor
   confidential: boolean
-  isSampleData: true
+  /** false for real brochure listings. */
+  isSampleData: boolean
+  source: PropertySource | null
+  /** Data-quality remarks for us. Kept in the source file only, so always empty in shipped data. */
+  sourceNotes: string[]
 }

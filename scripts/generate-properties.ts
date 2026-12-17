@@ -1,12 +1,20 @@
 // Builds src/data/properties.json. Run with: npm run data:generate
-// All properties are FICTIONAL. Price and USD value are calculated here from income
-// and yield so the numbers always agree with each other.
+// UK records are real brochure listings, loaded unedited from scripts/data/uk-properties.json.
+// Every other region is FICTIONAL: its price is calculated here from income and yield so the
+// numbers always agree with each other. Advisors are fictional on every record.
 import { readFileSync, writeFileSync } from 'node:fs'
 import type { Advisor, AssetClass, Currency, Property, Region, Tenure } from '../src/types/property.ts'
 
 const fx = JSON.parse(readFileSync(new URL('../src/data/fx-rates.json', import.meta.url), 'utf8')) as {
   usdPerUnit: Record<Currency, number>
 }
+
+// The source file is complete except for the advisor, which is added below.
+type UkSourceRecord = Omit<Property, 'advisor'> & { advisor: null }
+
+const ukSource = JSON.parse(
+  readFileSync(new URL('./data/uk-properties.json', import.meta.url), 'utf8'),
+) as UkSourceRecord[]
 
 const IND: AssetClass = 'Industrial, Logistics & Data Centres'
 
@@ -77,14 +85,6 @@ const rows: Row[] = [
   { name: 'Alster Quarter', region: 'Europe', country: 'Germany', city: 'Hamburg', lat: 53.5511, lng: 9.9937, assetClass: 'Mixed Use', subType: 'Office and Retail', sizeSqm: 41000, netIncome: 9_800_000, yieldPct: 5.4, currency: 'EUR', tenure: 'Leasehold', lease: 112, occ: 93, wault: 5.7, summary: 'City-centre block combining offices, shops and residential on a long ground lease.', highlights: ['Pedestrian frontage on two streets', 'Ground lease runs to 2138'] },
   { name: 'Nordhavn Student Residences', region: 'Europe', country: 'Denmark', city: 'Copenhagen', lat: 55.7122, lng: 12.5993, assetClass: 'Other', subType: 'Student Housing', sizeSqm: 27500, netIncome: 6_100_000, yieldPct: 4.9, currency: 'EUR', occ: 99, wault: null, summary: 'Purpose-built student housing with 820 beds close to two universities.', highlights: ['Waiting list every autumn', 'Operated by a specialist manager'] },
 
-  // UK (6)
-  { name: 'Bishopsgate Court', region: 'UK', country: 'United Kingdom', city: 'London', lat: 51.5185, lng: -0.0807, assetClass: 'Offices', subType: 'Grade A Office', sizeSqm: 21500, netIncome: 14_200_000, yieldPct: 4.6, currency: 'GBP', occ: 95, wault: 6.4, summary: 'City of London office building with a diversified financial tenant base.', highlights: ['Moments from Liverpool Street', 'Refurbished reception and terraces'], confidential: true },
-  { name: 'Spinningfields House', region: 'UK', country: 'United Kingdom', city: 'Manchester', lat: 53.4808, lng: -2.2511, assetClass: 'Offices', subType: 'Grade A Office', sizeSqm: 12800, netIncome: 5_400_000, yieldPct: 6.1, currency: 'GBP', occ: 92, wault: 4.6, summary: 'Prominent office building in the city\'s main business district.', highlights: ['EPC A rating', 'Law and professional services tenants'] },
-  { name: 'Colmore Row Tower', region: 'UK', country: 'United Kingdom', city: 'Birmingham', lat: 52.4814, lng: -1.8998, assetClass: 'Offices', subType: 'Office Tower', sizeSqm: 9600, netIncome: 4_100_000, yieldPct: 6.8, currency: 'GBP', tenure: 'Leasehold', lease: 98, occ: 89, wault: 3.9, summary: 'Landmark tower in the central business district with room to add value.', highlights: ['Floors available to re-let at higher rents', 'Next to the new tram extension'] },
-  { name: 'Fountainbridge Offices', region: 'UK', country: 'United Kingdom', city: 'Edinburgh', lat: 55.9411, lng: -3.2169, assetClass: 'Offices', subType: 'Grade A Office', sizeSqm: 8900, netIncome: 3_800_000, yieldPct: 5.7, currency: 'GBP', occ: 100, wault: 7.2, summary: 'Modern office building let to a single financial services occupier.', highlights: ['Fully let on a 10-year lease', 'Canal-side setting'] },
-  { name: 'Doncaster Logistics Park', region: 'UK', country: 'United Kingdom', city: 'Doncaster', lat: 53.5228, lng: -1.1285, assetClass: IND, subType: 'Logistics', sizeSqm: 64000, netIncome: 6_600_000, yieldPct: 7.4, currency: 'GBP', occ: 100, wault: 8.1, summary: 'Big-box logistics park at the junction of the M18 and A1(M).', highlights: ['Within four hours of 90% of the UK', 'Open-market rent reviews every five years'] },
-  { name: 'Leeds Wharf', region: 'UK', country: 'United Kingdom', city: 'Leeds', lat: 53.7919, lng: -1.5384, assetClass: 'Mixed Use', subType: 'Office and Leisure', sizeSqm: 17400, netIncome: 4_500_000, yieldPct: 6.0, currency: 'GBP', tenure: 'Leasehold', lease: 140, occ: 94, wault: 5.2, summary: 'Waterfront scheme with offices, restaurants and a cinema.', highlights: ['Pedestrian route to the station', 'Varied covenant strength'] },
-
   // USA (5)
   { name: 'Trinity Logistics Center', region: 'USA', country: 'United States', city: 'Dallas', lat: 32.7767, lng: -96.797, assetClass: IND, subType: 'Logistics', sizeSqm: 83000, netIncome: 14_500_000, yieldPct: 6.2, currency: 'USD', occ: 100, wault: 6.5, summary: 'Cross-dock distribution centre near the main interstate junction.', highlights: ['36-foot clear height', 'Investment-grade tenants'] },
   { name: 'Peachtree Offices', region: 'USA', country: 'United States', city: 'Atlanta', lat: 33.7756, lng: -84.3963, assetClass: 'Offices', subType: 'Office', sizeSqm: 31000, netIncome: 12_900_000, yieldPct: 8.6, currency: 'USD', occ: 82, wault: 3.8, summary: 'Midtown office tower with scope to lease up vacant floors.', highlights: ['Priced below replacement cost', 'Recent lobby and amenity upgrade'] },
@@ -111,7 +111,9 @@ const rows: Row[] = [
 
 const counters: Record<string, number> = {}
 
-const properties: Property[] = rows.map((r) => {
+const toUSD = (price: number, currency: Currency) => Math.round(price * fx.usdPerUnit[currency])
+
+const fictional: Property[] = rows.map((r) => {
   const n = (counters[r.region] = (counters[r.region] ?? 0) + 1)
   const tenure: Tenure = r.tenure ?? 'Freehold'
   const askingPrice = Number((r.netIncome / (r.yieldPct / 100)).toPrecision(3))
@@ -121,28 +123,46 @@ const properties: Property[] = rows.map((r) => {
     name: r.name,
     region: r.region,
     country: r.country,
+    area: null,
     city: r.city,
     coordinates: { lat: r.lat, lng: r.lng },
     assetClass: r.assetClass,
     subType: r.subType,
     sizeSqm: r.sizeSqm,
+    sizeNote: null,
     netIncome: r.netIncome,
+    incomeBasis: null,
     yieldPct: r.yieldPct,
     askingPrice,
     currency: r.currency,
-    askingPriceUSD: Math.round(askingPrice * fx.usdPerUnit[r.currency]),
+    askingPriceUSD: toUSD(askingPrice, r.currency),
+    priceType: 'asking',
     tenure,
+    tenureNote: null,
     leaseYearsRemaining: tenure === 'Leasehold' ? (r.lease ?? null) : null,
     occupancyPct: r.occ,
     waultYears: r.wault,
+    tenants: null,
+    vacant: false,
     summary: r.summary,
     highlights: r.highlights,
     images: [], // photos are added later
     advisor: advisors[n % advisors.length],
     confidential: r.confidential ?? false,
     isSampleData: true,
+    source: null,
+    sourceNotes: [],
   }
 })
 
+const uk: Property[] = ukSource.map((r, i) => ({
+  ...r,
+  askingPriceUSD: r.askingPrice === null ? null : toUSD(r.askingPrice, r.currency),
+  advisor: ADVISORS.UK[i % ADVISORS.UK.length],
+  sourceNotes: [], // internal remarks stay in the source file, because visitors can read shipped data
+}))
+
+const properties = [...fictional, ...uk]
+
 writeFileSync(new URL('../src/data/properties.json', import.meta.url), JSON.stringify(properties, null, 2) + '\n')
-console.log(`Wrote ${properties.length} properties`)
+console.log(`Wrote ${properties.length} properties (${fictional.length} fictional, ${uk.length} real UK)`)

@@ -36,3 +36,8 @@ Entry format:
 - Built: a `fit` variant (1000px wide and 700px tall or more) that makes the gateway fill the window with two equal tile rows (minimum 200px), a flexible image area ready for `object-cover` photos, a one-line title and tighter spacing; tile names scale with tile width so none wrap. Checked at 1440x900, 1920x1080, 1280x720, 800x900 and 390x844.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-17: Real UK dataset and nullable schema
+- Built: 48 real UK listings from a Knight Frank brochure (October 2024) with photos, replacing the 6 fictional UK records (78 properties in total; the other 30 are unchanged and fictional); nullable figures plus new fields such as `priceType`, `incomeBasis` and `source`; the generator merges both sets and adds fictional advisors; `summarise` skips missing figures; tests split into fictional and real rules (27 in total); CLAUDE.md, `readme.md` and the footer wording corrected. Gateway rechecked in Chrome at five window sizes.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

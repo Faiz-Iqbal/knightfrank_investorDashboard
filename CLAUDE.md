@@ -4,8 +4,9 @@ A working prototype of a global real estate investment portal for institutional
 investors, built for Knight Frank's AI Intern Technical Challenge.
 Primary device: desktop. Tablet and mobile should also work.
 
-All property data is FICTIONAL SAMPLE DATA unless Knight Frank supplies a dataset.
-Sample data must be labelled in the UI (footer and property detail page).
+UK records are real Knight Frank brochure data (October 2024); all other regions are fictional
+sample data. The footer and the property detail page must label each record by its
+`isSampleData` and `source`.
 
 This is a prototype, not a production system. Prioritise intelligently, do not
 over-engineer, and cut scope before quality.
@@ -121,10 +122,24 @@ Stretch (only after core is solid, in this order): favourites, compare, recently
 recommended for you, map view. Admin back-office is NOT built; describe it in the tech note.
 
 ## Data and domain rules
-- Types live in `src/types/`. Property fields: id, name, region, country, city, coordinates,
-  assetClass, subType, sizeSqm, netIncome, yieldPct, askingPrice, currency, askingPriceUSD,
-  tenure, leaseYearsRemaining, occupancyPct, waultYears, summary, highlights, images, advisor,
-  confidential, isSampleData.
+- Types live in `src/types/`. Property fields: id, name, region, country, area, city, coordinates,
+  assetClass, subType, sizeSqm, sizeNote, netIncome, incomeBasis, yieldPct, askingPrice, currency,
+  askingPriceUSD, priceType, tenure, tenureNote, leaseYearsRemaining, occupancyPct, waultYears,
+  tenants, vacant, summary, highlights, images, advisor, confidential, isSampleData, source,
+  sourceNotes.
+- UK source data is `scripts/data/uk-properties.json`. Never edit it by hand. Change the generator
+  and run `npm run data:generate`, which writes `src/data/properties.json`.
+- Nullable figures: sizeSqm, netIncome, yieldPct, askingPrice, askingPriceUSD,
+  leaseYearsRemaining, occupancyPct, waultYears. `null` means "not stated", never zero. Skip nulls
+  in averages, totals and ranges, and never invent a value for them.
+- `priceType` is `asking`, `guide` or `on-application` (no price stated).
+- `incomeBasis` says what the income figure is (e.g. "Passing rent"). Real listings often quote rent
+  before costs, so show the basis beside the income.
+- `source` is the brochure document, page and section, or null for fictional records.
+  `sourceNotes` are internal data-quality remarks. They live only in
+  `scripts/data/uk-properties.json` and ship empty in `src/data/properties.json`.
+- UK `country` is "England" or "Scotland"; the region is "UK".
+- Advisors are fictional on every record, including real UK listings, and must be labelled so.
 - Asset classes: Industrial, Logistics & Data Centres; Retail; Offices; Hotels; Mixed Use; Other.
   "All" is a UI filter, not a data value.
 - Display prices in local currency. Filter and sort on `askingPriceUSD` so cross-currency

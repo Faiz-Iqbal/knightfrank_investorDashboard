@@ -4,6 +4,7 @@
     "name": "Jurong Logistics Hub",
     "region": "Asia",
     "country": "Singapore",
+    "area": null,
     "city": "Singapore",
     "coordinates": {
       "lat": 1.3329,
@@ -12,15 +13,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Logistics",
     "sizeSqm": 46000,
+    "sizeNote": null,
     "netIncome": 12000000,
+    "incomeBasis": null,
     "yieldPct": 5.4,
     "askingPrice": 222000000,
     "currency": "SGD",
     "askingPriceUSD": 164280000,
+    "priceType": "asking",
     "tenure": "Leasehold",
+    "tenureNote": null,
     "leaseYearsRemaining": 30,
     "occupancyPct": 98,
     "waultYears": 6.2,
+    "tenants": null,
+    "vacant": false,
     "summary": "Modern multi-tenant logistics hub close to the western port gateway.",
     "highlights": [
       "Ramp-up access to every level",
@@ -34,13 +41,16 @@
       "email": "hiroshi.aoki@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "as-002",
     "name": "Shibuya Terrace Offices",
     "region": "Asia",
     "country": "Japan",
+    "area": null,
     "city": "Tokyo",
     "coordinates": {
       "lat": 35.6595,
@@ -49,15 +59,21 @@
     "assetClass": "Offices",
     "subType": "Grade A Office",
     "sizeSqm": 14500,
+    "sizeNote": null,
     "netIncome": 1500000000,
+    "incomeBasis": null,
     "yieldPct": 4.2,
     "askingPrice": 35700000000,
     "currency": "JPY",
     "askingPriceUSD": 239190000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 96,
     "waultYears": 4.8,
+    "tenants": null,
+    "vacant": false,
     "summary": "Prime office building in a leading technology and creative district.",
     "highlights": [
       "Five minutes from the main station",
@@ -71,13 +87,16 @@
       "email": "mei.lin.tan@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "as-003",
     "name": "Navi Mumbai Data Campus",
     "region": "Asia",
     "country": "India",
+    "area": null,
     "city": "Mumbai",
     "coordinates": {
       "lat": 19.033,
@@ -86,15 +105,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Data Centre",
     "sizeSqm": 21000,
+    "sizeNote": null,
     "netIncome": 1000000000,
+    "incomeBasis": null,
     "yieldPct": 7.9,
     "askingPrice": 12700000000,
     "currency": "INR",
     "askingPriceUSD": 152400000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 100,
     "waultYears": 9.5,
+    "tenants": null,
+    "vacant": false,
     "summary": "Operational data centre campus let to two hyperscale tenants.",
     "highlights": [
       "Dual power substations",
@@ -108,13 +133,16 @@
       "email": "hiroshi.aoki@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "as-004",
     "name": "Sukhumvit Boutique Hotel",
     "region": "Asia",
     "country": "Thailand",
+    "area": null,
     "city": "Bangkok",
     "coordinates": {
       "lat": 13.7367,
@@ -123,15 +151,21 @@
     "assetClass": "Hotels",
     "subType": "Boutique Hotel",
     "sizeSqm": 9200,
+    "sizeNote": null,
     "netIncome": 310000000,
+    "incomeBasis": null,
     "yieldPct": 6.5,
     "askingPrice": 4770000000,
     "currency": "THB",
     "askingPriceUSD": 133560000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 81,
     "waultYears": null,
+    "tenants": null,
+    "vacant": false,
     "summary": "Upper-upscale hotel with 210 rooms, operated under a long management agreement.",
     "highlights": [
       "Walking distance to the metro",
@@ -145,13 +179,16 @@
       "email": "mei.lin.tan@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "au-001",
     "name": "Harbourside Offices",
     "region": "Australia",
     "country": "Australia",
+    "area": null,
     "city": "Sydney",
     "coordinates": {
       "lat": -33.8688,
@@ -160,15 +197,21 @@
     "assetClass": "Offices",
     "subType": "Premium Office",
     "sizeSqm": 18200,
+    "sizeNote": null,
     "netIncome": 21500000,
+    "incomeBasis": null,
     "yieldPct": 4.8,
     "askingPrice": 448000000,
     "currency": "AUD",
     "askingPriceUSD": 291200000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 94,
     "waultYears": 5.1,
+    "tenants": null,
+    "vacant": false,
     "summary": "Premium waterfront office tower with a strong government and finance tenant base.",
     "highlights": [
       "Harbour views from level 6 upwards",
@@ -182,13 +225,16 @@
       "email": "daniel.pryce@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "au-002",
     "name": "Tullamarine Logistics Estate",
     "region": "Australia",
     "country": "Australia",
+    "area": null,
     "city": "Melbourne",
     "coordinates": {
       "lat": -37.7,
@@ -197,15 +243,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Logistics",
     "sizeSqm": 72000,
+    "sizeNote": null,
     "netIncome": 16400000,
+    "incomeBasis": null,
     "yieldPct": 7.2,
     "askingPrice": 228000000,
     "currency": "AUD",
     "askingPriceUSD": 148200000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 100,
     "waultYears": 7.4,
+    "tenants": null,
+    "vacant": false,
     "summary": "Four-building estate next to the airport and the Calder Freeway.",
     "highlights": [
       "Annual rent reviews at 3.5%",
@@ -219,13 +271,16 @@
       "email": "olivia.hart@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "au-003",
     "name": "Fortitude Valley Retail Centre",
     "region": "Australia",
     "country": "Australia",
+    "area": null,
     "city": "Brisbane",
     "coordinates": {
       "lat": -27.4575,
@@ -234,15 +289,21 @@
     "assetClass": "Retail",
     "subType": "Neighbourhood Centre",
     "sizeSqm": 19800,
+    "sizeNote": null,
     "netIncome": 9200000,
+    "incomeBasis": null,
     "yieldPct": 5.9,
     "askingPrice": 156000000,
     "currency": "AUD",
     "askingPriceUSD": 101400000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 97,
     "waultYears": 4.3,
+    "tenants": null,
+    "vacant": false,
     "summary": "Supermarket-anchored centre in an established inner-city neighbourhood.",
     "highlights": [
       "Major supermarket tenant to 2032",
@@ -256,13 +317,16 @@
       "email": "daniel.pryce@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "eu-001",
     "name": "Vistula Data Centre",
     "region": "Europe",
     "country": "Poland",
+    "area": null,
     "city": "Warsaw",
     "coordinates": {
       "lat": 52.2297,
@@ -271,15 +335,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Data Centre",
     "sizeSqm": 11000,
+    "sizeNote": null,
     "netIncome": 8200000,
+    "incomeBasis": null,
     "yieldPct": 7.2,
     "askingPrice": 114000000,
     "currency": "EUR",
     "askingPriceUSD": 123120000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 100,
     "waultYears": 8.6,
+    "tenants": null,
+    "vacant": false,
     "summary": "Purpose-built colocation facility let to a pan-European cloud provider.",
     "highlights": [
       "Two independent power feeds",
@@ -293,13 +363,16 @@
       "email": "lukas.brandt@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "eu-002",
     "name": "Rhine Gateway Logistics Park",
     "region": "Europe",
     "country": "Netherlands",
+    "area": null,
     "city": "Venlo",
     "coordinates": {
       "lat": 51.3704,
@@ -308,15 +381,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Logistics",
     "sizeSqm": 58000,
+    "sizeNote": null,
     "netIncome": 6150000,
+    "incomeBasis": null,
     "yieldPct": 6.6,
     "askingPrice": 93200000,
     "currency": "EUR",
     "askingPriceUSD": 100656000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 100,
     "waultYears": 6.8,
+    "tenants": null,
+    "vacant": false,
     "summary": "Cross-border distribution park on the Dutch and German border.",
     "highlights": [
       "Rail connection on site",
@@ -330,13 +409,16 @@
       "email": "katarzyna.nowak@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "eu-003",
     "name": "Scheldt Port Distribution Centre",
     "region": "Europe",
     "country": "Belgium",
+    "area": null,
     "city": "Antwerp",
     "coordinates": {
       "lat": 51.2194,
@@ -345,15 +427,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Logistics",
     "sizeSqm": 49000,
+    "sizeNote": null,
     "netIncome": 7500000,
+    "incomeBasis": null,
     "yieldPct": 8.1,
     "askingPrice": 92600000,
     "currency": "EUR",
     "askingPriceUSD": 100008000,
+    "priceType": "asking",
     "tenure": "Leasehold",
+    "tenureNote": null,
     "leaseYearsRemaining": 45,
     "occupancyPct": 100,
     "waultYears": 5.4,
+    "tenants": null,
+    "vacant": false,
     "summary": "Port-side distribution centre held on a long concession from the port authority.",
     "highlights": [
       "Direct quay access",
@@ -367,13 +455,16 @@
       "email": "lukas.brandt@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "eu-004",
     "name": "Rhône Retail Park",
     "region": "Europe",
     "country": "France",
+    "area": null,
     "city": "Lyon",
     "coordinates": {
       "lat": 45.764,
@@ -382,15 +473,21 @@
     "assetClass": "Retail",
     "subType": "Retail Park",
     "sizeSqm": 24000,
+    "sizeNote": null,
     "netIncome": 5200000,
+    "incomeBasis": null,
     "yieldPct": 6.2,
     "askingPrice": 83900000,
     "currency": "EUR",
     "askingPriceUSD": 90612000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 95,
     "waultYears": 4.9,
+    "tenants": null,
+    "vacant": false,
     "summary": "Open-air retail park with food, homeware and leisure tenants.",
     "highlights": [
       "Free parking for 1,100 cars",
@@ -404,13 +501,16 @@
       "email": "katarzyna.nowak@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "eu-005",
     "name": "Prado Boutique Hotel",
     "region": "Europe",
     "country": "Spain",
+    "area": null,
     "city": "Madrid",
     "coordinates": {
       "lat": 40.4138,
@@ -419,15 +519,21 @@
     "assetClass": "Hotels",
     "subType": "Boutique Hotel",
     "sizeSqm": 9800,
+    "sizeNote": null,
     "netIncome": 6400000,
+    "incomeBasis": null,
     "yieldPct": 6,
     "askingPrice": 107000000,
     "currency": "EUR",
     "askingPriceUSD": 115560000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 84,
     "waultYears": null,
+    "tenants": null,
+    "vacant": false,
     "summary": "Five-star hotel with 140 rooms in a restored nineteenth-century building.",
     "highlights": [
       "Opposite the Prado Museum",
@@ -441,13 +547,16 @@
       "email": "lukas.brandt@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "eu-006",
     "name": "Navigli Offices",
     "region": "Europe",
     "country": "Italy",
+    "area": null,
     "city": "Milan",
     "coordinates": {
       "lat": 45.4524,
@@ -456,15 +565,21 @@
     "assetClass": "Offices",
     "subType": "Grade A Office",
     "sizeSqm": 15200,
+    "sizeNote": null,
     "netIncome": 10100000,
+    "incomeBasis": null,
     "yieldPct": 5.6,
     "askingPrice": 180000000,
     "currency": "EUR",
     "askingPriceUSD": 194400000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 97,
     "waultYears": 6.1,
+    "tenants": null,
+    "vacant": false,
     "summary": "Newly redeveloped office campus beside the canal district.",
     "highlights": [
       "LEED Platinum certified",
@@ -478,13 +593,16 @@
       "email": "katarzyna.nowak@example.com"
     },
     "confidential": true,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "eu-007",
     "name": "Alster Quarter",
     "region": "Europe",
     "country": "Germany",
+    "area": null,
     "city": "Hamburg",
     "coordinates": {
       "lat": 53.5511,
@@ -493,15 +611,21 @@
     "assetClass": "Mixed Use",
     "subType": "Office and Retail",
     "sizeSqm": 41000,
+    "sizeNote": null,
     "netIncome": 9800000,
+    "incomeBasis": null,
     "yieldPct": 5.4,
     "askingPrice": 181000000,
     "currency": "EUR",
     "askingPriceUSD": 195480000,
+    "priceType": "asking",
     "tenure": "Leasehold",
+    "tenureNote": null,
     "leaseYearsRemaining": 112,
     "occupancyPct": 93,
     "waultYears": 5.7,
+    "tenants": null,
+    "vacant": false,
     "summary": "City-centre block combining offices, shops and residential on a long ground lease.",
     "highlights": [
       "Pedestrian frontage on two streets",
@@ -515,13 +639,16 @@
       "email": "lukas.brandt@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "eu-008",
     "name": "Nordhavn Student Residences",
     "region": "Europe",
     "country": "Denmark",
+    "area": null,
     "city": "Copenhagen",
     "coordinates": {
       "lat": 55.7122,
@@ -530,15 +657,21 @@
     "assetClass": "Other",
     "subType": "Student Housing",
     "sizeSqm": 27500,
+    "sizeNote": null,
     "netIncome": 6100000,
+    "incomeBasis": null,
     "yieldPct": 4.9,
     "askingPrice": 124000000,
     "currency": "EUR",
     "askingPriceUSD": 133920000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 99,
     "waultYears": null,
+    "tenants": null,
+    "vacant": false,
     "summary": "Purpose-built student housing with 820 beds close to two universities.",
     "highlights": [
       "Waiting list every autumn",
@@ -552,235 +685,16 @@
       "email": "katarzyna.nowak@example.com"
     },
     "confidential": false,
-    "isSampleData": true
-  },
-  {
-    "id": "uk-001",
-    "name": "Bishopsgate Court",
-    "region": "UK",
-    "country": "United Kingdom",
-    "city": "London",
-    "coordinates": {
-      "lat": 51.5185,
-      "lng": -0.0807
-    },
-    "assetClass": "Offices",
-    "subType": "Grade A Office",
-    "sizeSqm": 21500,
-    "netIncome": 14200000,
-    "yieldPct": 4.6,
-    "askingPrice": 309000000,
-    "currency": "GBP",
-    "askingPriceUSD": 392430000,
-    "tenure": "Freehold",
-    "leaseYearsRemaining": null,
-    "occupancyPct": 95,
-    "waultYears": 6.4,
-    "summary": "City of London office building with a diversified financial tenant base.",
-    "highlights": [
-      "Moments from Liverpool Street",
-      "Refurbished reception and terraces"
-    ],
-    "images": [],
-    "advisor": {
-      "name": "James Carrow",
-      "title": "Partner, Capital Markets",
-      "phone": "+44 161 496 0102",
-      "email": "james.carrow@example.com"
-    },
-    "confidential": true,
-    "isSampleData": true
-  },
-  {
-    "id": "uk-002",
-    "name": "Spinningfields House",
-    "region": "UK",
-    "country": "United Kingdom",
-    "city": "Manchester",
-    "coordinates": {
-      "lat": 53.4808,
-      "lng": -2.2511
-    },
-    "assetClass": "Offices",
-    "subType": "Grade A Office",
-    "sizeSqm": 12800,
-    "netIncome": 5400000,
-    "yieldPct": 6.1,
-    "askingPrice": 88500000,
-    "currency": "GBP",
-    "askingPriceUSD": 112395000,
-    "tenure": "Freehold",
-    "leaseYearsRemaining": null,
-    "occupancyPct": 92,
-    "waultYears": 4.6,
-    "summary": "Prominent office building in the city's main business district.",
-    "highlights": [
-      "EPC A rating",
-      "Law and professional services tenants"
-    ],
-    "images": [],
-    "advisor": {
-      "name": "Eleanor Whitfield",
-      "title": "Partner, Capital Markets",
-      "phone": "+44 20 7946 0101",
-      "email": "eleanor.whitfield@example.com"
-    },
-    "confidential": false,
-    "isSampleData": true
-  },
-  {
-    "id": "uk-003",
-    "name": "Colmore Row Tower",
-    "region": "UK",
-    "country": "United Kingdom",
-    "city": "Birmingham",
-    "coordinates": {
-      "lat": 52.4814,
-      "lng": -1.8998
-    },
-    "assetClass": "Offices",
-    "subType": "Office Tower",
-    "sizeSqm": 9600,
-    "netIncome": 4100000,
-    "yieldPct": 6.8,
-    "askingPrice": 60300000,
-    "currency": "GBP",
-    "askingPriceUSD": 76581000,
-    "tenure": "Leasehold",
-    "leaseYearsRemaining": 98,
-    "occupancyPct": 89,
-    "waultYears": 3.9,
-    "summary": "Landmark tower in the central business district with room to add value.",
-    "highlights": [
-      "Floors available to re-let at higher rents",
-      "Next to the new tram extension"
-    ],
-    "images": [],
-    "advisor": {
-      "name": "James Carrow",
-      "title": "Partner, Capital Markets",
-      "phone": "+44 161 496 0102",
-      "email": "james.carrow@example.com"
-    },
-    "confidential": false,
-    "isSampleData": true
-  },
-  {
-    "id": "uk-004",
-    "name": "Fountainbridge Offices",
-    "region": "UK",
-    "country": "United Kingdom",
-    "city": "Edinburgh",
-    "coordinates": {
-      "lat": 55.9411,
-      "lng": -3.2169
-    },
-    "assetClass": "Offices",
-    "subType": "Grade A Office",
-    "sizeSqm": 8900,
-    "netIncome": 3800000,
-    "yieldPct": 5.7,
-    "askingPrice": 66700000,
-    "currency": "GBP",
-    "askingPriceUSD": 84709000,
-    "tenure": "Freehold",
-    "leaseYearsRemaining": null,
-    "occupancyPct": 100,
-    "waultYears": 7.2,
-    "summary": "Modern office building let to a single financial services occupier.",
-    "highlights": [
-      "Fully let on a 10-year lease",
-      "Canal-side setting"
-    ],
-    "images": [],
-    "advisor": {
-      "name": "Eleanor Whitfield",
-      "title": "Partner, Capital Markets",
-      "phone": "+44 20 7946 0101",
-      "email": "eleanor.whitfield@example.com"
-    },
-    "confidential": false,
-    "isSampleData": true
-  },
-  {
-    "id": "uk-005",
-    "name": "Doncaster Logistics Park",
-    "region": "UK",
-    "country": "United Kingdom",
-    "city": "Doncaster",
-    "coordinates": {
-      "lat": 53.5228,
-      "lng": -1.1285
-    },
-    "assetClass": "Industrial, Logistics & Data Centres",
-    "subType": "Logistics",
-    "sizeSqm": 64000,
-    "netIncome": 6600000,
-    "yieldPct": 7.4,
-    "askingPrice": 89200000,
-    "currency": "GBP",
-    "askingPriceUSD": 113284000,
-    "tenure": "Freehold",
-    "leaseYearsRemaining": null,
-    "occupancyPct": 100,
-    "waultYears": 8.1,
-    "summary": "Big-box logistics park at the junction of the M18 and A1(M).",
-    "highlights": [
-      "Within four hours of 90% of the UK",
-      "Open-market rent reviews every five years"
-    ],
-    "images": [],
-    "advisor": {
-      "name": "James Carrow",
-      "title": "Partner, Capital Markets",
-      "phone": "+44 161 496 0102",
-      "email": "james.carrow@example.com"
-    },
-    "confidential": false,
-    "isSampleData": true
-  },
-  {
-    "id": "uk-006",
-    "name": "Leeds Wharf",
-    "region": "UK",
-    "country": "United Kingdom",
-    "city": "Leeds",
-    "coordinates": {
-      "lat": 53.7919,
-      "lng": -1.5384
-    },
-    "assetClass": "Mixed Use",
-    "subType": "Office and Leisure",
-    "sizeSqm": 17400,
-    "netIncome": 4500000,
-    "yieldPct": 6,
-    "askingPrice": 75000000,
-    "currency": "GBP",
-    "askingPriceUSD": 95250000,
-    "tenure": "Leasehold",
-    "leaseYearsRemaining": 140,
-    "occupancyPct": 94,
-    "waultYears": 5.2,
-    "summary": "Waterfront scheme with offices, restaurants and a cinema.",
-    "highlights": [
-      "Pedestrian route to the station",
-      "Varied covenant strength"
-    ],
-    "images": [],
-    "advisor": {
-      "name": "Eleanor Whitfield",
-      "title": "Partner, Capital Markets",
-      "phone": "+44 20 7946 0101",
-      "email": "eleanor.whitfield@example.com"
-    },
-    "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "us-001",
     "name": "Trinity Logistics Center",
     "region": "USA",
     "country": "United States",
+    "area": null,
     "city": "Dallas",
     "coordinates": {
       "lat": 32.7767,
@@ -789,15 +703,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Logistics",
     "sizeSqm": 83000,
+    "sizeNote": null,
     "netIncome": 14500000,
+    "incomeBasis": null,
     "yieldPct": 6.2,
     "askingPrice": 234000000,
     "currency": "USD",
     "askingPriceUSD": 234000000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 100,
     "waultYears": 6.5,
+    "tenants": null,
+    "vacant": false,
     "summary": "Cross-dock distribution centre near the main interstate junction.",
     "highlights": [
       "36-foot clear height",
@@ -811,13 +731,16 @@
       "email": "priya.raman@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "us-002",
     "name": "Peachtree Offices",
     "region": "USA",
     "country": "United States",
+    "area": null,
     "city": "Atlanta",
     "coordinates": {
       "lat": 33.7756,
@@ -826,15 +749,21 @@
     "assetClass": "Offices",
     "subType": "Office",
     "sizeSqm": 31000,
+    "sizeNote": null,
     "netIncome": 12900000,
+    "incomeBasis": null,
     "yieldPct": 8.6,
     "askingPrice": 150000000,
     "currency": "USD",
     "askingPriceUSD": 150000000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 82,
     "waultYears": 3.8,
+    "tenants": null,
+    "vacant": false,
     "summary": "Midtown office tower with scope to lease up vacant floors.",
     "highlights": [
       "Priced below replacement cost",
@@ -848,13 +777,16 @@
       "email": "marcus.ellery@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "us-003",
     "name": "Brickell Waterfront Hotel",
     "region": "USA",
     "country": "United States",
+    "area": null,
     "city": "Miami",
     "coordinates": {
       "lat": 25.7617,
@@ -863,15 +795,21 @@
     "assetClass": "Hotels",
     "subType": "Full-Service Hotel",
     "sizeSqm": 24000,
+    "sizeNote": null,
     "netIncome": 11200000,
+    "incomeBasis": null,
     "yieldPct": 7,
     "askingPrice": 160000000,
     "currency": "USD",
     "askingPriceUSD": 160000000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 78,
     "waultYears": null,
+    "tenants": null,
+    "vacant": false,
     "summary": "Full-service hotel with 330 rooms on Biscayne Bay.",
     "highlights": [
       "Strong year-round leisure demand",
@@ -885,13 +823,16 @@
       "email": "priya.raman@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "us-004",
     "name": "Fulton Market Exchange",
     "region": "USA",
     "country": "United States",
+    "area": null,
     "city": "Chicago",
     "coordinates": {
       "lat": 41.8869,
@@ -900,15 +841,21 @@
     "assetClass": "Mixed Use",
     "subType": "Office and Retail",
     "sizeSqm": 38000,
+    "sizeNote": null,
     "netIncome": 15000000,
+    "incomeBasis": null,
     "yieldPct": 5,
     "askingPrice": 300000000,
     "currency": "USD",
     "askingPriceUSD": 300000000,
+    "priceType": "asking",
     "tenure": "Leasehold",
+    "tenureNote": null,
     "leaseYearsRemaining": 87,
     "occupancyPct": 96,
     "waultYears": 6.9,
+    "tenants": null,
+    "vacant": false,
     "summary": "Converted market building with offices, restaurants and a food hall.",
     "highlights": [
       "Technology and media tenants",
@@ -922,13 +869,16 @@
       "email": "marcus.ellery@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "us-005",
     "name": "Camelback Retail Plaza",
     "region": "USA",
     "country": "United States",
+    "area": null,
     "city": "Phoenix",
     "coordinates": {
       "lat": 33.5092,
@@ -937,15 +887,21 @@
     "assetClass": "Retail",
     "subType": "Shopping Centre",
     "sizeSqm": 22000,
+    "sizeNote": null,
     "netIncome": 7400000,
+    "incomeBasis": null,
     "yieldPct": 5.8,
     "askingPrice": 128000000,
     "currency": "USD",
     "askingPriceUSD": 128000000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 96,
     "waultYears": 5.5,
+    "tenants": null,
+    "vacant": false,
     "summary": "Grocery-anchored plaza in a high-income suburb.",
     "highlights": [
       "Population growth above 2% a year",
@@ -959,13 +915,16 @@
       "email": "priya.raman@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "af-001",
     "name": "Sandton Gateway Offices",
     "region": "Africa",
     "country": "South Africa",
+    "area": null,
     "city": "Johannesburg",
     "coordinates": {
       "lat": -26.1076,
@@ -974,15 +933,21 @@
     "assetClass": "Offices",
     "subType": "Premium Office",
     "sizeSqm": 24000,
+    "sizeNote": null,
     "netIncome": 168000000,
+    "incomeBasis": null,
     "yieldPct": 9.5,
     "askingPrice": 1770000000,
     "currency": "ZAR",
     "askingPriceUSD": 95580000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 91,
     "waultYears": 4.2,
+    "tenants": null,
+    "vacant": false,
     "summary": "Premium office building in the main business node, with backup power and water.",
     "highlights": [
       "Rand-denominated rents with escalations",
@@ -996,13 +961,16 @@
       "email": "amina.diallo@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "af-002",
     "name": "Westlands Retail Centre",
     "region": "Africa",
     "country": "Kenya",
+    "area": null,
     "city": "Nairobi",
     "coordinates": {
       "lat": -1.2676,
@@ -1011,15 +979,21 @@
     "assetClass": "Retail",
     "subType": "Shopping Centre",
     "sizeSqm": 17500,
+    "sizeNote": null,
     "netIncome": 640000000,
+    "incomeBasis": null,
     "yieldPct": 8.1,
     "askingPrice": 7900000000,
     "currency": "KES",
     "askingPriceUSD": 60830000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 95,
     "waultYears": 5,
+    "tenants": null,
+    "vacant": false,
     "summary": "Established shopping centre in one of the city's main commercial districts.",
     "highlights": [
       "Rents partly linked to US dollars",
@@ -1033,13 +1007,16 @@
       "email": "thabo.mokoena@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "af-003",
     "name": "Casablanca Logistics Park",
     "region": "Africa",
     "country": "Morocco",
+    "area": null,
     "city": "Casablanca",
     "coordinates": {
       "lat": 33.5731,
@@ -1048,15 +1025,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Logistics",
     "sizeSqm": 52000,
+    "sizeNote": null,
     "netIncome": 78000000,
+    "incomeBasis": null,
     "yieldPct": 6.8,
     "askingPrice": 1150000000,
     "currency": "MAD",
     "askingPriceUSD": 115000000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 100,
     "waultYears": 7,
+    "tenants": null,
+    "vacant": false,
     "summary": "Modern distribution park serving the port and the industrial zone.",
     "highlights": [
       "Ten minutes from Casablanca port",
@@ -1070,13 +1053,16 @@
       "email": "amina.diallo@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "me-001",
     "name": "Palm Crescent Beach Hotel",
     "region": "Middle East",
     "country": "United Arab Emirates",
+    "area": null,
     "city": "Dubai",
     "coordinates": {
       "lat": 25.1124,
@@ -1085,15 +1071,21 @@
     "assetClass": "Hotels",
     "subType": "Resort Hotel",
     "sizeSqm": 31000,
+    "sizeNote": null,
     "netIncome": 28500000,
+    "incomeBasis": null,
     "yieldPct": 6.4,
     "askingPrice": 445000000,
     "currency": "AED",
     "askingPriceUSD": 121173500,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 82,
     "waultYears": null,
+    "tenants": null,
+    "vacant": false,
     "summary": "Beachfront resort with 260 keys, run by an international operator.",
     "highlights": [
       "Private beach and marina access",
@@ -1107,13 +1099,16 @@
       "email": "layla.haddad@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "me-002",
     "name": "Downtown Grand Hotel",
     "region": "Middle East",
     "country": "United Arab Emirates",
+    "area": null,
     "city": "Dubai",
     "coordinates": {
       "lat": 25.1972,
@@ -1122,15 +1117,21 @@
     "assetClass": "Hotels",
     "subType": "Luxury Hotel",
     "sizeSqm": 52000,
+    "sizeNote": null,
     "netIncome": 41600000,
+    "incomeBasis": null,
     "yieldPct": 5.9,
     "askingPrice": 705000000,
     "currency": "AED",
     "askingPriceUSD": 191971500,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 79,
     "waultYears": null,
+    "tenants": null,
+    "vacant": false,
     "summary": "Luxury tower hotel of 480 rooms beside the city's main landmarks.",
     "highlights": [
       "Averaged 80% occupancy for three years",
@@ -1144,13 +1145,16 @@
       "email": "omar.al.farsi@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "me-003",
     "name": "Riyadh Logistics Hub",
     "region": "Middle East",
     "country": "Saudi Arabia",
+    "area": null,
     "city": "Riyadh",
     "coordinates": {
       "lat": 24.7136,
@@ -1159,15 +1163,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Logistics",
     "sizeSqm": 95000,
+    "sizeNote": null,
     "netIncome": 52000000,
+    "incomeBasis": null,
     "yieldPct": 8.2,
     "askingPrice": 634000000,
     "currency": "SAR",
     "askingPriceUSD": 169024400,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 100,
     "waultYears": 9,
+    "tenants": null,
+    "vacant": false,
     "summary": "Large logistics complex in a special economic zone close to the dry port.",
     "highlights": [
       "Long leases to retail and e-commerce",
@@ -1181,13 +1191,16 @@
       "email": "layla.haddad@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "me-004",
     "name": "Corniche Offices",
     "region": "Middle East",
     "country": "United Arab Emirates",
+    "area": null,
     "city": "Abu Dhabi",
     "coordinates": {
       "lat": 24.4539,
@@ -1196,15 +1209,21 @@
     "assetClass": "Offices",
     "subType": "Grade A Office",
     "sizeSqm": 18500,
+    "sizeNote": null,
     "netIncome": 33000000,
+    "incomeBasis": null,
     "yieldPct": 7.1,
     "askingPrice": 465000000,
     "currency": "AED",
     "askingPriceUSD": 126619500,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 93,
     "waultYears": 3.7,
+    "tenants": null,
+    "vacant": false,
     "summary": "Waterfront office building with government-related tenants.",
     "highlights": [
       "Sea views on the upper floors",
@@ -1218,13 +1237,16 @@
       "email": "omar.al.farsi@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "rw-001",
     "name": "Cajamar Logistics Centre",
     "region": "Rest of the World",
     "country": "Brazil",
+    "area": null,
     "city": "São Paulo",
     "coordinates": {
       "lat": -23.3549,
@@ -1233,15 +1255,21 @@
     "assetClass": "Industrial, Logistics & Data Centres",
     "subType": "Logistics",
     "sizeSqm": 78000,
+    "sizeNote": null,
     "netIncome": 70000000,
+    "incomeBasis": null,
     "yieldPct": 9.1,
     "askingPrice": 769000000,
     "currency": "BRL",
     "askingPriceUSD": 138420000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 100,
     "waultYears": 5.6,
+    "tenants": null,
+    "vacant": false,
     "summary": "Class-A distribution centre on the main highway north of the city.",
     "highlights": [
       "Rents indexed to inflation",
@@ -1255,13 +1283,16 @@
       "email": "sophie.tremblay@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "rw-002",
     "name": "King West Offices",
     "region": "Rest of the World",
     "country": "Canada",
+    "area": null,
     "city": "Toronto",
     "coordinates": {
       "lat": 43.6444,
@@ -1270,15 +1301,21 @@
     "assetClass": "Offices",
     "subType": "Grade A Office",
     "sizeSqm": 16800,
+    "sizeNote": null,
     "netIncome": 21000000,
+    "incomeBasis": null,
     "yieldPct": 5.5,
     "askingPrice": 382000000,
     "currency": "CAD",
     "askingPriceUSD": 278860000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 95,
     "waultYears": 5.9,
+    "tenants": null,
+    "vacant": false,
     "summary": "Recently built office tower in a popular downtown neighbourhood.",
     "highlights": [
       "LEED Gold certified",
@@ -1292,13 +1329,16 @@
       "email": "rafael.duarte@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
   },
   {
     "id": "rw-003",
     "name": "Polanco Business Hotel",
     "region": "Rest of the World",
     "country": "Mexico",
+    "area": null,
     "city": "Mexico City",
     "coordinates": {
       "lat": 19.4326,
@@ -1307,15 +1347,21 @@
     "assetClass": "Hotels",
     "subType": "Business Hotel",
     "sizeSqm": 14500,
+    "sizeNote": null,
     "netIncome": 190000000,
+    "incomeBasis": null,
     "yieldPct": 7.3,
     "askingPrice": 2600000000,
     "currency": "MXN",
     "askingPriceUSD": 143000000,
+    "priceType": "asking",
     "tenure": "Freehold",
+    "tenureNote": null,
     "leaseYearsRemaining": null,
     "occupancyPct": 80,
     "waultYears": null,
+    "tenants": null,
+    "vacant": false,
     "summary": "Business and leisure hotel with 280 rooms near the main embassy district.",
     "highlights": [
       "Strong weekday corporate demand",
@@ -1329,6 +1375,2696 @@
       "email": "sophie.tremblay@example.com"
     },
     "confidential": false,
-    "isSampleData": true
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-001",
+    "name": "7 Old Park Lane",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.506,
+      "lng": -0.1495
+    },
+    "assetClass": "Other",
+    "subType": "Vacant Redeveloped Building",
+    "sizeSqm": 5074,
+    "sizeNote": null,
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": null,
+    "askingPrice": 115000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 146050000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "Vacant",
+    "vacant": true,
+    "summary": "Recently redeveloped freehold island site of scale in Mayfair, offered with vacant possession.",
+    "highlights": [
+      "Freehold island site",
+      "Recently redeveloped",
+      "Vacant possession"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-7-old-park-lane.jpg",
+        "alt": "7 Old Park Lane, London"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 3,
+      "section": "London West End"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-002",
+    "name": "88 Jermyn Street",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.5085,
+      "lng": -0.1385
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Retail And Office Investment",
+    "sizeSqm": 353,
+    "sizeNote": null,
+    "netIncome": 263560,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 3.29,
+    "askingPrice": 7500000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 9525000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 4.34,
+    "tenants": "John Lobb (guaranteed by Hermes); Crockett & Jones",
+    "vacant": false,
+    "summary": "Rare residential, office and retail opportunity in St James's, let to John Lobb and Crockett & Jones.",
+    "highlights": [
+      "Retail let to John Lobb, guaranteed by Hermes",
+      "Offices let to Crockett & Jones",
+      "Freehold in St James's"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-88-jermyn-street.jpg",
+        "alt": "88 Jermyn Street, London"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 3,
+      "section": "London West End"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-003",
+    "name": "14 Cavendish Square",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.5175,
+      "lng": -0.144
+    },
+    "assetClass": "Other",
+    "subType": "Vacant Listed Building",
+    "sizeSqm": 774,
+    "sizeNote": null,
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": null,
+    "askingPrice": 25000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 31750000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "Vacant",
+    "vacant": true,
+    "summary": "Grade II* listed freehold built by the Earl of Oxford, with period detailing throughout.",
+    "highlights": [
+      "Grade II* listed",
+      "Period detailing throughout",
+      "Vacant possession"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-14-cavendish-square.jpg",
+        "alt": "14 Cavendish Square, London"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 3,
+      "section": "London West End"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-004",
+    "name": "10 Throgmorton Avenue",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.517,
+      "lng": -0.087
+    },
+    "assetClass": "Offices",
+    "subType": "Period Office",
+    "sizeSqm": 2327,
+    "sizeNote": null,
+    "netIncome": 1390913,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6.25,
+    "askingPrice": 18750000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 23812500,
+    "tenure": "Leasehold",
+    "tenureNote": "Long leasehold, 149 years; ground rent 10% of gross rental income, subject to a base rent of 104,200 pa",
+    "leaseYearsRemaining": 149,
+    "occupancyPct": null,
+    "waultYears": 3.8,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Attractive part-refurbished period office on a gated thoroughfare around 250 metres from the Bank of England.",
+    "highlights": [
+      "Gated thoroughfare, 250 metres from the Bank of England",
+      "Ground rent 10% of rents received",
+      "Long leasehold interest from The Carpenters' Company"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-10-throgmorton-avenue.jpg",
+        "alt": "10 Throgmorton Avenue, London"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 4,
+      "section": "London City"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-005",
+    "name": "Mansell Court",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.5135,
+      "lng": -0.0715
+    },
+    "assetClass": "Offices",
+    "subType": "Office Investment",
+    "sizeSqm": 3843,
+    "sizeNote": null,
+    "netIncome": 1600000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": null,
+    "askingPrice": 10750000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 13652500,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 0.9,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Prominent office building on Mansell Street in the Aldgate submarket, close to Spitalfields.",
+    "highlights": [
+      "Refurbishment and extension potential",
+      "Alternative uses (hotel, student, residential) subject to planning",
+      "Short income: WAULT 0.9 years"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-mansell-court.jpg",
+        "alt": "Mansell Court, London"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 4,
+      "section": "London City"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-006",
+    "name": "77 Bastwick Street",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.524,
+      "lng": -0.099
+    },
+    "assetClass": "Offices",
+    "subType": "Warehouse-Style Office",
+    "sizeSqm": 1564,
+    "sizeNote": null,
+    "netIncome": 933633,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 7,
+    "askingPrice": 12520000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 15900400,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 3.9,
+    "tenants": "Multi-let (four tenants)",
+    "vacant": false,
+    "summary": "Warehouse-style office fully let to four occupiers in a prime Clerkenwell location.",
+    "highlights": [
+      "Fully let to four tenants",
+      "Only one lease expiry in the next three years",
+      "Strong rental growth forecast"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-77-bastwick-street.jpg",
+        "alt": "77 Bastwick Street, London"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 4,
+      "section": "London City"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-007",
+    "name": "Sovereign House",
+    "region": "UK",
+    "country": "England",
+    "area": "South East",
+    "city": "Brighton",
+    "coordinates": {
+      "lat": 50.8225,
+      "lng": -0.1372
+    },
+    "assetClass": "Offices",
+    "subType": "Repositioning Opportunity",
+    "sizeSqm": 7236,
+    "sizeNote": null,
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": null,
+    "askingPrice": null,
+    "priceType": "on-application",
+    "currency": "GBP",
+    "askingPriceUSD": null,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "VP, to Q1 2025",
+    "vacant": false,
+    "summary": "Rare repositioning opportunity in Brighton city centre to create an ESG-led office scheme.",
+    "highlights": [
+      "City centre location",
+      "Scope for best-in-class, ESG-led offices",
+      "Tenant VP in occupation until Q1 2025"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-sovereign-house.jpg",
+        "alt": "Sovereign House, Brighton"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 5,
+      "section": "South East"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-008",
+    "name": "Meadowside House",
+    "region": "UK",
+    "country": "England",
+    "area": "East of England",
+    "city": "Hemel Hempstead",
+    "coordinates": {
+      "lat": 51.7526,
+      "lng": -0.4692
+    },
+    "assetClass": "Offices",
+    "subType": "Single-Let Office",
+    "sizeSqm": 4044,
+    "sizeNote": null,
+    "netIncome": 825000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 8.58,
+    "askingPrice": 9000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 11430000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 6.05,
+    "tenants": "Hertfordshire County Council",
+    "vacant": false,
+    "summary": "Single-let office occupied by Hertfordshire County Council since 2005 and extensively refurbished in 2020.",
+    "highlights": [
+      "Single let to Hertfordshire County Council",
+      "In occupation since 2005",
+      "Extensive refurbishment in 2020"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-meadowside-house.jpg",
+        "alt": "Meadowside House, Hemel Hempstead"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 5,
+      "section": "South East"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-009",
+    "name": "Jellicoe House",
+    "region": "UK",
+    "country": "England",
+    "area": "South East",
+    "city": "Southampton",
+    "coordinates": {
+      "lat": 50.905,
+      "lng": -1.3
+    },
+    "assetClass": "Offices",
+    "subType": "Business Park Office",
+    "sizeSqm": 2833,
+    "sizeNote": null,
+    "netIncome": 632664,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 11.88,
+    "askingPrice": 5000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 6350000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 2.4,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Contemporary freehold office investment on Botleigh Grange Business Park with quick access to the M27.",
+    "highlights": [
+      "Botleigh Grange Business Park",
+      "Immediate access to the M27 via the A334",
+      "Sold alongside Vanbrugh House"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-jellicoe-house.jpg",
+        "alt": "Jellicoe House, Southampton"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 5,
+      "section": "South East"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-010",
+    "name": "Vanbrugh House",
+    "region": "UK",
+    "country": "England",
+    "area": "South East",
+    "city": "Southampton",
+    "coordinates": {
+      "lat": 50.905,
+      "lng": -1.3
+    },
+    "assetClass": "Offices",
+    "subType": "Business Park Office",
+    "sizeSqm": 2245,
+    "sizeNote": null,
+    "netIncome": 477930,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 11.21,
+    "askingPrice": 4000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 5080000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 5.3,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Contemporary freehold office investment on Botleigh Grange Business Park with quick access to the M27.",
+    "highlights": [
+      "Botleigh Grange Business Park",
+      "Immediate access to the M27 via the A334",
+      "Sold alongside Jellicoe House"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-vanbrugh-house.jpg",
+        "alt": "Vanbrugh House, Southampton"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 5,
+      "section": "South East"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-011",
+    "name": "EQ, Bristol",
+    "region": "UK",
+    "country": "England",
+    "area": "South West",
+    "city": "Bristol",
+    "coordinates": {
+      "lat": 51.4545,
+      "lng": -2.5879
+    },
+    "assetClass": "Offices",
+    "subType": "Multi-Let Office",
+    "sizeSqm": 16351,
+    "sizeNote": null,
+    "netIncome": 8000000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6.3,
+    "askingPrice": 120000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 152400000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 8,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Large freehold, multi-let office building in Bristol.",
+    "highlights": [
+      "176,000 sq ft of offices",
+      "WAULT of 8 years",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-eq-bristol.jpg",
+        "alt": "EQ, Bristol, Bristol"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 6,
+      "section": "South West"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-012",
+    "name": "Chancel Close",
+    "region": "UK",
+    "country": "England",
+    "area": "South West",
+    "city": "Gloucester",
+    "coordinates": {
+      "lat": 51.8642,
+      "lng": -2.238
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Multi-Let Industrial",
+    "sizeSqm": 9691,
+    "sizeNote": null,
+    "netIncome": 696000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 7,
+    "askingPrice": 9325000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 11842750,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 7.7,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Multi-let industrial estate in Gloucester.",
+    "highlights": [
+      "104,313 sq ft",
+      "WAULT 7.7 years, 3.0 years to break",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-chancel-close.jpg",
+        "alt": "Chancel Close, Gloucester"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 6,
+      "section": "South West"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-013",
+    "name": "Premier Inn, Hind Street",
+    "region": "UK",
+    "country": "England",
+    "area": "North East",
+    "city": "Sunderland",
+    "coordinates": {
+      "lat": 54.9069,
+      "lng": -1.3838
+    },
+    "assetClass": "Hotels",
+    "subType": "Hotel",
+    "sizeSqm": 5145,
+    "sizeNote": null,
+    "netIncome": 544411,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 7.5,
+    "askingPrice": 6800000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 8636000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 16,
+    "tenants": "Premier Inn",
+    "vacant": false,
+    "summary": "Freehold Premier Inn hotel in Sunderland let on a 16-year lease.",
+    "highlights": [
+      "Premier Inn, 16 years to expiry",
+      "Five-yearly CPI-linked rent reviews",
+      "Tenant break option at year 20"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-premier-inn-hind-street.jpg",
+        "alt": "Premier Inn, Hind Street, Sunderland"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 7,
+      "section": "North East"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-014",
+    "name": "Tracerco Measurement Technology Centre",
+    "region": "UK",
+    "country": "England",
+    "area": "North East",
+    "city": "Billingham",
+    "coordinates": {
+      "lat": 54.612,
+      "lng": -1.28
+    },
+    "assetClass": "Other",
+    "subType": "Headquarters And R&D Campus",
+    "sizeSqm": 5750,
+    "sizeNote": null,
+    "netIncome": 655000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 8.25,
+    "askingPrice": 7450000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 9461500,
+    "tenure": "Leasehold",
+    "tenureNote": "Long leasehold, peppercorn ground rent, around 240 years remaining",
+    "leaseYearsRemaining": 240,
+    "occupancyPct": null,
+    "waultYears": 25,
+    "tenants": "Tracerco Limited (guaranteed by Tracerco Global (Topco) Limited and Tracerco UK LLC)",
+    "vacant": false,
+    "summary": "Modern, high-specification headquarters and R&D campus with office, lab and industrial testing facilities.",
+    "highlights": [
+      "25-year WAULT",
+      "5.55 acre (2.25 ha) site",
+      "Office, laboratory and industrial testing space"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-tracerco-measurement-technology-centre.jpg",
+        "alt": "Tracerco Measurement Technology Centre, Billingham"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 7,
+      "section": "North East"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-015",
+    "name": "Hadrian's Tower",
+    "region": "UK",
+    "country": "England",
+    "area": "North East",
+    "city": "Newcastle Upon Tyne",
+    "coordinates": {
+      "lat": 54.9783,
+      "lng": -1.6178
+    },
+    "assetClass": "Other",
+    "subType": "Residential Tower",
+    "sizeSqm": null,
+    "sizeNote": "27 storeys, 159 apartments, rooftop bar",
+    "netIncome": 1327626,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6.52,
+    "askingPrice": 14600000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 18542000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "Multiple ASTs and ground leases",
+    "vacant": false,
+    "summary": "Landmark city-centre residential tower close to St James' Park and the Newcastle Helix development.",
+    "highlights": [
+      "159 apartments over 27 storeys",
+      "Rooftop bar",
+      "Close to St James' Park and Newcastle Helix"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-hadrians-tower.jpg",
+        "alt": "Hadrian's Tower, Newcastle Upon Tyne"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 7,
+      "section": "North East"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-016",
+    "name": "Victoria Buildings",
+    "region": "UK",
+    "country": "England",
+    "area": "North West",
+    "city": "Manchester",
+    "coordinates": {
+      "lat": 53.4808,
+      "lng": -2.2426
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Mixed-Use Commercial",
+    "sizeSqm": 1752,
+    "sizeNote": null,
+    "netIncome": 499625,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 7.92,
+    "askingPrice": 5900000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 7493000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 7,
+    "tenants": "Multi-tenanted; 72.5% let to 5 tenants",
+    "vacant": false,
+    "summary": "Grade II listed mixed-use building overlooking Albert Square in Manchester city centre.",
+    "highlights": [
+      "Grade II listed",
+      "Overlooks Albert Square",
+      "72.5% let to five tenants, WAULT 7 years (6.4 to break)"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-victoria-buildings.jpg",
+        "alt": "Victoria Buildings, Manchester"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 8,
+      "section": "North West"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-017",
+    "name": "7-9 Piccadilly",
+    "region": "UK",
+    "country": "England",
+    "area": "North West",
+    "city": "Manchester",
+    "coordinates": {
+      "lat": 53.4808,
+      "lng": -2.237
+    },
+    "assetClass": "Retail",
+    "subType": "Prime City Centre Retail",
+    "sizeSqm": 2357,
+    "sizeNote": null,
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": 6.5,
+    "askingPrice": 9100000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 11557000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "Superdrug Stores Plc; Zambrero",
+    "vacant": false,
+    "summary": "Prime city-centre retail investment on Manchester's main shopping street with planning for redevelopment.",
+    "highlights": [
+      "Let to Superdrug and Zambrero",
+      "Planning for partial demolition of the upper floors",
+      "Six-storey office scheme with roof terrace consented"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-7-9-piccadilly.jpg",
+        "alt": "7-9 Piccadilly, Manchester"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 8,
+      "section": "North West"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-018",
+    "name": "11 Portland Street",
+    "region": "UK",
+    "country": "England",
+    "area": "North West",
+    "city": "Manchester",
+    "coordinates": {
+      "lat": 53.478,
+      "lng": -2.237
+    },
+    "assetClass": "Offices",
+    "subType": "Multi-Let Office",
+    "sizeSqm": 14813,
+    "sizeNote": null,
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": 10,
+    "askingPrice": 35000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 44450000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "Bank of Scotland (60% of income); Stonegate Pub; ARM; ETV Venues",
+    "vacant": false,
+    "summary": "Grade A multi-let office building of 159,448 sq ft close to Piccadilly Station.",
+    "highlights": [
+      "60% of income from Bank of Scotland (Lloyds Banking Group)",
+      "Comprehensively refurbished since 2015",
+      "Fully electric on-floor M&E"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-11-portland-street.jpg",
+        "alt": "11 Portland Street, Manchester"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 8,
+      "section": "North West"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-019",
+    "name": "Durr HQ",
+    "region": "UK",
+    "country": "England",
+    "area": "Midlands",
+    "city": "Warwick",
+    "coordinates": {
+      "lat": 52.282,
+      "lng": -1.5849
+    },
+    "assetClass": "Offices",
+    "subType": "Single-Let Office",
+    "sizeSqm": 2765,
+    "sizeNote": null,
+    "netIncome": 421000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 14,
+    "askingPrice": 2825000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 3587750,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 2.5,
+    "tenants": "Derr Ltd",
+    "vacant": false,
+    "summary": "Freehold office building in Warwick with strong underlying development potential.",
+    "highlights": [
+      "Wedgnock Industrial Estate, Warwick",
+      "Development potential",
+      "2.5 years to expiry"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-durr-hq.jpg",
+        "alt": "Durr HQ, Warwick"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 9,
+      "section": "Midlands"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-020",
+    "name": "18 Glebe Road",
+    "region": "UK",
+    "country": "England",
+    "area": "East of England",
+    "city": "Huntingdon",
+    "coordinates": {
+      "lat": 52.3307,
+      "lng": -0.1861
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Multi-Let Industrial",
+    "sizeSqm": 3977,
+    "sizeNote": null,
+    "netIncome": 332852,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6.57,
+    "askingPrice": 4750000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 6032500,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 9.1,
+    "tenants": "Multi-let (two tenants)",
+    "vacant": false,
+    "summary": "Newly refurbished multi-let industrial estate of seven workshop units, fully let to two tenants.",
+    "highlights": [
+      "Seven workshop units with mezzanine",
+      "Fully let to two tenants",
+      "WAULT 9.1 years, 6.6 to break"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-18-glebe-road.jpg",
+        "alt": "18 Glebe Road, Huntingdon"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 9,
+      "section": "Midlands"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-021",
+    "name": "Two Devon Way",
+    "region": "UK",
+    "country": "England",
+    "area": "Midlands",
+    "city": "Birmingham",
+    "coordinates": {
+      "lat": 52.4,
+      "lng": -1.98
+    },
+    "assetClass": "Offices",
+    "subType": "Former Headquarters",
+    "sizeSqm": 2739,
+    "sizeNote": null,
+    "netIncome": 402035,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 10.06,
+    "askingPrice": 3750000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 4762500,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "St Mowden Homes; Wardell Armstrong",
+    "vacant": false,
+    "summary": "Modern former headquarters in Longbridge with good ESG credentials and a strong internal specification.",
+    "highlights": [
+      "Longbridge, Birmingham",
+      "Good ESG credentials",
+      "Let to St Mowden Homes and Wardell Armstrong"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-two-devon-way.jpg",
+        "alt": "Two Devon Way, Birmingham"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 9,
+      "section": "Midlands"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-022",
+    "name": "Johnnie Walker Experience",
+    "region": "UK",
+    "country": "Scotland",
+    "area": "Scotland",
+    "city": "Edinburgh",
+    "coordinates": {
+      "lat": 55.9533,
+      "lng": -3.1883
+    },
+    "assetClass": "Other",
+    "subType": "Visitor Attraction",
+    "sizeSqm": 6958,
+    "sizeNote": null,
+    "netIncome": 1854183,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 5.5,
+    "askingPrice": 31580000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 40106600,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 20,
+    "tenants": "Single let",
+    "vacant": false,
+    "summary": "Flagship multi award-winning visitor experience for the world's largest-selling Scotch whisky brand.",
+    "highlights": [
+      "Single let, 20-year WAULT",
+      "Multi award-winning visitor centre",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-johnnie-walker-experience.jpg",
+        "alt": "Johnnie Walker Experience, Edinburgh"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 10,
+      "section": "Scotland"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-023",
+    "name": "Atrium Court",
+    "region": "UK",
+    "country": "Scotland",
+    "area": "Scotland",
+    "city": "Glasgow",
+    "coordinates": {
+      "lat": 55.859,
+      "lng": -4.257
+    },
+    "assetClass": "Offices",
+    "subType": "Multi-Let Office",
+    "sizeSqm": 9663,
+    "sizeNote": null,
+    "netIncome": 1507576,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 10.87,
+    "askingPrice": 13000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 16510000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 1.9,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Multi-let Grade B office within Glasgow's CBD offering a best-in-class refurbishment opportunity.",
+    "highlights": [
+      "Short-term leases allow restructuring",
+      "Best-in-class refurbishment opportunity",
+      "Glasgow CBD"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-atrium-court.jpg",
+        "alt": "Atrium Court, Glasgow"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 10,
+      "section": "Scotland"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-024",
+    "name": "20-26 Buchanan Street",
+    "region": "UK",
+    "country": "Scotland",
+    "area": "Scotland",
+    "city": "Glasgow",
+    "coordinates": {
+      "lat": 55.863,
+      "lng": -4.253
+    },
+    "assetClass": "Retail",
+    "subType": "Flagship Retail",
+    "sizeSqm": 2549,
+    "sizeNote": null,
+    "netIncome": 875000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6.5,
+    "askingPrice": 12500000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 15875000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 5,
+    "tenants": "Nike",
+    "vacant": false,
+    "summary": "100% prime retail investment let to Nike, whose flagship store is being refurbished for completion in December 2024.",
+    "highlights": [
+      "Flagship Nike store",
+      "GBP 5m refurbishment due for completion December 2024",
+      "Strong medium-term rental growth prospects"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-20-26-buchanan-street.jpg",
+        "alt": "20-26 Buchanan Street, Glasgow"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 10,
+      "section": "Scotland"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-025",
+    "name": "Units C1-C5, Imperial Business Estate",
+    "region": "UK",
+    "country": "England",
+    "area": "South East",
+    "city": "Gravesend",
+    "coordinates": {
+      "lat": 51.4415,
+      "lng": 0.3698
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Multi-Let Industrial",
+    "sizeSqm": 2985,
+    "sizeNote": null,
+    "netIncome": 332810,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 5,
+    "askingPrice": 6250000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 7937500,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 3.36,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Prime south-east reversionary multi-let industrial investment in Gravesend.",
+    "highlights": [
+      "Reversionary income",
+      "Multi-let",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-units-c1-c5-imperial-business-estate.jpg",
+        "alt": "Units C1-C5, Imperial Business Estate, Gravesend"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 11,
+      "section": "Industrial"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-026",
+    "name": "Deacon Industrial Estate, Units 1-4",
+    "region": "UK",
+    "country": "England",
+    "area": "South East",
+    "city": "Tunbridge Wells",
+    "coordinates": {
+      "lat": 51.1324,
+      "lng": 0.2637
+    },
+    "assetClass": "Industrial, Logistics & Data Centres",
+    "subType": "Multi-Let Industrial",
+    "sizeSqm": 2073,
+    "sizeNote": null,
+    "netIncome": 183645,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 5.5,
+    "askingPrice": 3140000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 3987800,
+    "tenure": "Freehold",
+    "tenureNote": "Freehold and part virtual freehold",
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 3,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Reversionary south-east multi-let trade estate in Tunbridge Wells.",
+    "highlights": [
+      "Reversionary trade estate",
+      "Multi-let",
+      "Freehold and part virtual freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-deacon-industrial-estate-units-1-4.jpg",
+        "alt": "Deacon Industrial Estate, Units 1-4, Tunbridge Wells"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 11,
+      "section": "Industrial"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-027",
+    "name": "Beaumont Shopping Centre",
+    "region": "UK",
+    "country": "England",
+    "area": "Midlands",
+    "city": "Leicester",
+    "coordinates": {
+      "lat": 52.67,
+      "lng": -1.125
+    },
+    "assetClass": "Retail",
+    "subType": "Shopping Centre",
+    "sizeSqm": 10966,
+    "sizeNote": null,
+    "netIncome": 1867258,
+    "incomeBasis": "Net operating income",
+    "yieldPct": 9.4,
+    "askingPrice": 18600000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 23622000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 6.11,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Successful open-air community shopping centre in Leicester's fastest growing district.",
+    "highlights": [
+      "Open-air community centre",
+      "WAULT 6.11 years (5.16 to break)",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-beaumont-shopping-centre.jpg",
+        "alt": "Beaumont Shopping Centre, Leicester"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 12,
+      "section": "Shopping Centres"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-028",
+    "name": "Festival Place",
+    "region": "UK",
+    "country": "England",
+    "area": "South East",
+    "city": "Basingstoke",
+    "coordinates": {
+      "lat": 51.2665,
+      "lng": -1.0924
+    },
+    "assetClass": "Retail",
+    "subType": "Shopping Centre",
+    "sizeSqm": 104760,
+    "sizeNote": null,
+    "netIncome": 11665221,
+    "incomeBasis": "Net operating income",
+    "yieldPct": 11,
+    "askingPrice": 100000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 127000000,
+    "tenure": "Leasehold",
+    "tenureNote": "Long leasehold (term not stated)",
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 5.79,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Dominant town-centre shopping centre with essential, convenience and high street fashion brands.",
+    "highlights": [
+      "1,127,629 sq ft",
+      "WAULT 5.79 years (4.36 to break)",
+      "Dominates the commercial core of Basingstoke"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-festival-place.jpg",
+        "alt": "Festival Place, Basingstoke"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 12,
+      "section": "Shopping Centres"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-029",
+    "name": "Vicar Lane",
+    "region": "UK",
+    "country": "England",
+    "area": "Midlands",
+    "city": "Chesterfield",
+    "coordinates": {
+      "lat": 53.235,
+      "lng": -1.421
+    },
+    "assetClass": "Retail",
+    "subType": "Open-Air Shopping Centre",
+    "sizeSqm": 18766,
+    "sizeNote": null,
+    "netIncome": 1675667,
+    "incomeBasis": "Net operating income",
+    "yieldPct": 10,
+    "askingPrice": 15700000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 19939000,
+    "tenure": "Leasehold",
+    "tenureNote": "Long leasehold (term not stated)",
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 3.7,
+    "tenants": "Multi-let",
+    "vacant": false,
+    "summary": "Modern open-air streetscape shopping centre with dominant in-town retail provision.",
+    "highlights": [
+      "Strong community and convenience focus",
+      "WAULT 3.70 years (1.80 to break)",
+      "202,000 sq ft"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-vicar-lane.jpg",
+        "alt": "Vicar Lane, Chesterfield"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 12,
+      "section": "Shopping Centres"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-030",
+    "name": "1-3 Castle Street",
+    "region": "UK",
+    "country": "England",
+    "area": "East of England",
+    "city": "Norwich",
+    "coordinates": {
+      "lat": 52.6309,
+      "lng": 1.2974
+    },
+    "assetClass": "Retail",
+    "subType": "High Street Retail",
+    "sizeSqm": 243,
+    "sizeNote": null,
+    "netIncome": 120000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 8.5,
+    "askingPrice": 1330000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 1689100,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 5.4,
+    "tenants": "Seasalt",
+    "vacant": false,
+    "summary": "Prime two-storey building in the heart of Norwich, let to Seasalt.",
+    "highlights": [
+      "Let to Seasalt",
+      "WAULT 5.4 years",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-1-3-castle-street.jpg",
+        "alt": "1-3 Castle Street, Norwich"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 13,
+      "section": "High Street Retail"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-031",
+    "name": "42 And 42A Buttermarket",
+    "region": "UK",
+    "country": "England",
+    "area": "East of England",
+    "city": "Bury St Edmunds",
+    "coordinates": {
+      "lat": 52.2463,
+      "lng": 0.7111
+    },
+    "assetClass": "Retail",
+    "subType": "High Street Retail",
+    "sizeSqm": 698,
+    "sizeNote": null,
+    "netIncome": 125000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 7.25,
+    "askingPrice": 1625000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 2063750,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 8.9,
+    "tenants": "McDonald's",
+    "vacant": false,
+    "summary": "Prime retail investment entirely let to McDonald's.",
+    "highlights": [
+      "Entirely let to McDonald's",
+      "8.9 years to expiry (3.9 to break)",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-42-and-42a-buttermarket.jpg",
+        "alt": "42 And 42A Buttermarket, Bury St Edmunds"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 13,
+      "section": "High Street Retail"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-032",
+    "name": "19-20 Union Street And 6-7 Union Passage",
+    "region": "UK",
+    "country": "England",
+    "area": "South West",
+    "city": "Bath",
+    "coordinates": {
+      "lat": 51.3811,
+      "lng": -2.359
+    },
+    "assetClass": "Retail",
+    "subType": "High Street Retail",
+    "sizeSqm": null,
+    "sizeNote": null,
+    "netIncome": 209500,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6.8,
+    "askingPrice": 2900000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 3683000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 8.5,
+    "tenants": "Dr Martens; Timpson; Amorino",
+    "vacant": false,
+    "summary": "Freehold prime retail block on Union Street, one of Bath's principal retail thoroughfares.",
+    "highlights": [
+      "Let to Dr Martens, Timpson and Amorino",
+      "8.5 years (3.8 to break)",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-19-20-union-street-and-6-7-union-passage.jpg",
+        "alt": "19-20 Union Street And 6-7 Union Passage, Bath"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 13,
+      "section": "High Street Retail"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-033",
+    "name": "Colney Fields Shopping Park",
+    "region": "UK",
+    "country": "England",
+    "area": "East of England",
+    "city": "St Albans",
+    "coordinates": {
+      "lat": 51.752,
+      "lng": -0.336
+    },
+    "assetClass": "Retail",
+    "subType": "Retail Park",
+    "sizeSqm": 6331,
+    "sizeNote": null,
+    "netIncome": 2280000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6,
+    "askingPrice": 35600000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 45212000,
+    "tenure": "Leasehold",
+    "tenureNote": "Long leasehold, 154 years",
+    "leaseYearsRemaining": 154,
+    "occupancyPct": null,
+    "waultYears": 6,
+    "tenants": "TK Maxx; Next; Boots; JD Sports; PureGym; Burger King; Greggs; Card Factory",
+    "vacant": false,
+    "summary": "Prime, regionally dominant scheme adjacent to an owner-occupied Sainsbury's.",
+    "highlights": [
+      "Long leasehold, 154 years",
+      "Regionally dominant scheme",
+      "Strong national tenant line-up"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-colney-fields-shopping-park.jpg",
+        "alt": "Colney Fields Shopping Park, St Albans"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 14,
+      "section": "Out Of Town Retail"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-034",
+    "name": "St Georges Retail Park",
+    "region": "UK",
+    "country": "England",
+    "area": "Yorkshire And The Humber",
+    "city": "Leeds",
+    "coordinates": {
+      "lat": 53.8008,
+      "lng": -1.5491
+    },
+    "assetClass": "Retail",
+    "subType": "Retail Park",
+    "sizeSqm": 5975,
+    "sizeNote": null,
+    "netIncome": 1220000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6.35,
+    "askingPrice": 18000000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 22860000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 15,
+    "tenants": "Aldi; B&M; McDonald's; Greggs; Costa; Subway; Card Factory",
+    "vacant": false,
+    "summary": "Prime new-build foodstore-anchored retail park in Leeds.",
+    "highlights": [
+      "Foodstore-anchored (Aldi)",
+      "15 years to expiry",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-st-georges-retail-park.jpg",
+        "alt": "St Georges Retail Park, Leeds"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 14,
+      "section": "Out Of Town Retail"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-035",
+    "name": "B&Q, Sunderland",
+    "region": "UK",
+    "country": "England",
+    "area": "North East",
+    "city": "Sunderland",
+    "coordinates": {
+      "lat": 54.9069,
+      "lng": -1.3838
+    },
+    "assetClass": "Retail",
+    "subType": "DIY Retail Warehouse",
+    "sizeSqm": 4522,
+    "sizeNote": null,
+    "netIncome": 566000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 7,
+    "askingPrice": 7600000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 9652000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 8.3,
+    "tenants": "B&Q",
+    "vacant": false,
+    "summary": "Dominant, strongly trading SOLUS DIY investment let to B&Q.",
+    "highlights": [
+      "Let to B&Q",
+      "8.3 years to expiry",
+      "Freehold"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-bandq-sunderland.jpg",
+        "alt": "B&Q, Sunderland, Sunderland"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 14,
+      "section": "Out Of Town Retail"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-036",
+    "name": "Skoda And SEAT, Feeder Road",
+    "region": "UK",
+    "country": "England",
+    "area": "South West",
+    "city": "Bristol",
+    "coordinates": {
+      "lat": 51.458,
+      "lng": -2.575
+    },
+    "assetClass": "Other",
+    "subType": "Car Showroom",
+    "sizeSqm": 1582,
+    "sizeNote": null,
+    "netIncome": 238655,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 7,
+    "askingPrice": 3200000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 4064000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 8.5,
+    "tenants": "VW Group UK Limited",
+    "vacant": false,
+    "summary": "Well-located car showroom in a highly affluent Bristol location.",
+    "highlights": [
+      "Let to VW Group UK Limited",
+      "Five-yearly upward-only RPI reviews, collar 2% cap 2.5%",
+      "About 8.5 years"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-skoda-and-seat-feeder-road.jpg",
+        "alt": "Skoda And SEAT, Feeder Road, Bristol"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 15,
+      "section": "Automotive"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-037",
+    "name": "Audi, Prospect Park",
+    "region": "UK",
+    "country": "England",
+    "area": "East of England",
+    "city": "Bedford",
+    "coordinates": {
+      "lat": 52.136,
+      "lng": -0.4685
+    },
+    "assetClass": "Other",
+    "subType": "Car Dealership",
+    "sizeSqm": 2435,
+    "sizeNote": null,
+    "netIncome": 280000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6,
+    "askingPrice": 4400000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 5588000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 17.7,
+    "tenants": "Vindis Group Limited",
+    "vacant": false,
+    "summary": "Purpose-built Audi dealership, significantly extended in 2016, in a strategic location.",
+    "highlights": [
+      "Let to Vindis Group Limited",
+      "17.7-year WAULT",
+      "Five-yearly upward-only CPIH reviews, collar 1% cap 3%"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-audi-prospect-park.jpg",
+        "alt": "Audi, Prospect Park, Bedford"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 15,
+      "section": "Automotive"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-038",
+    "name": "VW Vans, Bath Road",
+    "region": "UK",
+    "country": "England",
+    "area": "South East",
+    "city": "Reading",
+    "coordinates": {
+      "lat": 51.4543,
+      "lng": -0.9781
+    },
+    "assetClass": "Other",
+    "subType": "Car Dealership",
+    "sizeSqm": 1006,
+    "sizeNote": null,
+    "netIncome": 194460,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 7,
+    "askingPrice": 2610000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 3314700,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 8.5,
+    "tenants": "VW Group UK Limited",
+    "vacant": false,
+    "summary": "Prominent car dealership on one of Reading's key arterial routes.",
+    "highlights": [
+      "Let to VW Group UK Limited",
+      "Five-yearly upward-only RPI reviews, collar 2% cap 2.5%",
+      "About 8.5 years"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-vw-vans-bath-road.jpg",
+        "alt": "VW Vans, Bath Road, Reading"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 15,
+      "section": "Automotive"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-039",
+    "name": "4 Union Road",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.472,
+      "lng": -0.123
+    },
+    "assetClass": "Other",
+    "subType": "Vacant Studio",
+    "sizeSqm": 159,
+    "sizeNote": null,
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": null,
+    "askingPrice": 460000,
+    "priceType": "guide",
+    "currency": "GBP",
+    "askingPriceUSD": 584200,
+    "tenure": "Leasehold",
+    "tenureNote": "Long leasehold (term not stated)",
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "Vacant",
+    "vacant": true,
+    "summary": "Vacant studio over three floors in Stockwell with prior approval for residential use.",
+    "highlights": [
+      "Prior approval for residential use",
+      "EPC rating A",
+      "Auction guide price 460,000+"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-4-union-road.jpg",
+        "alt": "4 Union Road, London"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 16,
+      "section": "Auctions"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-040",
+    "name": "Travelodge Edinburgh Rose Street",
+    "region": "UK",
+    "country": "Scotland",
+    "area": "Scotland",
+    "city": "Edinburgh",
+    "coordinates": {
+      "lat": 55.952,
+      "lng": -3.195
+    },
+    "assetClass": "Hotels",
+    "subType": "Hotel",
+    "sizeSqm": null,
+    "sizeNote": "43 beds and one retail unit",
+    "netIncome": 458479,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6.2,
+    "askingPrice": 6930000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 8801100,
+    "tenure": "Freehold",
+    "tenureNote": "Heritable interest (Scottish freehold)",
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 20.1,
+    "tenants": "Travelodge Hotels Ltd",
+    "vacant": false,
+    "summary": "Long-let hotel in the heart of Edinburgh city centre with five-yearly uncapped RPI reviews.",
+    "highlights": [
+      "Let to Travelodge, 20.1 years",
+      "Five-yearly uncapped RPI reviews",
+      "One retail unit"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-travelodge-edinburgh-rose-street.jpg",
+        "alt": "Travelodge Edinburgh Rose Street, Edinburgh"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 17,
+      "section": "Alternative"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-041",
+    "name": "140 Minories And 8 India Street",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.512,
+      "lng": -0.075
+    },
+    "assetClass": "Hotels",
+    "subType": "Aparthotel",
+    "sizeSqm": null,
+    "sizeNote": "33 apartments plus restaurant",
+    "netIncome": 1245000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": 6.06,
+    "askingPrice": 19250000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 24447500,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 4.7,
+    "tenants": "Stay&Co UK Ltd (guaranteed by Gold Tree Accommodation Limited)",
+    "vacant": false,
+    "summary": "Rare aparthotel and restaurant opportunity in the City of London, operating under the Kula brand.",
+    "highlights": [
+      "33 apartments operating as Kula",
+      "Restaurant unit",
+      "Guaranteed by Gold Tree Accommodation Limited"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-140-minories-and-8-india-street.jpg",
+        "alt": "140 Minories And 8 India Street, London"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 17,
+      "section": "Alternative"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-042",
+    "name": "Premier Inn West Thurrock",
+    "region": "UK",
+    "country": "England",
+    "area": "East of England",
+    "city": "West Thurrock",
+    "coordinates": {
+      "lat": 51.485,
+      "lng": 0.283
+    },
+    "assetClass": "Hotels",
+    "subType": "Hotel",
+    "sizeSqm": null,
+    "sizeNote": "193 beds",
+    "netIncome": 1040020,
+    "incomeBasis": "Topped-up rent",
+    "yieldPct": 6.5,
+    "askingPrice": 14980000,
+    "priceType": "asking",
+    "currency": "GBP",
+    "askingPriceUSD": 19024600,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 10,
+    "tenants": "Premier Inn Hotels Ltd",
+    "vacant": false,
+    "summary": "Strategic M25 orbital hotel with attractive five-yearly RPI reviews and significant tenant investment.",
+    "highlights": [
+      "193-bed Premier Inn on the M25",
+      "Five-yearly RPI reviews",
+      "Significant tenant investment"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-premier-inn-west-thurrock.jpg",
+        "alt": "Premier Inn West Thurrock, West Thurrock"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 17,
+      "section": "Alternative"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-043",
+    "name": "Theobalds Park Estate",
+    "region": "UK",
+    "country": "England",
+    "area": "East of England",
+    "city": "Waltham Cross",
+    "coordinates": {
+      "lat": 51.686,
+      "lng": -0.034
+    },
+    "assetClass": "Hotels",
+    "subType": "Country House Hotel",
+    "sizeSqm": 9937,
+    "sizeNote": "140 en-suite bedrooms; 55 acres of grounds",
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": null,
+    "askingPrice": 12500000,
+    "priceType": "guide",
+    "currency": "GBP",
+    "askingPriceUSD": 15875000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "Vacant possession",
+    "vacant": true,
+    "summary": "Georgian mansion house set in 55 acres of grounds with 140 en-suite bedrooms, free of any management.",
+    "highlights": [
+      "Vacant possession",
+      "Close to the M25 (1.6 miles) and central London (15 miles)",
+      "Two restaurants and 16 function rooms"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-theobalds-park-estate.jpg",
+        "alt": "Theobalds Park Estate, Waltham Cross"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 18,
+      "section": "Hotels"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-044",
+    "name": "Leonardo Heathrow Hotel",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "Heathrow",
+    "coordinates": {
+      "lat": 51.4825,
+      "lng": -0.45
+    },
+    "assetClass": "Hotels",
+    "subType": "Airport Hotel",
+    "sizeSqm": null,
+    "sizeNote": "230 en-suite bedrooms on a 2.42 acre site",
+    "netIncome": 1700000,
+    "incomeBasis": "Passing rent",
+    "yieldPct": null,
+    "askingPrice": 30000000,
+    "priceType": "guide",
+    "currency": "GBP",
+    "askingPriceUSD": 38100000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": 15,
+    "tenants": "Leonardo",
+    "vacant": false,
+    "summary": "Purpose-built hotel on the Bath Road with 230 bedrooms, let to Leonardo on an RPI-linked lease.",
+    "highlights": [
+      "Just over 15 years remaining, RPI indexed",
+      "Rent expected to exceed 2m at the March 2025 review",
+      "Option for vacant possession via a landlord-only break"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-leonardo-heathrow-hotel.jpg",
+        "alt": "Leonardo Heathrow Hotel, Heathrow"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 18,
+      "section": "Hotels"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-045",
+    "name": "Duchally Country Estate",
+    "region": "UK",
+    "country": "Scotland",
+    "area": "Scotland",
+    "city": "Gleneagles",
+    "coordinates": {
+      "lat": 56.2918,
+      "lng": -3.77
+    },
+    "assetClass": "Hotels",
+    "subType": "Country Estate Hotel",
+    "sizeSqm": null,
+    "sizeNote": "27-acre estate, 9-bedroom hotel and 27 lodges",
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": null,
+    "askingPrice": 5750000,
+    "priceType": "guide",
+    "currency": "GBP",
+    "askingPriceUSD": 7302500,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "Elegant estate at the foot of the Scottish Highlands with a 9-bedroom hotel, leisure complex and 27 lodges.",
+    "highlights": [
+      "27 lodges included, a further 24 on a leaseback programme",
+      "Planning permission for 40 apartments",
+      "Sale of the shares in the holding company"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-duchally-country-estate.jpg",
+        "alt": "Duchally Country Estate, Gleneagles"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 18,
+      "section": "Hotels"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-046",
+    "name": "Upper Grosvenor Street",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.511,
+      "lng": -0.156
+    },
+    "assetClass": "Other",
+    "subType": "Residential Investment",
+    "sizeSqm": 1468.2,
+    "sizeNote": "5 residential units (4 flats and 1 town house); gross internal area",
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": null,
+    "askingPrice": 36000000,
+    "priceType": "guide",
+    "currency": "GBP",
+    "askingPriceUSD": 45720000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "Stone-fronted residential building in super-prime Mayfair with refurbishment and redevelopment potential.",
+    "highlights": [
+      "Corner plot on Upper Grosvenor Street and Park Street",
+      "Five substantial apartments, 13,381 sq ft NSA",
+      "Potential for subdivision and a roof terrace"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-upper-grosvenor-street.jpg",
+        "alt": "Upper Grosvenor Street, London"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 22,
+      "section": "Residential Tenanted Investment"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-047",
+    "name": "Strathmore Court",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.526,
+      "lng": -0.162
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Residential And Retail Investment",
+    "sizeSqm": 3627,
+    "sizeNote": "21 residential units and 10 retail units; net sales area (gross 50,375 sq ft)",
+    "netIncome": null,
+    "incomeBasis": null,
+    "yieldPct": null,
+    "askingPrice": 60000000,
+    "priceType": "guide",
+    "currency": "GBP",
+    "askingPriceUSD": 76200000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "Freehold residential block with ten let retail units, offered with a refurbishment opportunity.",
+    "highlights": [
+      "ERV of 2.18m pa including commercial",
+      "Refurbishment could lift residential ERV to 2.6m",
+      "10 retail units let on commercial tenancies"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-strathmore-court.jpg",
+        "alt": "Strathmore Court, London"
+      }
+    ],
+    "advisor": {
+      "name": "Eleanor Whitfield",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 20 7946 0101",
+      "email": "eleanor.whitfield@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 22,
+      "section": "Residential Tenanted Investment"
+    },
+    "sourceNotes": []
+  },
+  {
+    "id": "uk-048",
+    "name": "38 Heath Drive",
+    "region": "UK",
+    "country": "England",
+    "area": "London",
+    "city": "London",
+    "coordinates": {
+      "lat": 51.548,
+      "lng": -0.19
+    },
+    "assetClass": "Other",
+    "subType": "Residential Investment",
+    "sizeSqm": 2054,
+    "sizeNote": "21 residential units; net sales area (gross 27,002 sq ft)",
+    "netIncome": 943541,
+    "incomeBasis": "Passing rent",
+    "yieldPct": null,
+    "askingPrice": 20000000,
+    "priceType": "guide",
+    "currency": "GBP",
+    "askingPriceUSD": 25400000,
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": null,
+    "waultYears": null,
+    "tenants": "Fully occupied",
+    "vacant": false,
+    "summary": "Practically complete 2017 apartment building in West Hampstead, fully occupied and producing 943,541 per annum.",
+    "highlights": [
+      "21 apartments",
+      "Fully occupied",
+      "Estimated rental pricing about 1m per annum"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/uk-38-heath-drive.jpg",
+        "alt": "38 Heath Drive, London"
+      }
+    ],
+    "advisor": {
+      "name": "James Carrow",
+      "title": "Partner, Capital Markets",
+      "phone": "+44 161 496 0102",
+      "email": "james.carrow@example.com"
+    },
+    "confidential": false,
+    "isSampleData": false,
+    "source": {
+      "document": "Knight Frank Private Office, UK & Ireland Investment Opportunities, October 2024",
+      "page": 22,
+      "section": "Residential Tenanted Investment"
+    },
+    "sourceNotes": []
   }
 ]

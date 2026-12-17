@@ -5,70 +5,158 @@ import { REGIONS } from './regions'
 import type { Property } from '@/types/property'
 
 const properties = raw as unknown as Property[]
+const fictional = properties.filter((p) => p.region !== 'UK')
+const uk = properties.filter((p) => p.region === 'UK')
 const IND = 'Industrial, Logistics & Data Centres'
+const ASSET_CLASSES = [IND, 'Retail', 'Offices', 'Hotels', 'Mixed Use', 'Other']
 
-describe('sample dataset', () => {
-  it('has 36 properties with unique ids', () => {
-    expect(properties).toHaveLength(36)
-    expect(new Set(properties.map((p) => p.id)).size).toBe(36)
+// Lists the real filenames, so a wrong upper or lower case letter fails here and not only on Netlify.
+const photos = Object.keys(import.meta.glob('/public/images/properties/*.jpg')).map((path) =>
+  path.replace('/public', ''),
+)
+
+describe('whole dataset', () => {
+  it('has 78 properties with unique ids', () => {
+    expect(properties).toHaveLength(78)
+    expect(new Set(properties.map((p) => p.id)).size).toBe(78)
   })
 
   it('has the agreed number of properties per region', () => {
-    const expected = { Asia: 4, Australia: 3, Europe: 8, UK: 6, USA: 5, Africa: 3, 'Middle East': 4, 'Rest of the World': 3 }
+    const expected = { Asia: 4, Australia: 3, Europe: 8, UK: 48, USA: 5, Africa: 3, 'Middle East': 4, 'Rest of the World': 3 }
     for (const { name } of REGIONS) {
       expect(properties.filter((p) => p.region === name)).toHaveLength(expected[name])
     }
   })
 
-  it('labels every property as sample data', () => {
-    expect(properties.every((p) => p.isSampleData === true)).toBe(true)
-  })
-
-  it('covers every asset class', () => {
-    const classes = new Set(properties.map((p) => p.assetClass))
-    expect(classes.size).toBe(6)
-  })
-
-  it('keeps price consistent with income and yield (within rounding)', () => {
-    for (const p of properties) {
-      const impliedYield = (p.netIncome / p.askingPrice) * 100
-      expect(Math.abs(impliedYield - p.yieldPct) / p.yieldPct, p.name).toBeLessThan(0.01)
-    }
+  it('covers every asset class and uses no others', () => {
+    expect(new Set(properties.map((p) => p.assetClass))).toEqual(new Set(ASSET_CLASSES))
   })
 
   it('keeps the USD price consistent with the fixed exchange rates', () => {
     for (const p of properties) {
       const rate = (fx.usdPerUnit as Record<string, number>)[p.currency]
-      expect(p.askingPriceUSD, p.name).toBe(Math.round(p.askingPrice * rate))
+      const expected = p.askingPrice === null ? null : Math.round(p.askingPrice * rate)
+      expect(p.askingPriceUSD, p.name).toBe(expected)
     }
   })
 
-  it('gives every advisor a well-formed email with no whitespace', () => {
+  it('gives every advisor a well-formed, fictional email with no whitespace', () => {
     for (const p of properties) {
       expect(p.advisor.email, p.name).not.toMatch(/\s/)
-      expect(p.advisor.email, p.name).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+      expect(p.advisor.email, p.name).toMatch(/^[^\s@]+@example\.com$/)
     }
   })
 
-  it('only gives lease years to leasehold properties', () => {
+  it('ships no internal source notes', () => {
+    for (const p of properties) expect(p.sourceNotes, p.name).toEqual([])
+  })
+
+  it('never gives lease years to freehold properties', () => {
     for (const p of properties) {
+      if (p.tenure === 'Freehold') expect(p.leaseYearsRemaining, p.name).toBeNull()
+    }
+  })
+})
+
+describe('fictional records (every region except the UK)', () => {
+  it('are labelled as sample data with no source', () => {
+    for (const p of fictional) {
+      expect(p.isSampleData, p.name).toBe(true)
+      expect(p.source, p.name).toBeNull()
+    }
+  })
+
+  it('keep price consistent with income and yield (within rounding)', () => {
+    for (const p of fictional) {
+      if (p.netIncome === null || p.askingPrice === null || p.yieldPct === null) {
+        throw new Error(`${p.name} is missing a figure`)
+      }
+      const impliedYield = (p.netIncome / p.askingPrice) * 100
+      expect(Math.abs(impliedYield - p.yieldPct) / p.yieldPct, p.name).toBeLessThan(0.01)
+    }
+  })
+
+  it('state the lease years on every leasehold', () => {
+    for (const p of fictional) {
       if (p.tenure === 'Leasehold') expect(p.leaseYearsRemaining, p.name).toBeGreaterThan(0)
-      else expect(p.leaseYearsRemaining, p.name).toBeNull()
+    }
+  })
+})
+
+describe('real UK records', () => {
+  it('are labelled as real, with the brochure page they came from', () => {
+    for (const p of uk) {
+      expect(p.isSampleData, p.name).toBe(false)
+      expect(p.source?.document, p.name).toContain('October 2024')
+      expect(p.source?.page, p.name).toBeGreaterThan(0)
+      expect(p.source?.section, p.name).toBeTruthy()
+    }
+  })
+
+  it('have the required fields', () => {
+    for (const p of uk) {
+      for (const key of ['id', 'name', 'city', 'area', 'subType', 'summary'] as const) {
+        expect(p[key], `${p.id} ${key}`).toBeTruthy()
+      }
+      expect(p.currency, p.name).toBe('GBP')
+      expect(p.highlights.length, p.name).toBeGreaterThan(0)
+      expect(Number.isFinite(p.coordinates.lat) && Number.isFinite(p.coordinates.lng), p.name).toBe(true)
+    }
+  })
+
+  it('use valid asset class, tenure and country values', () => {
+    for (const p of uk) {
+      expect(ASSET_CLASSES, p.name).toContain(p.assetClass)
+      expect(['Freehold', 'Leasehold'], p.name).toContain(p.tenure)
+      expect(['England', 'Scotland'], p.name).toContain(p.country)
+    }
+  })
+
+  it('have a price type that matches whether a price exists', () => {
+    for (const p of uk) {
+      expect(['asking', 'guide', 'on-application'], p.name).toContain(p.priceType)
+      expect(p.askingPrice === null, p.name).toBe(p.priceType === 'on-application')
+    }
+  })
+
+  it('use null, never zero, for figures that are not stated', () => {
+    for (const p of uk) {
+      for (const value of [p.sizeSqm, p.netIncome, p.yieldPct, p.askingPrice, p.waultYears, p.leaseYearsRemaining]) {
+        if (value !== null) expect(value, p.name).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('each have a photo that exists in public/images/properties', () => {
+    for (const p of uk) {
+      expect(p.images.length, p.name).toBeGreaterThan(0)
+      for (const image of p.images) {
+        expect(photos, p.name).toContain(image.src)
+        expect(image.alt, p.name).toBeTruthy()
+      }
     }
   })
 })
 
 // These guarantee the four example assistant queries return something useful.
 describe('example query coverage', () => {
-  it('has at least 4 UK offices', () => {
-    expect(properties.filter((p) => p.region === 'UK' && p.assetClass === 'Offices').length).toBeGreaterThanOrEqual(4)
+  it('has at least 4 UK offices with a stated yield, so the top three can be ranked', () => {
+    const ranked = uk.filter((p) => p.assetClass === 'Offices' && p.yieldPct !== null)
+    expect(ranked.length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('has European logistics assets yielding above 6.5%', () => {
+    const matches = properties.filter(
+      (p) => p.region === 'Europe' && p.assetClass === IND && p.yieldPct !== null && p.yieldPct > 6.5,
+    )
+    expect(matches.length).toBeGreaterThanOrEqual(1)
   })
 
   it('has a UAE hotel below AED 500m and one above', () => {
     const uaeHotels = properties.filter((p) => p.country === 'United Arab Emirates' && p.assetClass === 'Hotels')
     expect(uaeHotels.every((p) => p.currency === 'AED')).toBe(true)
-    expect(uaeHotels.some((p) => p.askingPrice < 500_000_000)).toBe(true)
-    expect(uaeHotels.some((p) => p.askingPrice > 500_000_000)).toBe(true)
+    expect(uaeHotels.some((p) => p.askingPrice !== null && p.askingPrice < 500_000_000)).toBe(true)
+    expect(uaeHotels.some((p) => p.askingPrice !== null && p.askingPrice > 500_000_000)).toBe(true)
   })
 
   describe('European logistics priced EUR 50m to 150m with yield above 6%', () => {
@@ -77,6 +165,8 @@ describe('example query coverage', () => {
         p.region === 'Europe' &&
         p.assetClass === IND &&
         p.currency === 'EUR' &&
+        p.askingPrice !== null &&
+        p.yieldPct !== null &&
         p.askingPrice >= 50_000_000 &&
         p.askingPrice <= 150_000_000 &&
         p.yieldPct > 6,
