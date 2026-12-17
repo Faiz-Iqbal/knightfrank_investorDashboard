@@ -1,8 +1,8 @@
-import { Loader2 } from 'lucide-react'
+import { Loader2, ShieldCheck } from 'lucide-react'
 import { useState, type ClipboardEvent, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { CodeInput } from '@/components/CodeInput'
 import { Label } from '@/components/ui/label'
 import { DEMO_INVESTOR } from '@/data/demo-investor'
 import { digitsOnly } from '@/lib/demoAuth'
@@ -52,25 +52,21 @@ export default function VerifyPage() {
 
   return (
     <section className="w-full max-w-md self-center">
+      <ShieldCheck className="mb-4 size-8 text-kf-green" strokeWidth={1.5} aria-hidden="true" />
       <h1 className="mb-3 font-serif text-5xl">Two-Step Verification</h1>
       <p className="mb-8 text-[15px] text-muted">Enter the 6-digit code from your authenticator app.</p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate aria-busy={loading}>
         <div className="flex flex-col gap-2">
           <Label htmlFor="code">Authenticator Code</Label>
-          <Input
+          <CodeInput
             id="code"
-            name="code"
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={CODE_LENGTH}
+            length={CODE_LENGTH}
             value={code}
             onChange={(e) => setCode(digitsOnly(e.target.value))}
             onPaste={handlePaste}
             disabled={loading}
-            required
-            aria-invalid={error ? true : undefined}
+            invalid={Boolean(error)}
             aria-describedby={error ? 'verify-feedback' : undefined}
           />
         </div>

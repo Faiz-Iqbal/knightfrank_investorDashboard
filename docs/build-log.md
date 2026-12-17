@@ -61,3 +61,8 @@ Entry format:
 - Built: a second sign-in step at `/login/verify` asking for a hardcoded demo code (shown on both screens and labelled as simulated); a `passwordPassed` session flag that is never saved, so a refresh mid-flow returns to `/login`; pure `isPasswordCorrect`, `isCodeCorrect` and `digitsOnly` checks; a shared `AuthLayout` route so the cover photo, logo and footer stay mounted between the steps; code field that strips non-digits when typing and pasting; 13 new tests (44 in total); CLAUDE.md and `readme.md` updated. Checked the whole flow in Chrome at 1440x900 and 390x844. Found and fixed a bug where "Back To Login" forgot the page the user was heading to.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-17: Authenticator code boxes and icon
+- Built: a `CodeInput` component that draws six boxes over one real, invisible input (typing, paste, autofill and the numeric keypad work as before; the caret is always kept at the end); the next box to fill gets a 2px green border, which doubles as the keyboard focus indicator; a muted ink border after a wrong code; a 32px green `ShieldCheck` above the verify heading. Checked in Chrome at 1440x900 and 390x844, and the full sign-in flow script still passes.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
