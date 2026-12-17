@@ -1,21 +1,18 @@
-import { Button } from '@/components/ui/button'
+import { Navigate, Route, Routes } from 'react-router'
+import { ProtectedRoute } from '@/components/ProtectedRoute'
+import LoginPage from '@/pages/LoginPage'
+import RegionPlaceholderPage from '@/pages/RegionPlaceholderPage'
+import RegionsPage from '@/pages/RegionsPage'
 
-// Slice 1 check page: proves tokens, fonts and square components. Replaced in slice 3.
 export default function App() {
   return (
-    <main className="p-12 flex flex-col gap-6">
-      <h1 className="font-serif text-5xl">Setup Check<span className="text-kf-red">.</span></h1>
-      <p className="text-muted">Inter body text, 58,000 sqm, 6.6%.</p>
-      <div className="flex gap-3">
-        <span className="size-16 bg-kf-green" />
-        <span className="size-16 bg-kf-red" />
-        <span className="size-16 bg-surface border border-border" />
-      </div>
-      <div className="flex gap-3">
-        <Button>Primary</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="text">Text Only</Button>
-      </div>
-    </main>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/regions" element={<RegionsPage />} />
+        <Route path="/region/:slug" element={<RegionPlaceholderPage />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/regions" replace />} />
+    </Routes>
   )
 }

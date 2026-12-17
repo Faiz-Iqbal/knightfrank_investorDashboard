@@ -21,3 +21,8 @@ Entry format:
 - Fix: advisor emails for three-word names (e.g. "Mei Lin Tan") contained a space; the generator now replaces every space, and a test checks all emails.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-17: Slice 3, Login
+- Built: demo investor constant; persisted Zustand session store (flag only, no password); `ProtectedRoute` with return-to-page; routes for `/login`, `/regions` and `/region/:slug` (stubs); split-screen login page with loading state, aria-live error, associated labels, autocomplete attributes and a demo credentials note; `Logo` (text placeholder), `Tagline`, `Input` and `Label` components. Checked in Chrome at 1440, 800 and 390px.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
