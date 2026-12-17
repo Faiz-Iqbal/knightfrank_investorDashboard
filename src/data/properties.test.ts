@@ -43,6 +43,13 @@ describe('sample dataset', () => {
     }
   })
 
+  it('gives every advisor a well-formed email with no whitespace', () => {
+    for (const p of properties) {
+      expect(p.advisor.email, p.name).not.toMatch(/\s/)
+      expect(p.advisor.email, p.name).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+    }
+  })
+
   it('only gives lease years to leasehold properties', () => {
     for (const p of properties) {
       if (p.tenure === 'Leasehold') expect(p.leaseYearsRemaining, p.name).toBeGreaterThan(0)

@@ -14,7 +14,7 @@ const adv = (name: string, phone: string): Advisor => ({
   name,
   title: 'Partner, Capital Markets',
   phone,
-  email: `${name.toLowerCase().replace(/[^a-z ]/g, '').replace(' ', '.')}@example.com`,
+  email: `${name.toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, '.')}@example.com`,
 })
 
 const ADVISORS: Record<Region, Advisor[]> = {

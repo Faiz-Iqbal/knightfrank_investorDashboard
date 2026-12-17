@@ -68,7 +68,7 @@
       "name": "Mei Lin Tan",
       "title": "Partner, Capital Markets",
       "phone": "+65 6555 0141",
-      "email": "mei.lin tan@example.com"
+      "email": "mei.lin.tan@example.com"
     },
     "confidential": false,
     "isSampleData": true
@@ -142,7 +142,7 @@
       "name": "Mei Lin Tan",
       "title": "Partner, Capital Markets",
       "phone": "+65 6555 0141",
-      "email": "mei.lin tan@example.com"
+      "email": "mei.lin.tan@example.com"
     },
     "confidential": false,
     "isSampleData": true
@@ -1141,7 +1141,7 @@
       "name": "Omar Al Farsi",
       "title": "Partner, Capital Markets",
       "phone": "+971 4 555 0123",
-      "email": "omar.al farsi@example.com"
+      "email": "omar.al.farsi@example.com"
     },
     "confidential": false,
     "isSampleData": true
@@ -1215,7 +1215,7 @@
       "name": "Omar Al Farsi",
       "title": "Partner, Capital Markets",
       "phone": "+971 4 555 0123",
-      "email": "omar.al farsi@example.com"
+      "email": "omar.al.farsi@example.com"
     },
     "confidential": false,
     "isSampleData": true

@@ -18,5 +18,6 @@ Entry format:
 
 ## 2026-12-17: Slice 2, Data and Types
 - Built: `Property` types; region list with slugs; fixed exchange rates; generator script with 36 fictional properties (`npm run data:generate`) that calculates price from income and yield; `computeRegionStats`; a minimal `useProperties` hook; 14 tests covering counts, price and USD consistency and the example-query guarantees (4+ UK offices, UAE hotels below and above AED 500m, 2+ freehold and 1+ leasehold European logistics at EUR 50m to 150m above 6%).
+- Fix: advisor emails for three-word names (e.g. "Mei Lin Tan") contained a space; the generator now replaces every space, and a test checks all emails.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
