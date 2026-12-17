@@ -1,14 +1,19 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { AppLayout } from '@/components/AppLayout'
+import { AuthLayout } from '@/components/AuthLayout'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import LoginPage from '@/pages/LoginPage'
 import RegionPlaceholderPage from '@/pages/RegionPlaceholderPage'
 import RegionsPage from '@/pages/RegionsPage'
+import VerifyPage from '@/pages/VerifyPage'
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
+      <Route element={<AuthLayout />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login/verify" element={<VerifyPage />} />
+      </Route>
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/regions" element={<RegionsPage />} />

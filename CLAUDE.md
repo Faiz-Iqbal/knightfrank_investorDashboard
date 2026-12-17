@@ -95,7 +95,10 @@ Style rules:
 
 ## Screens (core scope)
 1. Login: branded, demo credentials shown in a small note, error and loading states.
-   Tagline and vision line at the foot.
+   Tagline and vision line at the foot. A second step at `/login/verify` asks for a simulated
+   6-digit authenticator code (the demo code is shown on both screens). Both steps share one layout
+   (cover photo, logo, tagline, vision line); only the form area changes. A refresh in the middle
+   of the flow returns to `/login`.
 2. Region landing (gateway): header, greeting, 8 square region tiles (Asia, Australia, Europe, UK,
    USA, Africa, Middle East, Rest of the World) each with an image, opportunity count and yield
    range. No AI assistant here. The goal is investment OPPORTUNITIES, not existing holdings.
@@ -226,6 +229,7 @@ I am new to React and must be able to explain every part of this code in a live 
 - `npm test` run the parser and filter unit tests
 
 ## Not building (document in the tech note)
-Production authentication, real IM/NDA signing, back-office admin, real payments,
+Production authentication, real multi-factor authentication (the authenticator code step is
+simulated with a public demo code), real IM/NDA signing, back-office admin, real payments,
 real-time data, multi-user accounts, and a live LLM-powered assistant (the assistant is
 rule-based; a real LLM would plug in behind `parseQuery`). Login uses demo credentials only.

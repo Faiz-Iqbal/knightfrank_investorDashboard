@@ -5,4 +5,6 @@ export const DEMO_INVESTOR = {
   username: 'investor',
   email: 'investor@example.com',
   password: 'Welcome2026',
+  // Demo only, and public: it is shown on the login and verify screens. Not real authentication.
+  authenticatorCode: '482913',
 } as const

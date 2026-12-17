@@ -56,3 +56,8 @@ Entry format:
 - Built: the login cover photo now shows as a flat banner above the logo and form below 1024px (160px tall on phones, 220px from 640px), and stays the left half of the page from 1024px up. It is one image element, so it is fetched once at every size. Checked in Chrome at six window sizes, including the wrong-password error at 390px.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-17: Simulated authenticator code step
+- Built: a second sign-in step at `/login/verify` asking for a hardcoded demo code (shown on both screens and labelled as simulated); a `passwordPassed` session flag that is never saved, so a refresh mid-flow returns to `/login`; pure `isPasswordCorrect`, `isCodeCorrect` and `digitsOnly` checks; a shared `AuthLayout` route so the cover photo, logo and footer stay mounted between the steps; code field that strips non-digits when typing and pasting; 13 new tests (44 in total); CLAUDE.md and `readme.md` updated. Checked the whole flow in Chrome at 1440x900 and 390x844. Found and fixed a bug where "Back To Login" forgot the page the user was heading to.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

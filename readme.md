@@ -5,7 +5,8 @@ A working prototype of a global real estate investment portal for institutional 
 > UK listings are real and come from a Knight Frank brochure (October 2024). All other property data in this prototype is **fictional sample data**. The interface labels which is which.
 
 **Live demo:** [Netlify URL]
-**Demo login:** [email] / [password]
+**Demo login:** [email] / [password]  
+**Demo code (simulated authenticator step):** 482913
 
 ---
 
