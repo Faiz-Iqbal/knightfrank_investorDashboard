@@ -26,3 +26,8 @@ Entry format:
 - Built: demo investor constant; persisted Zustand session store (flag only, no password); `ProtectedRoute` with return-to-page; routes for `/login`, `/regions` and `/region/:slug` (stubs); split-screen login page with loading state, aria-live error, associated labels, autocomplete attributes and a demo credentials note; `Logo` (text placeholder), `Tagline`, `Input` and `Label` components. Checked in Chrome at 1440, 800 and 390px.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-17: Slice 4, Region Gateway
+- Built: `AppLayout` with green `Header` (white wordmark, Regions, inactive Favourites, Account menu with Log Out) and `Footer` (tagline and sample-data note); `RegionTile`; `ImagePlaceholder`; `RegionsPage` with greeting, title and 8 tiles whose counts and yield ranges are computed from the data, plus loading, empty and error states; `formatYield` with a test. Checked in Chrome at 1440, 800 and 390px (4, 2 and 1 columns) and against the design canvas.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

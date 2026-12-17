@@ -1,13 +1,65 @@
-import { useSessionStore } from '@/store/sessionStore'
+import { useMemo } from 'react'
+import { RegionTile } from '@/components/RegionTile'
 import { Button } from '@/components/ui/button'
+import { DEMO_INVESTOR } from '@/data/demo-investor'
+import { REGIONS } from '@/data/regions'
+import { computeRegionStats } from '@/lib/regionStats'
+import { useProperties } from '@/lib/useProperties'
 
-// Temporary stub: the real gateway arrives in slice 4.
+const gridClass = 'grid grid-cols-1 gap-6 min-[560px]:grid-cols-2 min-[1000px]:grid-cols-4'
+
 export default function RegionsPage() {
-  const logOut = useSessionStore((s) => s.logOut)
+  const { status, properties } = useProperties()
+  const stats = useMemo(() => computeRegionStats(properties), [properties])
+
   return (
-    <main className="flex flex-col items-start gap-4 p-12">
-      <h1 className="font-serif text-4xl">Global Investment Opportunities</h1>
-      <Button variant="secondary" onClick={logOut}>Log Out</Button>
+    <main className="flex flex-col gap-12 px-6 pb-16 pt-14 md:px-20">
+      <section className="flex max-w-[820px] flex-col gap-5">
+        <h1 className="font-serif text-4xl leading-tight md:text-[56px] md:leading-[60px]">
+          Global Investment Opportunities<span className="text-kf-red">.</span>
+        </h1>
+        <p className="text-lg leading-7 text-muted">
+          Hi, {DEMO_INVESTOR.name}. Select a region to explore investment opportunities across the Knight Frank
+          network.
+        </p>
+      </section>
+
+      <section aria-labelledby="regions-heading" className="flex flex-col gap-6">
+        <h2 id="regions-heading" className="text-xl font-bold">
+          Choose A Region
+        </h2>
+
+        {status === 'loading' && (
+          <div className={gridClass} role="status" aria-label="Loading regions">
+            {REGIONS.map((r) => (
+              <div key={r.slug} className="h-[300px] animate-pulse bg-surface" />
+            ))}
+          </div>
+        )}
+
+        {status === 'error' && (
+          <div role="alert" className="flex flex-col items-start gap-4 border border-border bg-surface p-6">
+            <p>We could not load the opportunities. Please try again.</p>
+            <Button variant="secondary" onClick={() => window.location.reload()}>
+              Try Again
+            </Button>
+          </div>
+        )}
+
+        {status === 'ready' && properties.length === 0 && (
+          <p className="border border-border bg-surface p-6 text-muted">
+            There are no opportunities available at the moment.
+          </p>
+        )}
+
+        {status === 'ready' && properties.length > 0 && (
+          <div className={gridClass}>
+            {stats.map((s) => (
+              <RegionTile key={s.slug} stats={s} />
+            ))}
+          </div>
+        )}
+      </section>
     </main>
   )
 }

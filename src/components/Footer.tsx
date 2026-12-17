@@ -1,0 +1,10 @@
+import { Tagline } from '@/components/Tagline'
+
+export function Footer() {
+  return (
+    <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-8 text-kf-green md:px-20">
+      <Tagline className="font-serif text-[22px] leading-7" />
+      <p className="text-xs text-muted">Properties shown are fictional sample data for demonstration only.</p>
+    </footer>
+  )
+}
