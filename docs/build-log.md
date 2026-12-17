@@ -31,3 +31,8 @@ Entry format:
 - Built: `AppLayout` with green `Header` (white wordmark, Regions, inactive Favourites, Account menu with Log Out) and `Footer` (tagline and sample-data note); `RegionTile`; `ImagePlaceholder`; `RegionsPage` with greeting, title and 8 tiles whose counts and yield ranges are computed from the data, plus loading, empty and error states; `formatYield` with a test. Checked in Chrome at 1440, 800 and 390px (4, 2 and 1 columns) and against the design canvas.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-17: Gateway fits the window on desktop
+- Built: a `fit` variant (1000px wide and 700px tall or more) that makes the gateway fill the window with two equal tile rows (minimum 200px), a flexible image area ready for `object-cover` photos, a one-line title and tighter spacing; tile names scale with tile width so none wrap. Checked at 1440x900, 1920x1080, 1280x720, 800x900 and 390x844.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

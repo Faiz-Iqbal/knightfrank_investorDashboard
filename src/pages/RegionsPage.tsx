@@ -6,25 +6,27 @@ import { REGIONS } from '@/data/regions'
 import { computeRegionStats } from '@/lib/regionStats'
 import { useProperties } from '@/lib/useProperties'
 
-const gridClass = 'grid grid-cols-1 gap-6 min-[560px]:grid-cols-2 min-[1000px]:grid-cols-4'
+// On a desktop-sized window the grid becomes two equal rows that fill the leftover height (min 200px each).
+const gridClass =
+  'grid grid-cols-1 gap-6 min-[560px]:grid-cols-2 min-[1000px]:grid-cols-4 fit:flex-1 fit:grid-rows-[repeat(2,minmax(200px,1fr))]'
 
 export default function RegionsPage() {
   const { status, properties } = useProperties()
   const stats = useMemo(() => computeRegionStats(properties), [properties])
 
   return (
-    <main className="flex flex-col gap-12 px-6 pb-16 pt-14 md:px-20">
-      <section className="flex max-w-[820px] flex-col gap-5">
-        <h1 className="font-serif text-4xl leading-tight md:text-[56px] md:leading-[60px]">
+    <main className="flex flex-1 flex-col gap-12 px-6 pb-16 pt-14 md:px-20 fit:gap-6 fit:pb-8 fit:pt-8">
+      <section className="flex flex-col gap-5 fit:gap-2">
+        <h1 className="font-serif text-4xl leading-tight md:text-[56px] md:leading-[60px] fit:whitespace-nowrap fit:text-[44px] fit:leading-[50px]">
           Global Investment Opportunities<span className="text-kf-red">.</span>
         </h1>
-        <p className="text-lg leading-7 text-muted">
+        <p className="max-w-[820px] text-lg leading-7 text-muted fit:max-w-none">
           Hi, {DEMO_INVESTOR.name}. Select a region to explore investment opportunities across the Knight Frank
           network.
         </p>
       </section>
 
-      <section aria-labelledby="regions-heading" className="flex flex-col gap-6">
+      <section aria-labelledby="regions-heading" className="flex flex-col gap-6 fit:flex-1 fit:gap-4">
         <h2 id="regions-heading" className="text-xl font-bold">
           Choose A Region
         </h2>
@@ -32,7 +34,7 @@ export default function RegionsPage() {
         {status === 'loading' && (
           <div className={gridClass} role="status" aria-label="Loading regions">
             {REGIONS.map((r) => (
-              <div key={r.slug} className="h-[300px] animate-pulse bg-surface" />
+              <div key={r.slug} className="h-[300px] animate-pulse bg-surface fit:h-auto" />
             ))}
           </div>
         )}

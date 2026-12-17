@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+/* "fit" = a desktop-sized window (1000px wide, 700px tall or more), where the
+   gateway page is laid out to fill the window with no vertical scroll. */
+@custom-variant fit (@media (min-width: 1000px) and (min-height: 700px));
+
 /* Switch off Tailwind defaults so only brand values exist:
    no stock colours, no rounded corners, no shadows. */
 @theme {

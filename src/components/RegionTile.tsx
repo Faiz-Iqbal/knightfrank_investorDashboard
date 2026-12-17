@@ -9,12 +9,17 @@ export function RegionTile({ stats }: { stats: RegionStats }) {
   return (
     <Link
       to={`/region/${slug}`}
-      className="group flex flex-col border border-border bg-white transition-colors hover:border-kf-green"
+      className="group @container flex flex-col border border-border bg-white transition-colors hover:border-kf-green"
     >
-      <ImagePlaceholder label="Region Image" className="aspect-[3/2] w-full" />
+      {/* Fixed 3:2 on smaller screens; on desktop it fills whatever height the row gives it.
+          A future photo goes here as <img className="absolute inset-0 size-full object-cover" /> */}
+      <div className="relative aspect-[3/2] w-full overflow-hidden fit:aspect-auto fit:min-h-0 fit:flex-1">
+        <ImagePlaceholder label="Region Image" className="absolute inset-0" />
+      </div>
       <div className="flex flex-col gap-3 px-5 pb-[22px] pt-5">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-serif text-[28px] leading-8">{region}</span>
+          {/* Smaller in narrow tiles so "Rest of the World" stays on one line and every image gets the same height */}
+          <span className="font-serif text-xl leading-7 @min-[290px]:text-[28px] @min-[290px]:leading-8">{region}</span>
           <ArrowRight className="size-5 shrink-0 text-kf-green" aria-hidden="true" />
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] leading-[18px] text-muted">
