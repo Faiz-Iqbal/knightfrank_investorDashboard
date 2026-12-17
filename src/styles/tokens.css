@@ -1,0 +1,23 @@
+/* Single source of truth for brand values. Components use the Tailwind
+   names mapped in index.css, never raw hex. */
+:root {
+  /* Official Knight Frank colours (2019 Quick Reference Brand Guide) */
+  --kf-red: #d50032;
+  --kf-green: #064f50;
+  --black: #000000;
+  --white: #ffffff;
+
+  /* Derived UI neutrals, not in the guide. Replace if a full palette is supplied. */
+  --ink: #1a1a1a;
+  --muted: #5b6470;
+  --border: #e3e6ea;
+  --surface: #f5f6f6;
+  --kf-green-hover: #043c3d;
+
+  /* Fonts: swap the real Suisse Int'l and Romain Headline in here only. */
+  --font-sans: 'Inter Variable', Arial, Helvetica, sans-serif;
+  --font-serif: 'Playfair Display', 'Times New Roman', Times, serif;
+
+  /* The brand is square. */
+  --radius: 0;
+}

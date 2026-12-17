@@ -46,7 +46,7 @@ Institutional investors don't browse property, they screen deals. The portal is 
 - **React Router** for navigation
 - **Static JSON** dataset, filtered in the browser
 - **localStorage** for the demo session, favourites and recently viewed
-- **Netlify** for hosting, with one **Netlify Function** for the AI assistant
+- **Netlify** for static hosting, with no backend and no API keys
 
 ### Why this stack
 
@@ -54,12 +54,12 @@ The portal is a logged-in, client-side app with a small dataset, so server rende
 
 ## AI assistant
 
-The assistant works in two steps:
+The assistant is a rule-based proof of concept, not a live language model. It simulates conversational search against the sample dataset, and the interface says so. It works in two steps:
 
-1. **Understand:** a language model converts the question into structured filters, for example `{ region, assetClass, minYield, maxPrice, tenure }`. The API call runs in a Netlify Function so the key is never exposed to the browser.
+1. **Understand:** a rule-based parser (`parseQuery`) converts the question into structured filters, for example `{ region, assetClass, minYield, maxPrice, tenure }`. It runs in the browser, so there is no backend and no API key.
 2. **Answer:** the filters run against the dataset in the browser, and the results appear as cards. Comparison questions return a side-by-side table.
 
-A rule-based keyword parser is used as a fallback, so the assistant still works if the API is unavailable.
+`parseQuery` is a single function, so a real language model could replace it later without changing the interface.
 
 Example questions it handles:
 
@@ -74,18 +74,7 @@ npm install
 npm run dev
 ```
 
-To run the assistant locally with its Netlify Function:
-
-```bash
-npm install -g netlify-cli
-netlify dev
-```
-
-Create a `.env` file in the project root:
-
-```
-ANTHROPIC_API_KEY=your_key_here
-```
+Other commands: `npm run build` (production build), `npm run lint` and `npm test`. No environment variables or API keys are needed.
 
 ## Project structure
 
@@ -95,9 +84,7 @@ src/
   pages/          Login, Landing, Listings, PropertyDetail, Compare, Favourites
   data/           properties.json (sample dataset)
   lib/            Filtering logic, formatting helpers, assistant parser
-  state/          Session, favourites and compare state
-netlify/
-  functions/      AI assistant endpoint
+  store/          Session, favourites and compare state
 ```
 
 ## Data
@@ -110,14 +97,14 @@ The project deploys to Netlify from GitHub.
 
 - Build command: `npm run build`
 - Publish directory: `dist`
-- Environment variable: `ANTHROPIC_API_KEY`
+- No environment variables or secrets
 - A `_redirects` file in `public/` routes all paths to `index.html` so client-side routing works on refresh
 
 ## Design principles
 
 Clean · Sophisticated · Visual · Concise · Intuitive · Branded
 
-One accent colour (Knight Frank navy), generous white space, strong imagery and a clear data hierarchy.
+Knight Frank green as the structural colour, with red used only as a small accent, generous white space, strong imagery and a clear data hierarchy.
 
 ## Key decisions
 

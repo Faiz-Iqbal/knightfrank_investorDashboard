@@ -1,0 +1,23 @@
+import { cva, type VariantProps } from 'class-variance-authority'
+import type { ButtonHTMLAttributes } from 'react'
+import { cn } from '@/lib/utils'
+
+const buttonVariants = cva(
+  'inline-flex items-center justify-center gap-2 h-12 px-7 text-[15px] font-semibold border transition-colors disabled:opacity-50 disabled:pointer-events-none',
+  {
+    variants: {
+      variant: {
+        primary: 'bg-primary text-primary-foreground border-primary hover:bg-kf-green-hover',
+        secondary: 'bg-white text-kf-green border-kf-green hover:bg-surface',
+        text: 'border-transparent bg-transparent text-kf-green px-0 h-auto',
+      },
+    },
+    defaultVariants: { variant: 'primary' },
+  },
+)
+
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonVariants>
+
+export function Button({ className, variant, ...props }: Props) {
+  return <button className={cn(buttonVariants({ variant }), className)} {...props} />
+}

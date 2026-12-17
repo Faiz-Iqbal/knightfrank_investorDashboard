@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Switch off Tailwind defaults so only brand values exist:
+   no stock colours, no rounded corners, no shadows. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: var(--white);
+  --color-black: var(--black);
+  --color-kf-red: var(--kf-red);
+  --color-kf-green: var(--kf-green);
+  --color-kf-green-hover: var(--kf-green-hover);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+
+  /* shadcn semantic names, pointed at brand tokens */
+  --color-background: var(--white);
+  --color-foreground: var(--ink);
+  --color-primary: var(--kf-green);
+  --color-primary-foreground: var(--white);
+  --color-secondary: var(--white);
+  --color-secondary-foreground: var(--kf-green);
+  --color-accent: var(--surface);
+  --color-accent-foreground: var(--ink);
+  --color-muted-foreground: var(--muted);
+  --color-input: var(--border);
+  --color-ring: var(--kf-green);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+@layer base {
+  html { font-family: var(--font-sans); color: var(--ink); background: var(--white); }
+  body { margin: 0; font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--kf-green); outline-offset: 2px; }
+}

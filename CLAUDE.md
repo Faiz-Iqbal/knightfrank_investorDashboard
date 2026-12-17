@@ -133,8 +133,9 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
 - Confidential properties show a limited view until "access" is requested (mock flow).
 
 ## Navigation and state
-- Region, country, asset class, filters, sort and search text live in URL query params,
-  so switching is instant, shareable and survives refresh and back/forward.
+- The region lives in the path (`/region/:slug`). Country, asset class, filters, sort and search
+  text live in URL query params, so switching is instant, shareable and survives refresh and
+  back/forward.
 - Zustand holds only things that are not in the URL: session, favourites, compare list,
   recently viewed.
 - The persistent top bar appears on all authenticated pages. Changing a selector must
@@ -199,8 +200,9 @@ I am new to React and must be able to explain every part of this code in a live 
 - Use lowercase, hyphenated filenames for images, data and assets. macOS ignores filename
   case but Netlify's Linux build does not, so mismatched case breaks the live site.
 - Never commit `node_modules`, `dist` or `.env`. Keep the default Vite `.gitignore`.
-- The repo already contains `CLAUDE.md`, `docs/` and `public/brand/`. When scaffolding, never
-  overwrite or delete existing files; merge into the existing folders.
+- The repo already contains `CLAUDE.md` and `readme.md`. `docs/` and `public/brand/` (with a
+  `.gitkeep`) are created during setup. When scaffolding, never overwrite or delete existing
+  files. Vite's template `README.md` must not replace `readme.md` (macOS ignores filename case).
 
 ## Commands
 - `npm run dev` start locally
