@@ -105,7 +105,7 @@ The project deploys to Netlify from GitHub.
 
 Clean · Sophisticated · Visual · Concise · Intuitive · Branded
 
-Knight Frank green as the structural colour, with red used only as a small accent, generous white space, strong imagery and a clear data hierarchy.
+Black as the structural colour on warm neutral greys (Knight Frank green is deliberately not used, by client decision), with red used only as a small accent, generous white space, strong imagery and a clear data hierarchy.
 
 ## Key decisions
 

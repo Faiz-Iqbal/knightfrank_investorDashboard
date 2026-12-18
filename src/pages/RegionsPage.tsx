@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { RegionTile } from '@/components/RegionTile'
 import { Button } from '@/components/ui/button'
-import { DEMO_INVESTOR } from '@/data/demo-investor'
 import { REGIONS } from '@/data/regions'
 import { computeRegionStats } from '@/lib/regionStats'
 import { useProperties } from '@/lib/useProperties'
@@ -21,7 +20,7 @@ export default function RegionsPage() {
           Global Investment Opportunities<span className="text-kf-red">.</span>
         </h1>
         <p className="max-w-[820px] text-lg leading-7 text-muted fit:max-w-none">
-          Hi, {DEMO_INVESTOR.name}. Select a region to explore investment opportunities across the Knight Frank
+          Select a region to explore investment opportunities across the Knight Frank
           network.
         </p>
       </section>

@@ -13,7 +13,7 @@ export function RegionTile({ stats }: { stats: RegionStats }) {
   return (
     <Link
       to={`/region/${slug}`}
-      className="group @container flex flex-col border border-border bg-white transition-colors hover:border-kf-green"
+      className="group @container flex flex-col border border-border bg-white transition-colors hover:border-primary"
     >
       {/* Fixed 3:2 on smaller screens; on desktop it fills whatever height the row gives it.
           The photo is absolutely positioned so it can never make the row taller. */}
@@ -33,7 +33,7 @@ export function RegionTile({ stats }: { stats: RegionStats }) {
         <div className="flex items-center justify-between gap-3">
           {/* Smaller in narrow tiles so "Rest of the World" stays on one line and every image gets the same height */}
           <span className="font-serif text-xl leading-7 @min-[290px]:text-[28px] @min-[290px]:leading-8">{region}</span>
-          <ArrowRight className="size-5 shrink-0 text-kf-green" aria-hidden="true" />
+          <ArrowRight className="size-5 shrink-0 text-primary" aria-hidden="true" />
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] leading-[18px] text-muted">
           <span>

@@ -3,16 +3,21 @@
 :root {
   /* Official Knight Frank colours (2019 Quick Reference Brand Guide) */
   --kf-red: #d50032;
-  --kf-green: #064f50;
   --black: #000000;
   --white: #ffffff;
 
-  /* Derived UI neutrals, not in the guide. Replace if a full palette is supplied. */
+  /* Structural colour: primary buttons, active states, key figures, focus, the greeting bar.
+     Black by client decision (see the Brand section of CLAUDE.md). */
+  --primary: #000000;
+  --primary-hover: #2b2b2b;
+
+  /* Derived UI neutrals, not in the guide: warm greys and stone, chosen for this prototype.
+     Replace if Knight Frank supplies a full palette. */
   --ink: #1a1a1a;
-  --muted: #5b6470;
-  --border: #e3e6ea;
-  --surface: #f5f6f6;
-  --kf-green-hover: #043c3d;
+  --muted: #6b6560;
+  --border: #e2ddd5;
+  --border-strong: #cfc8bd; /* input and select borders */
+  --surface: #f5f2ed; /* ivory panels */
 
   /* Fonts: swap the real Suisse Int'l and Romain Headline in here only. */
   --font-sans: 'Inter Variable', Arial, Helvetica, sans-serif;

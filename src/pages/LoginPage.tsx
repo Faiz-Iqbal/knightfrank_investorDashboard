@@ -93,7 +93,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setNotice('Password resets are not available in this prototype.')}
-            className="text-sm font-semibold text-kf-green underline underline-offset-4"
+            className="text-sm font-semibold text-primary underline underline-offset-4"
           >
             Forgot Password
           </button>

@@ -34,26 +34,28 @@ Official colours. Define them once in `src/styles/tokens.css` and map them into 
 Tailwind theme. Never hard-code colours in components.
 
 - `--kf-red`: #D50032 (Pantone 199 C, RGB 213/0/50)
-- `--kf-green`: #064F50 (Pantone 7476 C, RGB 6/79/80). This is a deep teal-green, not a forest green.
 - `--black`: #000000
 - `--white`: #FFFFFF
-- Derived neutrals (NOT in the guide, chosen for UI only; replace if Knight Frank supplies a
-  full palette): `--ink` #1A1A1A, `--muted` #5B6470, `--border` #E3E6EA, `--surface` #F5F6F6,
-  `--kf-green-hover` #043C3D.
+- Knight Frank green (#064F50, Pantone 7476 C) is in the brand guide but is deliberately NOT used
+  in this prototype, by client decision. Do not reintroduce it.
+- Structural colour: `--primary` #000000, with `--primary-hover` #2B2B2B.
+- Derived warm neutrals (NOT in the guide, chosen for UI only; replace if Knight Frank supplies a
+  full palette): `--ink` #1A1A1A, `--muted` #6B6560 (warm grey), `--border` #E2DDD5 (stone),
+  `--border-strong` #CFC8BD (input and select borders), `--surface` #F5F2ED (ivory panels).
 
 How colour is used:
-- Green is the structural brand colour: header, primary buttons, key figures, active states,
-  dark section backgrounds (with white text).
+- Black (`primary`) is the structural colour: the greeting bar under the header, primary buttons,
+  key figures, active states and focus outlines. White text on black.
 - Red is an accent, never a surface. Do NOT use solid red backgrounds, large red blocks or red
   buttons. Allowed uses:
-  - the Knight Frank logo (always red; white or black version only where red is unsuitable,
-    e.g. on dark green use the white logo)
+  - the Knight Frank logo (always red on white; the white version is kept only for dark
+    photography, if ever needed)
   - the red full stop on the tagline and in occasional headings (max 3 red full stops per page)
   - highlighting a word or phrase in a sub-heading or quote
   - the Knight Frank name inside copy (sparingly)
   - advisor / staff names (always red)
   - rare emphasis such as a "Confidential" tag
-- Never put red text on green (poor contrast). Red text on white is fine.
+- Never put red text on black (poor contrast). Red text on white is fine.
 - No gradients. No bright success or error colours; use muted tones.
 
 Typography:
@@ -69,8 +71,9 @@ Typography:
 - Numbers use tabular figures (`font-variant-numeric: tabular-nums`).
 
 Logo and tagline:
-- Use the supplied logo files in `public/brand/` (red, white and black versions). Do not redraw
-  or recolour the logo or its device.
+- Use the supplied logo files in `public/brand/`. The red logo goes on white, including the
+  header. The white logo is kept in the repo only for dark photography, if ever needed. Do not
+  redraw or recolour the logo or its device.
 - If no logo file is present yet, use a plain text wordmark as a placeholder and mark it with a
   `TODO: replace with official logo` comment.
 - Clear space around the logo: at least 2/3 of the brandmark's height on every side.
@@ -80,7 +83,9 @@ Logo and tagline:
 Style rules:
 - Generous white space, disciplined grid, SQUARE corners everywhere (border-radius 0, per the brand
   guide), thin borders, no shadows, no gradients.
-- Header is Knight Frank green with the white logo and white text. Never red text on green.
+- Header is white with the red logo, ink text and a thin bottom border. Below it, a full-width
+  black greeting bar ("Hi, {name}") with white text appears on every signed-in page. Never red
+  text on black; anything focusable on black gets a white focus outline.
 - Photography does the visual work. Cards lead with metrics, not marketing text.
 - One primary button per view. Everything else is secondary or text-only.
 
@@ -102,7 +107,8 @@ Style rules:
 2. Region landing (gateway): header, greeting, 8 square region tiles (Asia, Australia, Europe, UK,
    USA, Africa, Middle East, Rest of the World) each with an image, opportunity count and yield
    range. No AI assistant here. The goal is investment OPPORTUNITIES, not existing holdings.
-3. Region dashboard (listings), top to bottom: green header; greeting and region title with
+3. Region dashboard (listings), top to bottom: white header with the red logo and the black
+   greeting bar; region title with
    Region and Country dropdowns; asset class TABS with counts (All Assets, Industrial Logistics
    & Data Centres, Retail, Offices, Hotels, Mixed Use, Other); summary strip (opportunities,
    average yield, total asking value, all computed from the current filtered set); left filter

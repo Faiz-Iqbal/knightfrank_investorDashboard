@@ -52,7 +52,7 @@ export default function VerifyPage() {
 
   return (
     <section className="w-full max-w-md self-center">
-      <ShieldCheck className="mb-4 size-8 text-kf-green" strokeWidth={1.5} aria-hidden="true" />
+      <ShieldCheck className="mb-4 size-8 text-primary" strokeWidth={1.5} aria-hidden="true" />
       <h1 className="mb-3 font-serif text-5xl">Two-Step Verification</h1>
       <p className="mb-8 text-[15px] text-muted">Enter the 6-digit code from your authenticator app.</p>
 
@@ -86,7 +86,7 @@ export default function VerifyPage() {
             to="/login"
             state={routeState}
             onClick={backToPassword}
-            className="text-sm font-semibold text-kf-green underline underline-offset-4"
+            className="text-sm font-semibold text-primary underline underline-offset-4"
           >
             Back To Login
           </Link>

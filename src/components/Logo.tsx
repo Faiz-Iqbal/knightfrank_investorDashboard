@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 interface Props {
-  /** white on the dark green header, red on white. */
+  /** red on white (used everywhere now); white is kept for dark photography if ever needed. */
   variant?: 'red' | 'white'
   className?: string
 }

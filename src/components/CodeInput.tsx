@@ -39,7 +39,7 @@ export function CodeInput({ id, value, length, onChange, onPaste, disabled, inva
               key={i}
               className={cn(
                 'flex h-14 min-w-0 flex-1 items-center justify-center bg-white text-2xl text-ink',
-                active ? 'border-2 border-kf-green' : invalid ? 'border border-ink' : 'border border-border',
+                active ? 'border-2 border-primary' : invalid ? 'border border-ink' : 'border border-input',
               )}
             >
               {value[i]}

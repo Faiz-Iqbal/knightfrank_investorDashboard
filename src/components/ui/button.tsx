@@ -7,9 +7,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-foreground border-primary hover:bg-kf-green-hover',
-        secondary: 'bg-white text-kf-green border-kf-green hover:bg-surface',
-        text: 'border-transparent bg-transparent text-kf-green px-0 h-auto',
+        primary: 'bg-primary text-primary-foreground border-primary hover:bg-primary-hover hover:border-primary-hover',
+        secondary: 'bg-white text-primary border-primary hover:bg-surface',
+        text: 'border-transparent bg-transparent text-primary px-0 h-auto',
       },
     },
     defaultVariants: { variant: 'primary' },

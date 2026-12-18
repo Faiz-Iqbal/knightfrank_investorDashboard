@@ -5,7 +5,7 @@ Every image in the app, and where it came from. Fill in the Source column.
 | File | Used for | Original file | Source |
 | --- | --- | --- | --- |
 | `public/brand/knight-frank-logo-red.svg` | Logo on white (login page) | `Main_Logo.svg` | [fill in] |
-| `public/brand/knight-frank-logo-white.png` | Logo on the green header | `knight-frank-logo-white.png` | [fill in] |
+| `public/brand/knight-frank-logo-white.png` | Kept but not currently used (for dark photography if ever needed) | `knight-frank-logo-white.png` | [fill in] |
 | `public/favicon.jpg` | Browser tab icon | `Icon.jpeg` | [fill in] |
 | `public/images/login-cover.webp` | Login page photo | `Login_Cover.webp` | [fill in] |
 | `public/images/regions/africa.jpg` | Africa tile | `region_africa.jpg` | [fill in] |

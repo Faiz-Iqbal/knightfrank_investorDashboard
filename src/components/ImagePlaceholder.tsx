@@ -5,7 +5,7 @@ export function ImagePlaceholder({ label, className }: { label: string; classNam
   return (
     <div
       aria-hidden="true"
-      className={cn('flex items-center justify-center bg-kf-green text-xs text-white/70', className)}
+      className={cn('flex items-center justify-center bg-border text-xs text-muted', className)}
     >
       {label}
     </div>

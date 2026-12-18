@@ -18,25 +18,25 @@
   --color-white: var(--white);
   --color-black: var(--black);
   --color-kf-red: var(--kf-red);
-  --color-kf-green: var(--kf-green);
-  --color-kf-green-hover: var(--kf-green-hover);
+  --color-primary-hover: var(--primary-hover);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-surface: var(--surface);
 
   /* shadcn semantic names, pointed at brand tokens */
   --color-background: var(--white);
   --color-foreground: var(--ink);
-  --color-primary: var(--kf-green);
+  --color-primary: var(--primary);
   --color-primary-foreground: var(--white);
   --color-secondary: var(--white);
-  --color-secondary-foreground: var(--kf-green);
+  --color-secondary-foreground: var(--primary);
   --color-accent: var(--surface);
   --color-accent-foreground: var(--ink);
   --color-muted-foreground: var(--muted);
-  --color-input: var(--border);
-  --color-ring: var(--kf-green);
+  --color-input: var(--border-strong);
+  --color-ring: var(--primary);
 
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
@@ -45,5 +45,5 @@
 @layer base {
   html { font-family: var(--font-sans); color: var(--ink); background: var(--white); }
   body { margin: 0; font-variant-numeric: tabular-nums; }
-  :focus-visible { outline: 2px solid var(--kf-green); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 }

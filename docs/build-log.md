@@ -66,3 +66,8 @@ Entry format:
 - Built: a `CodeInput` component that draws six boxes over one real, invisible input (typing, paste, autofill and the numeric keypad work as before; the caret is always kept at the end); the next box to fill gets a 2px green border, which doubles as the keyboard focus indicator; a muted ink border after a wrong code; a 32px green `ShieldCheck` above the verify heading. Checked in Chrome at 1440x900 and 390x844, and the full sign-in flow script still passes.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-18: Theme change: black and warm neutrals replace green
+- Built: by client decision, black replaces Knight Frank green as the structural colour and the neutrals move to warm greys, stone and ivory (`tokens.css`, mapped into Tailwind as `primary`, `primary-hover`, `border-strong` and so on); a white header with the red logo, an "Account" menu label and black focus outlines; a new black `GreetingBar` on every signed-in page, so the gateway intro no longer repeats the greeting; buttons, links, tiles, code boxes, placeholders and the login layout restyled; CLAUDE.md, `readme.md` and image credits updated. No green remains in the source or the built CSS. Checked in Chrome at 1440x900 and 390x844.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

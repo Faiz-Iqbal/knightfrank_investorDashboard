@@ -8,7 +8,7 @@ export default function RegionPlaceholderPage() {
     <main className="flex flex-col items-start gap-4 px-6 py-14 md:px-20">
       <h1 className="font-serif text-4xl">{region ? region.name : 'Region Not Found'}</h1>
       <p className="text-muted">{region ? 'Region dashboard coming next' : 'We could not find that region.'}</p>
-      <Link to="/regions" className="font-semibold text-kf-green underline underline-offset-4">
+      <Link to="/regions" className="font-semibold text-primary underline underline-offset-4">
         Back to Regions
       </Link>
     </main>
