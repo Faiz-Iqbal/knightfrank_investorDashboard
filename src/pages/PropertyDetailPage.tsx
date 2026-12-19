@@ -14,6 +14,9 @@ import { useProperties } from '@/lib/useProperties'
 
 const pageClass = 'flex flex-col gap-8 py-10'
 const textLink = 'font-semibold text-primary underline underline-offset-4'
+// Investors screen by numbers first: on desktop a wide crop, capped at 280px, keeps the first row of key
+// figures above the fold at 1440 × 900 (measured; 320px left it cut off).
+const heroClass = 'aspect-[16/9] w-full object-cover lg:aspect-[21/9] lg:max-h-[280px]'
 
 export default function PropertyDetailPage() {
   const { id } = useParams()
@@ -98,9 +101,9 @@ export default function PropertyDetailPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="flex min-w-0 flex-col gap-8 lg:col-start-1 lg:row-start-1">
             {image ? (
-              <img src={image.src} alt={`${p.name}, ${p.city}`} className="aspect-[16/9] w-full object-cover" />
+              <img src={image.src} alt={`${p.name}, ${p.city}`} className={heroClass} />
             ) : (
-              <ImagePlaceholder label="Image Not Available" className="aspect-[16/9] w-full" />
+              <ImagePlaceholder label="Image Not Available" className={heroClass} />
             )}
             <KeyMetrics property={p} />
           </div>
