@@ -5,6 +5,7 @@ import { filtersToSearchParams, type PropertyFilters } from '@/lib/filters'
 const FILTER_KEYS = [
   ...filtersToSearchParams({
     country: 'x',
+    city: 'x',
     assetClass: 'Retail',
     minPrice: 1,
     maxPrice: 1,
@@ -14,7 +15,9 @@ const FILTER_KEYS = [
     minSize: 1,
     maxSize: 1,
     tenure: ['Freehold'],
+    incomeProducing: true,
     sort: 'price-asc',
+    limit: 1,
   }).keys(),
 ]
 

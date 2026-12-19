@@ -17,10 +17,11 @@ export type AssetClassSlug =
 /**
  * Every field is optional except sort: a missing field means "no filter".
  * Price and net income are in USD millions, the unit of the filter boxes and the URL.
- * New fields (city, exclusions, limit) can be added later as more optional fields.
  */
 export interface PropertyFilters {
   country?: string
+  /** Exact city name, compared case-insensitively. */
+  city?: string
   /** 'all' is a UI value, not a data value. */
   assetClass?: AssetClass | 'all'
   minPrice?: number
@@ -32,7 +33,14 @@ export interface PropertyFilters {
   maxSize?: number
   /** Allowed tenures. An empty list means any tenure. */
   tenure?: Tenure[]
+  /**
+   * Only records with a stated net income above zero. The rule-based parser sets this from the
+   * words "income-producing"; a real LLM could set the same flag from a looser description.
+   */
+  incomeProducing?: boolean
   sort: SortKey
+  /** Keep only the first N after sorting, e.g. "the three highest-yielding". */
+  limit?: number
 }
 
 export const DEFAULT_FILTERS: PropertyFilters = { sort: 'yield-desc' }
@@ -69,8 +77,11 @@ function inRange(value: number | null, min?: number, max?: number): boolean {
 
 export function matchesFilters(p: Property, f: PropertyFilters): boolean {
   if (f.country && p.country !== f.country) return false
+  if (f.city && p.city.toLowerCase() !== f.city.toLowerCase()) return false
   if (f.assetClass && f.assetClass !== 'all' && p.assetClass !== f.assetClass) return false
   if (f.tenure && f.tenure.length > 0 && !f.tenure.includes(p.tenure)) return false
+  // Like any active bound, this rejects a null income: "not stated" is not proof of income.
+  if (f.incomeProducing && (p.netIncome === null || p.netIncome <= 0)) return false
   return (
     inRange(toMillions(p.askingPriceUSD), f.minPrice, f.maxPrice) &&
     inRange(p.yieldPct, f.minYield, f.maxYield) &&
@@ -102,19 +113,27 @@ export function sortProperties(properties: Property[], sort: SortKey): Property[
   })
 }
 
+// The limit applies after sorting, so "top 3 by yield" really is the three highest yields.
+const capped = (count: number, limit?: number) => (limit === undefined ? count : Math.min(count, limit))
+
 export function applyFilters(properties: Property[], f: PropertyFilters): Property[] {
-  return sortProperties(
+  const sorted = sortProperties(
     properties.filter((p) => matchesFilters(p, f)),
     f.sort,
   )
+  return f.limit === undefined ? sorted : sorted.slice(0, f.limit)
 }
 
-/** Count per tab, with every other filter applied but the asset class itself ignored. */
+/**
+ * Count per tab, with every other filter applied but the asset class itself ignored.
+ * A limit caps each tab too, so a tab never promises more cards than clicking it would show.
+ */
 export function countByAssetClass(properties: Property[], f: PropertyFilters): Record<AssetClassSlug, number> {
   const matching = properties.filter((p) => matchesFilters(p, { ...f, assetClass: 'all' }))
   const counts = {} as Record<AssetClassSlug, number>
   for (const tab of ASSET_CLASS_TABS) {
-    counts[tab.slug] = tab.value === 'all' ? matching.length : matching.filter((p) => p.assetClass === tab.value).length
+    const count = tab.value === 'all' ? matching.length : matching.filter((p) => p.assetClass === tab.value).length
+    counts[tab.slug] = capped(count, f.limit)
   }
   return counts
 }
@@ -154,6 +173,9 @@ export function filtersFromSearchParams(params: URLSearchParams): PropertyFilter
   const country = params.get('country')?.trim()
   if (country) f.country = country
 
+  const city = params.get('city')?.trim()
+  if (city) f.city = city
+
   const tab = ASSET_CLASS_TABS.find((t) => t.slug === params.get('class'))
   if (tab && tab.value !== 'all') f.assetClass = tab.value
 
@@ -166,8 +188,14 @@ export function filtersFromSearchParams(params: URLSearchParams): PropertyFilter
   const tenure = TENURES.filter((t) => tenureWords.includes(t.toLowerCase()))
   if (tenure.length > 0) f.tenure = tenure
 
+  if (params.get('incomeProducing') === '1') f.incomeProducing = true
+
   const sort = SORT_KEYS.find((s) => s === params.get('sort'))
   if (sort) f.sort = sort
+
+  // A limit must be a whole number of at least 1; "3.5" or "0" would make no sense as a count.
+  const limit = parseNumber(params.get('limit'))
+  if (limit !== undefined && Number.isInteger(limit) && limit >= 1) f.limit = limit
 
   return f
 }
@@ -176,6 +204,7 @@ export function filtersFromSearchParams(params: URLSearchParams): PropertyFilter
 export function filtersToSearchParams(f: PropertyFilters): URLSearchParams {
   const params = new URLSearchParams()
   if (f.country) params.set('country', f.country)
+  if (f.city) params.set('city', f.city)
 
   const tab = ASSET_CLASS_TABS.find((t) => t.value === f.assetClass)
   if (tab && tab.slug !== 'all') params.set('class', tab.slug)
@@ -187,7 +216,9 @@ export function filtersToSearchParams(f: PropertyFilters): URLSearchParams {
 
   const tenure = TENURES.filter((t) => f.tenure?.includes(t))
   if (tenure.length > 0) params.set('tenure', tenure.map((t) => t.toLowerCase()).join(','))
+  if (f.incomeProducing) params.set('incomeProducing', '1')
 
   if (f.sort !== DEFAULT_FILTERS.sort) params.set('sort', f.sort)
+  if (f.limit !== undefined) params.set('limit', String(f.limit))
   return params
 }

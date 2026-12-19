@@ -12,6 +12,15 @@ describe('withFilters', () => {
     expect(next.get('q')).toBe('hello')
   })
 
+  it('replaces the new city, incomeProducing and limit params too', () => {
+    const current = new URLSearchParams('city=Dubai&incomeProducing=1&limit=3&q=hello')
+    const next = withFilters(current, { sort: 'yield-desc', city: 'Glasgow' })
+    expect(next.get('city')).toBe('Glasgow')
+    expect(next.has('incomeProducing')).toBe(false)
+    expect(next.has('limit')).toBe(false)
+    expect(next.get('q')).toBe('hello')
+  })
+
   it('removes a filter that was cleared', () => {
     const current = new URLSearchParams('country=England&class=offices')
     const next = withFilters(current, { ...filtersFromSearchParams(current), country: undefined })

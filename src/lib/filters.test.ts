@@ -98,6 +98,37 @@ describe('each filter on its own', () => {
   })
 })
 
+describe('city, income-producing and limit', () => {
+  it('filters by city, ignoring case', () => {
+    const middleEast = getRegionProperties(all, 'middle-east')
+    expect(names(applyFilters(middleEast, f({ city: 'dubai' })))).toEqual(['Palm Crescent Beach Hotel', 'Downtown Grand Hotel'])
+    expect(applyFilters(middleEast, f({ city: 'Dubai' }))).toHaveLength(2)
+  })
+
+  it('keeps only records with a stated income above zero when income-producing', () => {
+    const list = [make('Let', { netIncome: 500_000 }), make('Unknown', { netIncome: null }), make('Zero', { netIncome: 0 })]
+    expect(names(applyFilters(list, f({ incomeProducing: true })))).toEqual(['Let'])
+    // The 10 UK records with no stated income drop out.
+    expect(applyFilters(uk, f({ incomeProducing: true }))).toHaveLength(38)
+  })
+
+  it('applies the limit after sorting', () => {
+    const top = applyFilters(uk, f({ assetClass: 'Offices', limit: 3 }))
+    expect(names(top)).toEqual(['Durr HQ', 'Jellicoe House', 'Vanbrugh House'])
+    expect(applyFilters(uk, f({ limit: 100 }))).toHaveLength(48)
+  })
+
+  it('caps each tab count at the limit', () => {
+    const counts = countByAssetClass(uk, f({ limit: 3 }))
+    expect(counts.all).toBe(3)
+    expect(counts.offices).toBe(3)
+    const uncapped = countByAssetClass(uk, DEFAULT_FILTERS)
+    for (const slug of Object.keys(counts) as (keyof typeof counts)[]) {
+      expect(counts[slug], slug).toBe(Math.min(uncapped[slug], 3))
+    }
+  })
+})
+
 describe('combined filters', () => {
   it('finds freehold European logistics at USD 50m to 150m yielding at least 6%', () => {
     const europe = getRegionProperties(all, 'europe')
@@ -231,11 +262,17 @@ describe('URL query params', () => {
       maxSize: 50000,
       tenure: ['Freehold', 'Leasehold'],
       sort: 'price-asc',
+      city: 'Glasgow',
+      incomeProducing: true,
+      limit: 5,
     }
     const params = filtersToSearchParams(full)
     expect(params.get('class')).toBe('industrial-logistics-data-centres')
     expect(params.get('tenure')).toBe('freehold,leasehold')
     expect(params.get('minIncome')).toBe('1.2')
+    expect(params.get('city')).toBe('Glasgow')
+    expect(params.get('incomeProducing')).toBe('1')
+    expect(params.get('limit')).toBe('5')
     expect(filtersFromSearchParams(new URLSearchParams(params.toString()))).toEqual(full)
   })
 
@@ -260,6 +297,17 @@ describe('URL query params', () => {
         '&minSize=%20&tenure=commonhold,,&sort=random&colour=red',
     )
     expect(filtersFromSearchParams(params)).toEqual(DEFAULT_FILTERS)
+  })
+
+  it('ignores a limit that is not a whole number of at least 1, and incomeProducing other than 1', () => {
+    for (const bad of ['limit=0', 'limit=2.5', 'limit=-3', 'limit=abc', 'incomeProducing=true', 'incomeProducing=0', 'city=%20']) {
+      expect(filtersFromSearchParams(new URLSearchParams(bad)), bad).toEqual(DEFAULT_FILTERS)
+    }
+  })
+
+  it('reads URLs written before city, incomeProducing and limit existed exactly as before', () => {
+    const params = new URLSearchParams('country=England&class=offices&minYield=7&sort=price-asc')
+    expect(filtersFromSearchParams(params)).toEqual(f({ country: 'England', assetClass: 'Offices', minYield: 7, sort: 'price-asc' }))
   })
 
   it('keeps the valid parts of a partly invalid query', () => {
