@@ -3,7 +3,9 @@ import { keyMetrics, leaseMetrics, type MetricCell } from '@/lib/propertyDetail'
 import { cn } from '@/lib/utils'
 import type { Property } from '@/types/property'
 
-const GRID = 'grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 min-[1360px]:grid-cols-5'
+// Both breakpoints use the min-[...px] form: mixing sm: with min-[1360px]: let Tailwind emit the
+// 3-column rule after the 5-column one, so 3 columns won at every width.
+const GRID = 'grid grid-cols-2 gap-x-6 gap-y-5 min-[640px]:grid-cols-3 min-[1360px]:grid-cols-5'
 
 function Metric({ cell }: { cell: MetricCell }) {
   // Yield is the figure investors screen on first, so it gets the large serif figure, as on the cards.
