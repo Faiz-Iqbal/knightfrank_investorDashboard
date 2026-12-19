@@ -1,4 +1,4 @@
-# Knight Frank Global Investment Portal (Prototype) 
+# Knight Frank Global Investment Portal (Prototype)
 
 A working prototype of a global real estate investment portal for institutional investors, built for the Knight Frank AI Intern Technical Challenge.
 
