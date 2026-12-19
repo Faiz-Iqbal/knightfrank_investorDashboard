@@ -1,0 +1,39 @@
+import { Search } from 'lucide-react'
+import { EXAMPLE_QUERIES } from '@/lib/assistantReply'
+
+// What each brief query does, so the user knows before clicking that one opens another region.
+const TAGS = ['Search', 'Opens the Middle East', 'Compare', 'Search']
+
+interface Props {
+  id: string
+  onPick: (query: string) => void
+}
+
+export function TryAskingMenu({ id, onPick }: Props) {
+  return (
+    <div id={id} className="absolute inset-x-0 top-full z-20 mt-1 border border-primary bg-white">
+      <p className="px-5 pt-3 pb-2 text-[12px] text-muted">Try Asking</p>
+      <ul aria-label="Try Asking">
+        {EXAMPLE_QUERIES.map((query, i) => (
+          <li key={query} className="border-t border-border">
+            <button
+              type="button"
+              onClick={() => onPick(query)}
+              className="flex w-full items-start gap-3 px-5 py-3.5 text-left hover:bg-surface focus-visible:-outline-offset-2 sm:items-center"
+            >
+              <Search className="mt-0.5 size-4 shrink-0 text-muted sm:mt-0" aria-hidden="true" />
+              <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                <span className="min-w-0 flex-1 text-[15px] leading-[22px]">{query}</span>
+                <span className="text-[12px] whitespace-nowrap text-muted">{TAGS[i]}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="border-t border-border px-5 py-3 text-[12px] leading-4 text-muted">
+        Simulated assistant: it turns questions into filters against the sample data. It is not a live language
+        model.
+      </p>
+    </div>
+  )
+}

@@ -135,3 +135,17 @@ Entry format:
   Descriptor words (prime, modern, large and so on) are now filler. 307 tests pass (72 new). Still no UI; slice 5 wires this into the dashboard.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-19: Slice 5a: assistant search bar and conversation
+- Built: the assistant's UI on the region dashboard (never the gateway), under the asset class tabs.
+  - A full-width search bar labelled "AI Assistant" ("Simulated. Ask in plain English.") with a black Ask button, now the only primary button on the dashboard. The rail's Apply is secondary there and stays primary inside the mobile filter sheet.
+  - Focusing the empty bar opens a "Try Asking" dropdown with the four brief queries, each tagged (Search, Opens the Middle East, Compare), plus a note that the assistant is simulated. Esc, a click outside or tabbing away closes it.
+  - A 240px conversation box: "Conversation", the question count and Start Again; user messages in black on the right, replies on ivory on the left; it scrolls inside, auto-scrolls unless the user has scrolled up, and always jumps to a new answer the user has just asked for. `role="log"` with `aria-live="polite"`.
+  - `runTurn` (pure, tested) calls `parseQuery` and `buildReply` and returns the reply plus an action: apply filters to the URL (navigating if the region changed), reset, or nothing (questions and sentences that were not understood). `useAssistant` carries out the action; the cards update through the existing URL pipeline. The parser and the answer engine are unchanged.
+  - The thread lives in a small Zustand store with no persistence: it survives region changes and clears on refresh.
+  - Only the latest reply's chips are removable, and only when that reply changed the filters; the Region chip never is (the region lives in the path). Zero-result recovery buttons remove the same filter as the matching chip.
+  - The page chip row now shows City, Income-Producing Only and Top N, and the results line reads "Top 3 Opportunities" when a limit applies. Apply keeps the assistant's city, income-producing and limit; Clear All removes them but keeps country, class and sort (`withRailValues`, `clearRailFilters`).
+- Checks: lint, build and 328 tests (21 new) pass. Headless Chrome via a CDP script (33 of 33 checks): the four brief queries (two of them cross-region, the compare via the dropdown), the cheapest hotel in Asia answered in the thread with the cards and URL unchanged, "show me castles in Europe" (cards unchanged, Region: Europe chip, 3 examples), a zero-result query and its recovery button, removing a chip on the latest reply, Apply keeping a city, Clear All, Start Again (button and typed), refresh clearing the thread, auto-scroll, the 240px box, no horizontal scroll and bubble widths within 360px and 640px at 2560, 1440, 1024 and 390, and no console errors.
+- Not built yet (5b and later): Expand, the compare table, property links, follow-up suggestion chips.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

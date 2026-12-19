@@ -1,9 +1,9 @@
 import { X } from 'lucide-react'
-import { isNumericChip, type ChipKey, type FilterChip } from '@/lib/filterChips'
+import { isNumericChip, type PageChip, type PageChipKey } from '@/lib/filterChips'
 
 interface Props {
-  chips: FilterChip[]
-  onRemove: (key: ChipKey) => void
+  chips: PageChip[]
+  onRemove: (key: PageChipKey) => void
 }
 
 // Renders nothing when no filter is applied, so the page has no empty gap.

@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { AssetClassTabs } from '@/components/AssetClassTabs'
+import { AssistantPanel } from '@/components/AssistantPanel'
 import { ChipRow } from '@/components/ChipRow'
 import { FilterRail } from '@/components/FilterRail'
 import { FilterSheet } from '@/components/FilterSheet'
@@ -11,8 +12,8 @@ import { RegionTitleBar } from '@/components/RegionTitleBar'
 import { ResultsToolbar } from '@/components/ResultsToolbar'
 import { Button } from '@/components/ui/button'
 import { getRegionBySlug } from '@/data/regions'
-import { withFilters } from '@/lib/dashboardUrl'
-import { buildFilterChips, clearRailFilters, removeChip } from '@/lib/filterChips'
+import { regionPath, withFilters } from '@/lib/dashboardUrl'
+import { buildFilterChips, buildPageChips, clearRailFilters, removeChip, withRailValues } from '@/lib/filterChips'
 import type { RailValues } from '@/lib/filterForm'
 import {
   applyFilters,
@@ -24,6 +25,7 @@ import {
   type AssetClassSlug,
   type PropertyFilters,
 } from '@/lib/filters'
+import { useAssistant } from '@/lib/useAssistant'
 import { useProperties } from '@/lib/useProperties'
 
 const pageClass = 'flex flex-col gap-6 py-10'
@@ -40,6 +42,8 @@ export default function RegionDashboardPage() {
   const results = useMemo(() => applyFilters(regionProperties, filters), [regionProperties, filters])
   const counts = useMemo(() => countByAssetClass(regionProperties, filters), [regionProperties, filters])
   const countries = useMemo(() => listCountries(regionProperties), [regionProperties])
+  // Called before the not-found return below, because hooks must run on every render.
+  const assistant = useAssistant({ slug: slug ?? '', filters, properties })
 
   if (!region || !slug) {
     return (
@@ -60,19 +64,19 @@ export default function RegionDashboardPage() {
     setSearchParams(withFilters(searchParams, { ...filters, ...patch }))
 
   const setFilters = (next: PropertyFilters) => setSearchParams(withFilters(searchParams, next))
-  // Apply replaces all rail filters with what the form holds; country, class and sort are kept.
-  const applyRail = (values: RailValues) => setFilters({ ...clearRailFilters(filters), ...values })
+  // Apply replaces the rail filters with what the form holds. Country, class, sort and the
+  // assistant's city, income-producing and limit are kept. Clear All keeps only country, class and sort.
+  const applyRail = (values: RailValues) => setFilters(withRailValues(filters, values))
   const clearAll = () => setFilters(clearRailFilters(filters))
 
   // Country belongs to one region, so it is dropped; class, sort and other params travel across.
   const changeRegion = (newSlug: string) => {
-    const query = withFilters(searchParams, { ...filters, country: undefined }).toString()
-    navigate(`/region/${newSlug}${query ? `?${query}` : ''}`)
+    navigate(regionPath(newSlug, withFilters(searchParams, { ...filters, country: undefined })))
   }
 
   const activeTab = ASSET_CLASS_TABS.find((t) => t.value === (filters.assetClass ?? 'all'))
   const activeSlug: AssetClassSlug = activeTab?.slug ?? 'all'
-  const chips = buildFilterChips(filters)
+  const chips = buildPageChips(filters)
 
   return (
     <main>
@@ -92,6 +96,13 @@ export default function RegionDashboardPage() {
         onChange={(tabSlug) =>
           update({ assetClass: ASSET_CLASS_TABS.find((t) => t.slug === tabSlug)?.value ?? 'all' })
         }
+      />
+
+      <AssistantPanel
+        disabled={status !== 'ready'}
+        onAsk={assistant.ask}
+        onRemoveChip={assistant.removeChip}
+        onStartAgain={assistant.startAgain}
       />
 
       <div className="flex gap-8">
@@ -130,11 +141,12 @@ export default function RegionDashboardPage() {
                 country={filters.country}
                 assetClassLabel={activeSlug === 'all' ? undefined : activeTab?.label}
                 sort={filters.sort}
+                limited={filters.limit !== undefined}
                 onSortChange={(sort) => update({ sort })}
                 filterControl={
                   <FilterSheet
                     filters={filters}
-                    appliedCount={chips.length}
+                    appliedCount={buildFilterChips(filters).length}
                     onApply={applyRail}
                     onClearAll={clearAll}
                   />

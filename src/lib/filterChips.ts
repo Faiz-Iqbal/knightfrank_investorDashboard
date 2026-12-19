@@ -1,4 +1,5 @@
-// Chips for the rail filters only. Region, country, tab and sort have their own controls.
+// Chips for the applied filters. Region, country, tab and sort have their own controls, so no chips.
+import type { RailValues } from '@/lib/filterForm'
 import type { PropertyFilters } from '@/lib/filters'
 
 export type ChipKey = 'price' | 'yield' | 'income' | 'size' | 'tenure-freehold' | 'tenure-leasehold'
@@ -52,13 +53,38 @@ export function buildFilterChips(f: PropertyFilters): FilterChip[] {
   return chips
 }
 
-/** Numeric chips are the ones that hide records with a missing figure. */
-export const isNumericChip = (chip: FilterChip) => !chip.key.startsWith('tenure')
+/** The page's chip row also shows the filters only the assistant can set. */
+export type PageChipKey = ChipKey | 'city' | 'incomeProducing' | 'limit'
+
+export interface PageChip {
+  key: PageChipKey
+  label: string
+}
+
+export function buildPageChips(f: PropertyFilters): PageChip[] {
+  const chips: PageChip[] = []
+  if (f.city) chips.push({ key: 'city', label: `City: ${f.city}` })
+  chips.push(...buildFilterChips(f))
+  if (f.incomeProducing) chips.push({ key: 'incomeProducing', label: 'Income-Producing Only' })
+  if (f.limit !== undefined) chips.push({ key: 'limit', label: `Top ${f.limit}` })
+  return chips
+}
+
+// Income-producing counts: a record with no stated income is hidden by it, like a numeric bound.
+const FIGURE_KEYS: readonly PageChipKey[] = ['price', 'yield', 'income', 'size', 'incomeProducing']
+
+/** Chips that hide records with a missing figure. */
+export const isNumericChip = (chip: PageChip) => FIGURE_KEYS.includes(chip.key)
 
 /** Returns new filters without the filter behind one chip. */
-export function removeChip(f: PropertyFilters, key: ChipKey): PropertyFilters {
+export function removeChip(f: PropertyFilters, key: PageChipKey): PropertyFilters {
   const next = { ...f }
   switch (key) {
+    case 'city':
+    case 'incomeProducing':
+    case 'limit':
+      delete next[key]
+      break
     case 'price':
       delete next.minPrice
       delete next.maxPrice
@@ -86,7 +112,28 @@ export function removeChip(f: PropertyFilters, key: ChipKey): PropertyFilters {
   return next
 }
 
-/** Clear All: drops every rail filter and keeps country, asset class and sort. */
+/**
+ * Clear All: keeps country, asset class and sort, which have their own controls. Everything else
+ * goes, including the city, income-producing and limit the assistant set.
+ */
 export function clearRailFilters(f: PropertyFilters): PropertyFilters {
-  return { sort: f.sort, country: f.country, assetClass: f.assetClass }
+  return withoutUndefined({ sort: f.sort, country: f.country, assetClass: f.assetClass })
+}
+
+/**
+ * Apply: the rail's values replace the rail filters. City, income-producing and limit are not in
+ * the rail, so the user cannot see them there; Apply keeps them rather than dropping them unseen.
+ */
+export function withRailValues(f: PropertyFilters, values: RailValues): PropertyFilters {
+  return withoutUndefined({
+    ...clearRailFilters(f),
+    city: f.city,
+    incomeProducing: f.incomeProducing,
+    limit: f.limit,
+    ...values,
+  })
+}
+
+function withoutUndefined(f: PropertyFilters): PropertyFilters {
+  return Object.fromEntries(Object.entries(f).filter(([, v]) => v !== undefined)) as PropertyFilters
 }

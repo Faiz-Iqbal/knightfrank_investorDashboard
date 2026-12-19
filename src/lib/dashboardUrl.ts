@@ -21,6 +21,12 @@ const FILTER_KEYS = [
   }).keys(),
 ]
 
+/** "/region/uk?class=offices", or "/region/uk" when there is no query. */
+export function regionPath(slug: string, params: URLSearchParams): string {
+  const query = params.toString()
+  return `/region/${slug}${query ? `?${query}` : ''}`
+}
+
 /** Replaces the filter params in a query string and keeps every other param (e.g. search text). */
 export function withFilters(current: URLSearchParams, next: PropertyFilters): URLSearchParams {
   const out = new URLSearchParams(current)

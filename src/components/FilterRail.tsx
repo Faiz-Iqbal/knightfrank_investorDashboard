@@ -21,6 +21,11 @@ interface Props {
   onClearAll: () => void
   /** Called after a successful Apply or Clear All, so the mobile sheet can close. */
   onDone?: () => void
+  /**
+   * One primary button per view: on the dashboard that is the assistant's Ask, so Apply is secondary.
+   * The mobile sheet is a view of its own, so there Apply is primary.
+   */
+  applyVariant?: 'primary' | 'secondary'
 }
 
 type NumberField = Exclude<keyof FilterDraft, 'tenure'>
@@ -29,7 +34,7 @@ const TENURES: Tenure[] = ['Freehold', 'Leasehold']
 
 // The parent gives this component a `key` built from the query string, so the draft is rebuilt
 // whenever the URL changes from somewhere else (chips, Back, Clear All).
-export function FilterRail({ filters, onApply, onClearAll, onDone }: Props) {
+export function FilterRail({ filters, onApply, onClearAll, onDone, applyVariant = 'secondary' }: Props) {
   const uid = useId()
   const [draft, setDraft] = useState<FilterDraft>(() => draftFromFilters(filters))
   const [errors, setErrors] = useState<Partial<Record<FilterGroupKey, string>>>({})
@@ -131,7 +136,9 @@ export function FilterRail({ filters, onApply, onClearAll, onDone }: Props) {
         </div>
       </FilterGroup>
 
-      <Button type="submit">Apply</Button>
+      <Button type="submit" variant={applyVariant}>
+        Apply
+      </Button>
     </form>
   )
 }

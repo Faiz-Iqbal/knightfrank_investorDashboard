@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { withFilters } from './dashboardUrl'
+import { regionPath, withFilters } from './dashboardUrl'
 import { filtersFromSearchParams } from './filters'
+
+describe('regionPath', () => {
+  it('adds the query only when there is one', () => {
+    expect(regionPath('uk', new URLSearchParams())).toBe('/region/uk')
+    expect(regionPath('middle-east', new URLSearchParams('class=hotels&maxPrice=136.15'))).toBe(
+      '/region/middle-east?class=hotels&maxPrice=136.15',
+    )
+  })
+})
 
 describe('withFilters', () => {
   it('changes one filter and keeps unrelated params', () => {

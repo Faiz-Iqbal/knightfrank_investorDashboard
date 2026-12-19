@@ -16,6 +16,8 @@ interface Props {
   country?: string
   assetClassLabel?: string
   sort: SortKey
+  /** A limit is applied ("the top 3"), so the count is a ranking, not everything that matches. */
+  limited?: boolean
   onSortChange: (sort: SortKey) => void
   /** The mobile Filters button, passed in so this component stays about the results line. */
   filterControl?: ReactNode
@@ -27,6 +29,7 @@ export function ResultsToolbar({
   country,
   assetClassLabel,
   sort,
+  limited = false,
   onSortChange,
   filterControl,
 }: Props) {
@@ -35,6 +38,7 @@ export function ResultsToolbar({
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p aria-live="polite">
         <b>
+          {limited ? 'Top ' : ''}
           {count} {count === 1 ? 'Opportunity' : 'Opportunities'}
         </b>{' '}
         in {place}

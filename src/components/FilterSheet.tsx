@@ -47,6 +47,7 @@ export function FilterSheet({ filters, appliedCount, onApply, onClearAll }: Prop
             onApply={onApply}
             onClearAll={onClearAll}
             onDone={() => setOpen(false)}
+            applyVariant="primary"
           />
         )}
       </dialog>

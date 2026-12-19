@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildFilterChips, clearRailFilters, removeChip } from './filterChips'
+import { buildFilterChips, buildPageChips, clearRailFilters, isNumericChip, removeChip, withRailValues } from './filterChips'
 import type { PropertyFilters } from './filters'
 
 const base: PropertyFilters = { sort: 'yield-desc' }
@@ -60,5 +60,65 @@ describe('removeChip and clearRailFilters', () => {
   })
   it('clear all keeps country, class and sort only', () => {
     expect(clearRailFilters(all)).toEqual({ sort: 'price-asc', country: 'England', assetClass: 'Offices' })
+  })
+  it('clear all also drops the city, income-producing and limit the assistant set', () => {
+    const r = clearRailFilters({ ...all, city: 'Glasgow', incomeProducing: true, limit: 3 })
+    expect(r).toStrictEqual({ sort: 'price-asc', country: 'England', assetClass: 'Offices' })
+  })
+  it('removes city, income-producing and limit', () => {
+    const f: PropertyFilters = { ...base, city: 'Dubai', incomeProducing: true, limit: 5, minYield: 6 }
+    expect(removeChip(f, 'city')).toEqual({ ...base, incomeProducing: true, limit: 5, minYield: 6 })
+    expect(removeChip(f, 'incomeProducing')).toEqual({ ...base, city: 'Dubai', limit: 5, minYield: 6 })
+    expect(removeChip(f, 'limit')).toEqual({ ...base, city: 'Dubai', incomeProducing: true, minYield: 6 })
+  })
+})
+
+describe('withRailValues (Apply)', () => {
+  const current: PropertyFilters = {
+    sort: 'income-desc',
+    country: 'Scotland',
+    assetClass: 'Offices',
+    city: 'Glasgow',
+    incomeProducing: true,
+    limit: 5,
+    minYield: 6,
+    tenure: ['Leasehold'],
+  }
+  it('keeps country, class, sort, city, income-producing and limit, and replaces the rail values', () => {
+    expect(withRailValues(current, { maxPrice: 10, tenure: ['Freehold'] })).toStrictEqual({
+      sort: 'income-desc',
+      country: 'Scotland',
+      assetClass: 'Offices',
+      city: 'Glasgow',
+      incomeProducing: true,
+      limit: 5,
+      maxPrice: 10,
+      tenure: ['Freehold'],
+    })
+  })
+  it('an empty rail clears only the rail filters', () => {
+    const r = withRailValues(current, {})
+    expect(r.minYield).toBeUndefined()
+    expect(r.tenure).toBeUndefined()
+    expect(r.city).toBe('Glasgow')
+  })
+  it('leaves out keys that were never set', () => {
+    expect(withRailValues(base, { minYield: 6 })).toStrictEqual({ sort: 'yield-desc', minYield: 6 })
+  })
+})
+
+describe('buildPageChips', () => {
+  it('puts City first, then the rail chips, then Income-Producing Only and Top N', () => {
+    const chips = buildPageChips({ ...base, city: 'Dubai', minYield: 6, incomeProducing: true, limit: 5 })
+    expect(chips.map((c) => c.label)).toEqual(['City: Dubai', 'Yield: 6% and above', 'Income-Producing Only', 'Top 5'])
+  })
+  it('gives no chips when nothing is applied', () => {
+    expect(buildPageChips({ ...base, country: 'England', assetClass: 'Retail' })).toEqual([])
+  })
+  it('only figure filters trigger the missing-figure note', () => {
+    const numeric = buildPageChips({ ...base, city: 'Dubai', limit: 3, tenure: ['Freehold'], incomeProducing: true, minSize: 1 })
+      .filter(isNumericChip)
+      .map((c) => c.key)
+    expect(numeric).toEqual(['size', 'incomeProducing'])
   })
 })
