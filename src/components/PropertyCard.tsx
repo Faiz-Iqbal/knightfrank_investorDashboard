@@ -1,5 +1,7 @@
+import { Link, useLocation } from 'react-router'
 import { ImagePlaceholder } from '@/components/ImagePlaceholder'
 import { formatMoney, formatSize, formatYield } from '@/lib/format'
+import { propertyHref } from '@/lib/propertyDetail'
 import type { Property } from '@/types/property'
 
 const NOT_STATED = 'Not stated'
@@ -34,16 +36,27 @@ function Metric({ label, value, note }: { label: string; value: string; note?: s
 
 export function PropertyCard({ property: p }: { property: Property }) {
   const image = p.images[0]
+  const { pathname, search } = useLocation()
+  // Opens in a new tab, which has no router state, so the dashboard address travels in the URL.
+  const href = propertyHref(p.id, pathname + search)
   return (
     <article className="flex flex-col border border-border bg-white transition-colors hover:border-black">
-      {image ? (
-        <img src={image.src} alt={image.alt} loading="lazy" className="aspect-[16/10] w-full object-cover" />
-      ) : (
-        <ImagePlaceholder label="Image Not Available" className="aspect-[16/10] w-full" />
-      )}
+      {/* A second way to click, not a second link to announce: the name link below is the real one. */}
+      <Link to={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+        {image ? (
+          <img src={image.src} alt={image.alt} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+        ) : (
+          <ImagePlaceholder label="Image Not Available" className="aspect-[16/10] w-full" />
+        )}
+      </Link>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-col gap-1">
-          <h2 className="text-lg font-bold leading-snug">{p.name}</h2>
+          <h2 className="text-lg font-bold leading-snug">
+            <Link to={href} target="_blank" rel="noopener noreferrer" className="hover:underline hover:underline-offset-4">
+              {p.name}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </Link>
+          </h2>
           <p className="text-sm text-muted">
             {p.city}, {p.country}
           </p>

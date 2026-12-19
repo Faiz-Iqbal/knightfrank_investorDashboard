@@ -188,3 +188,48 @@ Entry format:
 - Not built yet: property links, the detail page, "which one do you mean" buttons, follow-up suggestion chips.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-19: Slice 6: property detail page
+- Built:
+  - **Route.** `/property/:id`, inside the same login protection and frame (header, greeting bar, footer) as the dashboard. It has loading, error and "Property Not Found" states; the last links back to the regions page.
+  - **Cards link to it, in a new tab.**
+    - The card name is a link, with hidden "(opens in a new tab)" text for screen readers.
+    - The image links to the same address but is out of the tab order and hidden from screen readers, so each card has one announced link.
+    - Both links use `target="_blank"` and `rel="noopener noreferrer"`.
+    - The login is saved in localStorage, so the new tab is already signed in.
+  - **Back to Results uses a `from` query parameter, not router state.** Router state does not carry over to a new tab, so the card puts the dashboard address in the URL: `/property/uk-012?from=%2Fregion%2Fuk%3Fclass%3Doffices`. `backHref` uses `from` only if it starts with `/region/`, does not start with `//` and contains no `://`. That stops a crafted link sending the investor to another site. Otherwise (missing, empty, or anything else) it falls back to `/region/<the property's region>`.
+  - **Hero image, not a gallery.** Every record has at most one photo, so the page shows `images[0]` or the "Image Not Available" placeholder. The `images` array is unchanged, so more photos could be supported later. CLAUDE.md now says "hero image".
+  - **Key figures.**
+    - Always shown: Yield, Net Income with its basis, Asking Price, Size and Tenure.
+    - Asking Price is in local currency, with the USD equivalent, a "Guide price" note where it applies, and "On Application" where no price is given.
+    - Size uses the size note when there is no floor area. Tenure shows its note.
+    - A second row shows Leasehold Term Remaining, Occupancy and WAULT, each only where stated.
+    - Null figures show "Not stated".
+    - The text comes from the pure, unit-tested `src/lib/propertyDetail.ts`, which reuses `format.ts`.
+  - **Sections.** Summary, Highlights, Tenancy (the semicolon list split into items), Advisor (name in red, phone and email, "Fictional advisor for demonstration") and About This Data (brochure or sample data, with the source for real records; `sourceNotes` are never shown).
+  - **Action panel.** A sticky, bordered panel on desktop; below 1024px it comes after the figures. Three mock modals share one `Modal` component built on native `<dialog>`.
+    - The memorandum modal offers Request Access and produces no file.
+    - The NDA modal has a summary, an "I have read and agree" checkbox, and Confirm. Confirm shows "Access Requested. Simulated for this prototype.", and the panel then shows "Access requested". This state is in memory only.
+    - The contact modal has the advisor's name in red, a message box and Send.
+    - One primary button: Download on normal records, Request Access on confidential ones. Speak to Knight Frank is a text button. Esc and Close return focus to the button that opened the flow.
+  - **CLAUDE.md**: the Confidential rule now says confidential records show the same figures with a tag, and that the access request is simulated and hides nothing.
+- Checks: lint, build and 362 tests (24 new) pass. Headless Chrome via a CDP script passed 54 of 54 checks:
+  - the demo login;
+  - card links: same address, encoded `from`, `target="_blank"`, `rel`, hidden text, and the image link hidden;
+  - a fresh tab in the same profile opens the property signed in, and Back to Results lands on `/region/uk?class=offices&minYield=6`;
+  - the UK hero image and its alt text, the 8-tenant list, the source label, and the red advisor name;
+  - the fictional placeholder and its sample-data label;
+  - uk-007 shows "Not stated" and "On Application", with no zeros;
+  - the eu-006 Confidential tag, button order and figures;
+  - the guide-price note and the size note;
+  - `//`, `https://` and empty `from` values fall back;
+  - "Property Not Found";
+  - all three modals open, close with Esc and return focus;
+  - memorandum to access handover;
+  - the access confirmation and the panel status;
+  - the contact send;
+  - no horizontal page scroll at 2560, 1440, 1024 and 390, the sticky panel on desktop, the panel order and 44px targets at 390;
+  - no console errors.
+- Not built (by decision): a gallery or thumbnails, a file download, a limited view for confidential records, favourites, compare as a page, recently viewed, map view.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

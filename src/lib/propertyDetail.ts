@@ -1,0 +1,111 @@
+// The text shown on the property detail page. Pure, so the rules are unit-tested: a null figure was
+// never given in the brochure, so it shows "Not stated" and never zero.
+import { REGIONS } from '@/data/regions'
+import { NOT_STATED } from '@/lib/compareTable'
+import { formatMoney, formatSize, formatYears, formatYield } from '@/lib/format'
+import type { Property, Region } from '@/types/property'
+
+export type MetricKey = 'yield' | 'income' | 'price' | 'size' | 'tenure' | 'lease' | 'occupancy' | 'wault'
+
+export interface MetricCell {
+  key: MetricKey
+  label: string
+  value: string
+  /** Muted lines under the value, such as the income basis. */
+  notes: string[]
+}
+
+function priceCell(p: Property): MetricCell {
+  const cell: MetricCell = { key: 'price', label: 'Asking Price', value: NOT_STATED, notes: [] }
+  if (p.priceType === 'on-application') return { ...cell, value: 'On Application' }
+  if (p.askingPrice === null) return cell
+  const notes: string[] = []
+  if (p.priceType === 'guide') notes.push('Guide price')
+  if (p.currency !== 'USD' && p.askingPriceUSD !== null) notes.push(`≈ ${formatMoney(p.askingPriceUSD, 'USD')}`)
+  return { ...cell, value: formatMoney(p.askingPrice, p.currency), notes }
+}
+
+function sizeCell(p: Property): MetricCell {
+  const cell: MetricCell = { key: 'size', label: 'Size', value: NOT_STATED, notes: [] }
+  if (p.sizeSqm !== null) return { ...cell, value: formatSize(p.sizeSqm), notes: p.sizeNote ? [p.sizeNote] : [] }
+  return p.sizeNote ? { ...cell, value: p.sizeNote } : cell
+}
+
+/** The five figures every record shows, stated or not. */
+export function keyMetrics(p: Property): MetricCell[] {
+  return [
+    { key: 'yield', label: 'Yield', value: p.yieldPct === null ? NOT_STATED : formatYield(p.yieldPct), notes: [] },
+    {
+      key: 'income',
+      label: 'Net Income',
+      value: p.netIncome === null ? NOT_STATED : formatMoney(p.netIncome, p.currency),
+      // The basis only explains a figure that exists.
+      notes: p.netIncome !== null && p.incomeBasis ? [p.incomeBasis] : [],
+    },
+    priceCell(p),
+    sizeCell(p),
+    { key: 'tenure', label: 'Tenure', value: p.tenure, notes: p.tenureNote ? [p.tenureNote] : [] },
+  ]
+}
+
+/** Lease figures, only the ones that are stated: most records give one or two at most. */
+export function leaseMetrics(p: Property): MetricCell[] {
+  const cells: MetricCell[] = []
+  if (p.leaseYearsRemaining !== null) {
+    cells.push({ key: 'lease', label: 'Leasehold Term Remaining', value: formatYears(p.leaseYearsRemaining), notes: [] })
+  }
+  if (p.occupancyPct !== null) {
+    const pct = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 }).format(p.occupancyPct)
+    cells.push({ key: 'occupancy', label: 'Occupancy', value: `${pct}%`, notes: [] })
+  }
+  if (p.waultYears !== null) {
+    cells.push({ key: 'wault', label: 'WAULT', value: formatYears(p.waultYears), notes: ['Average lease length remaining'] })
+  }
+  return cells
+}
+
+/** Tenants are one string in the data, separated by semicolons. An empty list means "not stated". */
+export function tenantList(p: Property): string[] {
+  if (p.tenants) {
+    return p.tenants
+      .split(';')
+      .map((t) => t.trim())
+      .filter(Boolean)
+  }
+  return p.vacant ? ['Vacant'] : []
+}
+
+export interface DataLabel {
+  kind: 'Knight Frank brochure data' | 'Fictional sample data'
+  /** "Document, page 3, Section" for real records, null for fictional ones. */
+  source: string | null
+}
+
+// sourceNotes are internal remarks and are never read here.
+export function dataLabel(p: Property): DataLabel {
+  if (p.isSampleData) return { kind: 'Fictional sample data', source: null }
+  const s = p.source
+  return {
+    kind: 'Knight Frank brochure data',
+    source: s ? `${s.document}, page ${s.page}, ${s.section}` : null,
+  }
+}
+
+/** "/property/uk-012?from=%2Fregion%2Fuk%3Fclass%3Doffices": the dashboard address travels in the URL. */
+export function propertyHref(id: string, fromPath: string): string {
+  return `/property/${encodeURIComponent(id)}?${new URLSearchParams({ from: fromPath }).toString()}`
+}
+
+function regionHref(region: Region): string {
+  const slug = REGIONS.find((r) => r.name === region)?.slug
+  return slug ? `/region/${slug}` : '/regions'
+}
+
+/**
+ * Where "Back to Results" goes. `from` is in the URL, so anyone can edit it: only an in-app dashboard
+ * path is trusted, which means a crafted link can never send the investor to another site.
+ */
+export function backHref(from: string | null, region: Region): string {
+  const safe = from !== null && from.startsWith('/region/') && !from.startsWith('//') && !from.includes('://')
+  return safe ? from : regionHref(region)
+}

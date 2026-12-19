@@ -3,6 +3,7 @@ import { AppLayout } from '@/components/AppLayout'
 import { AuthLayout } from '@/components/AuthLayout'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import LoginPage from '@/pages/LoginPage'
+import PropertyDetailPage from '@/pages/PropertyDetailPage'
 import RegionDashboardPage from '@/pages/RegionDashboardPage'
 import RegionsPage from '@/pages/RegionsPage'
 import VerifyPage from '@/pages/VerifyPage'
@@ -18,6 +19,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/regions" element={<RegionsPage />} />
           <Route path="/region/:slug" element={<RegionDashboardPage />} />
+          <Route path="/property/:id" element={<PropertyDetailPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/regions" replace />} />

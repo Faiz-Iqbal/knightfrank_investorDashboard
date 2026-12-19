@@ -128,7 +128,7 @@ Style rules:
      because they filter on `askingPriceUSD` and `netIncomeUSD`.
    - Sort options: Highest Yield (default), Price Low to High, Price High to Low, Net Income, Size.
    - Favourite hearts stay off the cards until the favourites feature exists.
-4. Property detail: image gallery, key metrics strip, summary, highlights, advisor (name in red),
+4. Property detail: hero image, key metrics strip, summary, highlights, advisor (name in red),
    sticky action panel (Download Investment Memorandum, Request Access / Sign NDA, Speak to
    Knight Frank) with simple mock modals.
 5. AI assistant: a full-width AI search bar on the dashboard only, not on the gateway. There is
@@ -173,7 +173,7 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
   generated in the data generator with the same exchange rates as `askingPriceUSD`, and is null
   when `netIncome` is null. Format with `Intl.NumberFormat`.
 - Yield is net initial yield in percent, e.g. 6.6. Net income is annual, local currency.
-- Confidential properties show a limited view until "access" is requested (mock flow).
+- Confidential properties show the same figures as the cards with a Confidential tag; the access flow is a simulated NDA request that confirms 'Access requested' and does not hide anything.
 
 ## Navigation and state
 - The region lives in the path (`/region/:slug`). Country, asset class, filters, sort and search
