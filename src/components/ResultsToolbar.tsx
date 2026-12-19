@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { SortKey } from '@/lib/filters'
 import { Label } from '@/components/ui/label'
 
@@ -16,9 +17,19 @@ interface Props {
   assetClassLabel?: string
   sort: SortKey
   onSortChange: (sort: SortKey) => void
+  /** The mobile Filters button, passed in so this component stays about the results line. */
+  filterControl?: ReactNode
 }
 
-export function ResultsToolbar({ count, regionName, country, assetClassLabel, sort, onSortChange }: Props) {
+export function ResultsToolbar({
+  count,
+  regionName,
+  country,
+  assetClassLabel,
+  sort,
+  onSortChange,
+  filterControl,
+}: Props) {
   const place = [regionName, country, assetClassLabel].filter(Boolean).join(', ')
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -28,7 +39,8 @@ export function ResultsToolbar({ count, regionName, country, assetClassLabel, so
         </b>{' '}
         in {place}
       </p>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-4">
+        {filterControl}
         <Label htmlFor="sort-select">Sort</Label>
         <select
           id="sort-select"

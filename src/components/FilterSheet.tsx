@@ -1,0 +1,55 @@
+import { useEffect, useRef, useState } from 'react'
+import { FilterRail } from '@/components/FilterRail'
+import { Button } from '@/components/ui/button'
+import type { RailValues } from '@/lib/filterForm'
+import type { PropertyFilters } from '@/lib/filters'
+
+interface Props {
+  filters: PropertyFilters
+  appliedCount: number
+  onApply: (values: RailValues) => void
+  onClearAll: () => void
+}
+
+// Below 1024px the rail lives in a native <dialog>. showModal gives us the focus trap, Esc to close
+// and the dimmed backdrop for free. The form is only mounted while open, so it always starts from the URL.
+export function FilterSheet({ filters, appliedCount, onApply, onClearAll }: Props) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    const dialog = ref.current
+    if (!dialog) return
+    if (open && !dialog.open) dialog.showModal()
+    if (!open && dialog.open) dialog.close()
+  }, [open])
+
+  return (
+    <div className="lg:hidden">
+      <Button variant="secondary" className="h-10 px-4" onClick={() => setOpen(true)}>
+        Filters{appliedCount > 0 ? ` (${appliedCount})` : ''}
+      </Button>
+      {/* onClose also fires for Esc, which keeps `open` in step with the dialog. */}
+      <dialog
+        ref={ref}
+        aria-label="Filters"
+        onClose={() => setOpen(false)}
+        className="fixed inset-y-0 right-0 left-auto m-0 hidden h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto bg-white p-6 text-ink backdrop:bg-black/40 open:flex sm:max-w-[400px]"
+      >
+        <div className="mb-4 flex justify-end">
+          <Button type="button" variant="text" onClick={() => setOpen(false)}>
+            Close
+          </Button>
+        </div>
+        {open && (
+          <FilterRail
+            filters={filters}
+            onApply={onApply}
+            onClearAll={onClearAll}
+            onDone={() => setOpen(false)}
+          />
+        )}
+      </dialog>
+    </div>
+  )
+}
