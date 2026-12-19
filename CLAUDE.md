@@ -108,24 +108,39 @@ Style rules:
    USA, Africa, Middle East, Rest of the World) each with an image, opportunity count and yield
    range. No AI assistant here. The goal is investment OPPORTUNITIES, not existing holdings.
 3. Region dashboard (listings), top to bottom: white header with the red logo and the black
-   greeting bar; region title with
-   Region and Country dropdowns; asset class TABS with counts (All Assets, Industrial Logistics
-   & Data Centres, Retail, Offices, Hotels, Mixed Use, Other); summary strip (opportunities,
-   average yield, total asking value, all computed from the current filtered set); left filter
-   rail (Asking Price, Yield, Tenure, Minimum Net Income, Size, Clear All); toolbar with result
-   count and sort; 3-column card grid (2 on tablet, 1 on mobile; filters become a sheet on
-   mobile); "Showing N of M" with Show All. Active filter chips appear only when filters are
-   applied. Keep it simple: no featured strip, map or recommendations in the core build.
+   greeting bar; region title with Region and Country dropdowns (the UK country dropdown lists
+   England and Scotland); asset class TABS with counts (All Assets, Industrial Logistics & Data
+   Centres, Retail, Offices, Hotels, Mixed Use, Other); the AI search bar with a small
+   "AI Assistant" caption saying it is simulated (see screen 5); left filter rail; results line
+   with the opportunity count (for example "3 Opportunities in UK, Offices") and a Sort dropdown;
+   3-column card grid (2 on tablet, 1 on mobile; filters become a sheet on mobile); "Showing 12
+   of 48" with a Show More button that adds 12 each time. Keep it simple: no featured strip, map
+   or recommendations in the core build.
+   - There is NO summary strip (no opportunities / average yield / total asking value bar). The
+     count lives only in the results line and in the tab counts.
+   - Tab counts show the count per asset class with all OTHER active filters applied (the class
+     itself is excluded).
+   - Filter rail: Asking Price, Yield, Tenure, Minimum Net Income, Size (sqm), Clear All.
+     Numeric filters are min/max boxes with an Apply button; nothing changes until Apply. Each
+     applied filter appears as a removable chip above the results; chips appear only when
+     filters are applied. A minimum-yield filter hides records whose yield is null.
+   - Sort options: Highest Yield (default), Price Low to High, Price High to Low, Net Income, Size.
+   - Favourite hearts stay off the cards until the favourites feature exists.
 4. Property detail: image gallery, key metrics strip, summary, highlights, advisor (name in red),
    sticky action panel (Download Investment Memorandum, Request Access / Sign NDA, Speak to
    Knight Frank) with simple mock modals.
-5. AI assistant: a floating "Ask The Assistant" button on the dashboard opens a right-side
-   slide-over panel. It turns questions into filters (shown as chips) and updates the listings.
-   It is not a permanent column and is not on the gateway.
+5. AI assistant: a full-width AI search bar on the dashboard only, not on the gateway. There is
+   no floating button and no slide-over panel. Details are in the "AI assistant" section below.
 
-Design mockups for screens 2 and 3 exist in the Claude Design canvas "Knight Frank region
-landing". Use them as the layout reference; use the brand tokens in this file, not the mockup's
-placeholder fonts. Placeholder text such as "[Investor Name]" becomes a demo investor name.
+Build order: 1 docs, 2 filter engine and data (netIncomeUSD), 3 dashboard shell and cards,
+4 filter rail and chips, 5 query parser, 6 assistant UI. The property detail page, favourites and
+compare come after.
+
+Design reference: the Claude Design canvas "Knight Frank region landing", boards "Region
+Dashboard", "Assistant 1: Suggestions On Focus", "Chat 1: Compact Response Box" and "Chat 2:
+Expanded To Bottom Of Screen". The Option A, B, C and Assistant 2 and 3 boards are superseded.
+Use the brand tokens in this file, not the mockup's placeholder fonts. Placeholder text such as
+"[Investor Name]" becomes a demo investor name.
 
 Stretch (only after core is solid, in this order): favourites, compare, recently viewed,
 recommended for you, map view. Admin back-office is NOT built; describe it in the tech note.
@@ -135,10 +150,10 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
   assetClass, subType, sizeSqm, sizeNote, netIncome, incomeBasis, yieldPct, askingPrice, currency,
   askingPriceUSD, priceType, tenure, tenureNote, leaseYearsRemaining, occupancyPct, waultYears,
   tenants, vacant, summary, highlights, images, advisor, confidential, isSampleData, source,
-  sourceNotes.
+  sourceNotes. Also netIncomeUSD (nullable), see below.
 - UK source data is `scripts/data/uk-properties.json`. Never edit it by hand. Change the generator
   and run `npm run data:generate`, which writes `src/data/properties.json`.
-- Nullable figures: sizeSqm, netIncome, yieldPct, askingPrice, askingPriceUSD,
+- Nullable figures: sizeSqm, netIncome, netIncomeUSD, yieldPct, askingPrice, askingPriceUSD,
   leaseYearsRemaining, occupancyPct, waultYears. `null` means "not stated", never zero. Skip nulls
   in averages, totals and ranges, and never invent a value for them.
 - `priceType` is `asking`, `guide` or `on-application` (no price stated).
@@ -151,8 +166,10 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
 - Advisors are fictional on every record, including real UK listings, and must be labelled so.
 - Asset classes: Industrial, Logistics & Data Centres; Retail; Offices; Hotels; Mixed Use; Other.
   "All" is a UI filter, not a data value.
-- Display prices in local currency. Filter and sort on `askingPriceUSD` so cross-currency
-  comparisons are consistent. Format with `Intl.NumberFormat`.
+- Display prices and income in local currency. Filter and sort price on `askingPriceUSD` and net
+  income on `netIncomeUSD` so cross-currency comparisons are consistent. `netIncomeUSD` is
+  generated in the data generator with the same exchange rates as `askingPriceUSD`, and is null
+  when `netIncome` is null. Format with `Intl.NumberFormat`.
 - Yield is net initial yield in percent, e.g. 6.6. Net income is annual, local currency.
 - Confidential properties show a limited view until "access" is requested (mock flow).
 
@@ -181,11 +198,32 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
   pure functions in `src/lib/filters.ts`. Filtering logic lives only there. Do not duplicate it.
 - The parser is designed behind a single function `parseQuery(text): ParsedQuery`. This is the
   seam where a real LLM call could replace it later without touching the UI.
-- The assistant must show what it understood as filter chips so the user can correct it, and
-  must reply with a short sentence ("Showing 6 freehold logistics assets in Europe with yield
+- The assistant must show what it understood as removable chips so the user can correct it, and
+  must reply with one short sentence ("Showing 6 freehold logistics assets in Europe with yield
   above 6%").
-- If it cannot parse a query, it says so plainly, keeps any parts it did understand, and offers
-  3 example queries. It must never fail silently or return a random result.
+- If it cannot parse a query, it says so plainly, leaves the cards unchanged, keeps any parts it
+  did understand, and offers 3 example queries. It must never fail silently or return a random
+  result.
+- UI: a full-width AI search bar on the dashboard only (not the gateway), with a small
+  "AI Assistant" caption saying it is simulated.
+  - Focusing the empty bar opens a "Try Asking" dropdown listing the four example queries below,
+    each tagged with what it does, plus a note that the assistant is simulated and not a live
+    language model.
+  - Submitting a question filters the dashboard immediately through the URL (the same filter
+    object the filter rail uses). Results always appear as cards on the dashboard, never inside
+    the chat.
+  - A response box sits under the bar. Compact: fixed height of about 240px, with a header
+    holding "Conversation", the question count, Start Again and an Expand button. The thread
+    scrolls inside it, newest message at the bottom, auto-scrolling unless the user has scrolled
+    up. Expanded: the box covers the cards from the bar to the bottom of the screen; Collapse
+    and Esc close it. The page itself never grows.
+  - Each reply is one short sentence plus removable "understood" chips and follow-up suggestion
+    chips. A compare question returns a side-by-side table inside the thread. Ranking and lookup
+    questions ("which has the longest lease?") are answered in the thread from the data.
+  - Cross-region questions navigate to `/region/<slug>` with the filters in the URL. Zero results
+    offer a recovery ("Remove the yield filter to see 9").
+  - The thread is held in memory only (not persisted, not in the URL) and clears on refresh.
+    There is no separate History dropdown; the thread is the history.
 - Unit-test the parser with the four example queries below plus at least 15 variations.
 - Example queries that must work:
   - "Show me all logistics assets in Europe yielding above 6.5%."

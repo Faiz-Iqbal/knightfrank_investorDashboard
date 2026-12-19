@@ -81,3 +81,8 @@ Entry format:
 - Built: the browser tab icon is now `public/favicon.svg` (supplied as `KF_favi.svg`, used unedited; checked it is a plain SVG with a viewBox and no script) instead of the JPEG; `index.html` points at it with `type="image/svg+xml"`; the old `favicon.jpg` was removed; image credits updated. Not tested or built, by request; to be checked visually.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-19: Slice 0: docs
+- Built: CLAUDE.md updated for the final region dashboard and assistant design, with no code changes. The dashboard no longer has a summary strip (the count lives in the results line and tab counts); it gains the AI search bar, a results line, Sort options, min/max filters with Apply and removable chips, and "Show More" in steps of 12. The assistant is now a full-width search bar with a "Try Asking" dropdown and a compact or expanded conversation box (thread in memory only), replacing the floating button and slide-over panel. Data rules gain a nullable `netIncomeUSD`. Added a build order and the design-board references.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
