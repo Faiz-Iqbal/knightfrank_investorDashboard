@@ -62,6 +62,8 @@ export interface Property {
   sizeNote: string | null
   /** Annual, in local currency. Check incomeBasis: real listings may quote rent before costs. */
   netIncome: number | null
+  /** netIncome in USD at the fixed rates, so income compares fairly across currencies. */
+  netIncomeUSD: number | null
   /** What the income figure is, e.g. "Passing rent". */
   incomeBasis: string | null
   /** Net initial yield in percent, e.g. 6.6. */

@@ -86,3 +86,8 @@ Entry format:
 - Built: CLAUDE.md updated for the final region dashboard and assistant design, with no code changes. The dashboard no longer has a summary strip (the count lives in the results line and tab counts); it gains the AI search bar, a results line, Sort options, min/max filters with Apply and removable chips, and "Show More" in steps of 12. The assistant is now a full-width search bar with a "Try Asking" dropdown and a compact or expanded conversation box (thread in memory only), replacing the floating button and slide-over panel. Data rules gain a nullable `netIncomeUSD`. Added a build order and the design-board references.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-19: Slice 1: netIncomeUSD and filter engine
+- Built: a nullable `netIncomeUSD` on every property, computed in the data generator with the same fixed rates and rounding as `askingPriceUSD` (null on the 10 records with no stated income; the regenerated JSON differs only by that field). A new `src/lib/filters.ts`, the only place that filters and sorts: the `PropertyFilters` object (price and income in USD millions, inclusive bounds, an active bound excludes "not stated"), five sorts with nulls last and ties by name, asset class tabs with slugs and per-tab counts that ignore the selected class, region and country helpers, and lossless reading and writing of URL query params that ignores invalid values. 35 new tests (79 in total). No UI yet.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

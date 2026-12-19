@@ -32,11 +32,20 @@ describe('whole dataset', () => {
     expect(new Set(properties.map((p) => p.assetClass))).toEqual(new Set(ASSET_CLASSES))
   })
 
-  it('keeps the USD price consistent with the fixed exchange rates', () => {
+  it('keeps the USD price and income consistent with the fixed exchange rates', () => {
     for (const p of properties) {
       const rate = (fx.usdPerUnit as Record<string, number>)[p.currency]
-      const expected = p.askingPrice === null ? null : Math.round(p.askingPrice * rate)
-      expect(p.askingPriceUSD, p.name).toBe(expected)
+      const expectedPrice = p.askingPrice === null ? null : Math.round(p.askingPrice * rate)
+      const expectedIncome = p.netIncome === null ? null : Math.round(p.netIncome * rate)
+      expect(p.askingPriceUSD, p.name).toBe(expectedPrice)
+      expect(p.netIncomeUSD, p.name).toBe(expectedIncome)
+    }
+  })
+
+  it('states USD income exactly when local income is stated, and never as zero', () => {
+    for (const p of properties) {
+      expect(p.netIncomeUSD === null, p.name).toBe(p.netIncome === null)
+      if (p.netIncomeUSD !== null) expect(p.netIncomeUSD, p.name).toBeGreaterThan(0)
     }
   })
 

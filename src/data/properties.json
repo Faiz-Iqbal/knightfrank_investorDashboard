@@ -15,6 +15,7 @@
     "sizeSqm": 46000,
     "sizeNote": null,
     "netIncome": 12000000,
+    "netIncomeUSD": 8880000,
     "incomeBasis": null,
     "yieldPct": 5.4,
     "askingPrice": 222000000,
@@ -61,6 +62,7 @@
     "sizeSqm": 14500,
     "sizeNote": null,
     "netIncome": 1500000000,
+    "netIncomeUSD": 10050000,
     "incomeBasis": null,
     "yieldPct": 4.2,
     "askingPrice": 35700000000,
@@ -107,6 +109,7 @@
     "sizeSqm": 21000,
     "sizeNote": null,
     "netIncome": 1000000000,
+    "netIncomeUSD": 12000000,
     "incomeBasis": null,
     "yieldPct": 7.9,
     "askingPrice": 12700000000,
@@ -153,6 +156,7 @@
     "sizeSqm": 9200,
     "sizeNote": null,
     "netIncome": 310000000,
+    "netIncomeUSD": 8680000,
     "incomeBasis": null,
     "yieldPct": 6.5,
     "askingPrice": 4770000000,
@@ -199,6 +203,7 @@
     "sizeSqm": 18200,
     "sizeNote": null,
     "netIncome": 21500000,
+    "netIncomeUSD": 13975000,
     "incomeBasis": null,
     "yieldPct": 4.8,
     "askingPrice": 448000000,
@@ -245,6 +250,7 @@
     "sizeSqm": 72000,
     "sizeNote": null,
     "netIncome": 16400000,
+    "netIncomeUSD": 10660000,
     "incomeBasis": null,
     "yieldPct": 7.2,
     "askingPrice": 228000000,
@@ -291,6 +297,7 @@
     "sizeSqm": 19800,
     "sizeNote": null,
     "netIncome": 9200000,
+    "netIncomeUSD": 5980000,
     "incomeBasis": null,
     "yieldPct": 5.9,
     "askingPrice": 156000000,
@@ -337,6 +344,7 @@
     "sizeSqm": 11000,
     "sizeNote": null,
     "netIncome": 8200000,
+    "netIncomeUSD": 8856000,
     "incomeBasis": null,
     "yieldPct": 7.2,
     "askingPrice": 114000000,
@@ -383,6 +391,7 @@
     "sizeSqm": 58000,
     "sizeNote": null,
     "netIncome": 6150000,
+    "netIncomeUSD": 6642000,
     "incomeBasis": null,
     "yieldPct": 6.6,
     "askingPrice": 93200000,
@@ -429,6 +438,7 @@
     "sizeSqm": 49000,
     "sizeNote": null,
     "netIncome": 7500000,
+    "netIncomeUSD": 8100000,
     "incomeBasis": null,
     "yieldPct": 8.1,
     "askingPrice": 92600000,
@@ -475,6 +485,7 @@
     "sizeSqm": 24000,
     "sizeNote": null,
     "netIncome": 5200000,
+    "netIncomeUSD": 5616000,
     "incomeBasis": null,
     "yieldPct": 6.2,
     "askingPrice": 83900000,
@@ -521,6 +532,7 @@
     "sizeSqm": 9800,
     "sizeNote": null,
     "netIncome": 6400000,
+    "netIncomeUSD": 6912000,
     "incomeBasis": null,
     "yieldPct": 6,
     "askingPrice": 107000000,
@@ -567,6 +579,7 @@
     "sizeSqm": 15200,
     "sizeNote": null,
     "netIncome": 10100000,
+    "netIncomeUSD": 10908000,
     "incomeBasis": null,
     "yieldPct": 5.6,
     "askingPrice": 180000000,
@@ -613,6 +626,7 @@
     "sizeSqm": 41000,
     "sizeNote": null,
     "netIncome": 9800000,
+    "netIncomeUSD": 10584000,
     "incomeBasis": null,
     "yieldPct": 5.4,
     "askingPrice": 181000000,
@@ -659,6 +673,7 @@
     "sizeSqm": 27500,
     "sizeNote": null,
     "netIncome": 6100000,
+    "netIncomeUSD": 6588000,
     "incomeBasis": null,
     "yieldPct": 4.9,
     "askingPrice": 124000000,
@@ -705,6 +720,7 @@
     "sizeSqm": 83000,
     "sizeNote": null,
     "netIncome": 14500000,
+    "netIncomeUSD": 14500000,
     "incomeBasis": null,
     "yieldPct": 6.2,
     "askingPrice": 234000000,
@@ -751,6 +767,7 @@
     "sizeSqm": 31000,
     "sizeNote": null,
     "netIncome": 12900000,
+    "netIncomeUSD": 12900000,
     "incomeBasis": null,
     "yieldPct": 8.6,
     "askingPrice": 150000000,
@@ -797,6 +814,7 @@
     "sizeSqm": 24000,
     "sizeNote": null,
     "netIncome": 11200000,
+    "netIncomeUSD": 11200000,
     "incomeBasis": null,
     "yieldPct": 7,
     "askingPrice": 160000000,
@@ -843,6 +861,7 @@
     "sizeSqm": 38000,
     "sizeNote": null,
     "netIncome": 15000000,
+    "netIncomeUSD": 15000000,
     "incomeBasis": null,
     "yieldPct": 5,
     "askingPrice": 300000000,
@@ -889,6 +908,7 @@
     "sizeSqm": 22000,
     "sizeNote": null,
     "netIncome": 7400000,
+    "netIncomeUSD": 7400000,
     "incomeBasis": null,
     "yieldPct": 5.8,
     "askingPrice": 128000000,
@@ -935,6 +955,7 @@
     "sizeSqm": 24000,
     "sizeNote": null,
     "netIncome": 168000000,
+    "netIncomeUSD": 9072000,
     "incomeBasis": null,
     "yieldPct": 9.5,
     "askingPrice": 1770000000,
@@ -981,6 +1002,7 @@
     "sizeSqm": 17500,
     "sizeNote": null,
     "netIncome": 640000000,
+    "netIncomeUSD": 4928000,
     "incomeBasis": null,
     "yieldPct": 8.1,
     "askingPrice": 7900000000,
@@ -1027,6 +1049,7 @@
     "sizeSqm": 52000,
     "sizeNote": null,
     "netIncome": 78000000,
+    "netIncomeUSD": 7800000,
     "incomeBasis": null,
     "yieldPct": 6.8,
     "askingPrice": 1150000000,
@@ -1073,6 +1096,7 @@
     "sizeSqm": 31000,
     "sizeNote": null,
     "netIncome": 28500000,
+    "netIncomeUSD": 7760550,
     "incomeBasis": null,
     "yieldPct": 6.4,
     "askingPrice": 445000000,
@@ -1119,6 +1143,7 @@
     "sizeSqm": 52000,
     "sizeNote": null,
     "netIncome": 41600000,
+    "netIncomeUSD": 11327680,
     "incomeBasis": null,
     "yieldPct": 5.9,
     "askingPrice": 705000000,
@@ -1165,6 +1190,7 @@
     "sizeSqm": 95000,
     "sizeNote": null,
     "netIncome": 52000000,
+    "netIncomeUSD": 13863200,
     "incomeBasis": null,
     "yieldPct": 8.2,
     "askingPrice": 634000000,
@@ -1211,6 +1237,7 @@
     "sizeSqm": 18500,
     "sizeNote": null,
     "netIncome": 33000000,
+    "netIncomeUSD": 8985900,
     "incomeBasis": null,
     "yieldPct": 7.1,
     "askingPrice": 465000000,
@@ -1257,6 +1284,7 @@
     "sizeSqm": 78000,
     "sizeNote": null,
     "netIncome": 70000000,
+    "netIncomeUSD": 12600000,
     "incomeBasis": null,
     "yieldPct": 9.1,
     "askingPrice": 769000000,
@@ -1303,6 +1331,7 @@
     "sizeSqm": 16800,
     "sizeNote": null,
     "netIncome": 21000000,
+    "netIncomeUSD": 15330000,
     "incomeBasis": null,
     "yieldPct": 5.5,
     "askingPrice": 382000000,
@@ -1349,6 +1378,7 @@
     "sizeSqm": 14500,
     "sizeNote": null,
     "netIncome": 190000000,
+    "netIncomeUSD": 10450000,
     "incomeBasis": null,
     "yieldPct": 7.3,
     "askingPrice": 2600000000,
@@ -1433,7 +1463,8 @@
       "page": 3,
       "section": "London West End"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-002",
@@ -1489,7 +1520,8 @@
       "page": 3,
       "section": "London West End"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 334721
   },
   {
     "id": "uk-003",
@@ -1545,7 +1577,8 @@
       "page": 3,
       "section": "London West End"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-004",
@@ -1601,7 +1634,8 @@
       "page": 4,
       "section": "London City"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1766460
   },
   {
     "id": "uk-005",
@@ -1657,7 +1691,8 @@
       "page": 4,
       "section": "London City"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 2032000
   },
   {
     "id": "uk-006",
@@ -1713,7 +1748,8 @@
       "page": 4,
       "section": "London City"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1185714
   },
   {
     "id": "uk-007",
@@ -1769,7 +1805,8 @@
       "page": 5,
       "section": "South East"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-008",
@@ -1825,7 +1862,8 @@
       "page": 5,
       "section": "South East"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1047750
   },
   {
     "id": "uk-009",
@@ -1881,7 +1919,8 @@
       "page": 5,
       "section": "South East"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 803483
   },
   {
     "id": "uk-010",
@@ -1937,7 +1976,8 @@
       "page": 5,
       "section": "South East"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 606971
   },
   {
     "id": "uk-011",
@@ -1993,7 +2033,8 @@
       "page": 6,
       "section": "South West"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 10160000
   },
   {
     "id": "uk-012",
@@ -2049,7 +2090,8 @@
       "page": 6,
       "section": "South West"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 883920
   },
   {
     "id": "uk-013",
@@ -2105,7 +2147,8 @@
       "page": 7,
       "section": "North East"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 691402
   },
   {
     "id": "uk-014",
@@ -2161,7 +2204,8 @@
       "page": 7,
       "section": "North East"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 831850
   },
   {
     "id": "uk-015",
@@ -2217,7 +2261,8 @@
       "page": 7,
       "section": "North East"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1686085
   },
   {
     "id": "uk-016",
@@ -2273,7 +2318,8 @@
       "page": 8,
       "section": "North West"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 634524
   },
   {
     "id": "uk-017",
@@ -2329,7 +2375,8 @@
       "page": 8,
       "section": "North West"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-018",
@@ -2385,7 +2432,8 @@
       "page": 8,
       "section": "North West"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-019",
@@ -2441,7 +2489,8 @@
       "page": 9,
       "section": "Midlands"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 534670
   },
   {
     "id": "uk-020",
@@ -2497,7 +2546,8 @@
       "page": 9,
       "section": "Midlands"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 422722
   },
   {
     "id": "uk-021",
@@ -2553,7 +2603,8 @@
       "page": 9,
       "section": "Midlands"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 510584
   },
   {
     "id": "uk-022",
@@ -2609,7 +2660,8 @@
       "page": 10,
       "section": "Scotland"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 2354812
   },
   {
     "id": "uk-023",
@@ -2665,7 +2717,8 @@
       "page": 10,
       "section": "Scotland"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1914622
   },
   {
     "id": "uk-024",
@@ -2721,7 +2774,8 @@
       "page": 10,
       "section": "Scotland"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1111250
   },
   {
     "id": "uk-025",
@@ -2777,7 +2831,8 @@
       "page": 11,
       "section": "Industrial"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 422669
   },
   {
     "id": "uk-026",
@@ -2833,7 +2888,8 @@
       "page": 11,
       "section": "Industrial"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 233229
   },
   {
     "id": "uk-027",
@@ -2889,7 +2945,8 @@
       "page": 12,
       "section": "Shopping Centres"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 2371418
   },
   {
     "id": "uk-028",
@@ -2945,7 +3002,8 @@
       "page": 12,
       "section": "Shopping Centres"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 14814831
   },
   {
     "id": "uk-029",
@@ -3001,7 +3059,8 @@
       "page": 12,
       "section": "Shopping Centres"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 2128097
   },
   {
     "id": "uk-030",
@@ -3057,7 +3116,8 @@
       "page": 13,
       "section": "High Street Retail"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 152400
   },
   {
     "id": "uk-031",
@@ -3113,7 +3173,8 @@
       "page": 13,
       "section": "High Street Retail"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 158750
   },
   {
     "id": "uk-032",
@@ -3169,7 +3230,8 @@
       "page": 13,
       "section": "High Street Retail"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 266065
   },
   {
     "id": "uk-033",
@@ -3225,7 +3287,8 @@
       "page": 14,
       "section": "Out Of Town Retail"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 2895600
   },
   {
     "id": "uk-034",
@@ -3281,7 +3344,8 @@
       "page": 14,
       "section": "Out Of Town Retail"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1549400
   },
   {
     "id": "uk-035",
@@ -3337,7 +3401,8 @@
       "page": 14,
       "section": "Out Of Town Retail"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 718820
   },
   {
     "id": "uk-036",
@@ -3393,7 +3458,8 @@
       "page": 15,
       "section": "Automotive"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 303092
   },
   {
     "id": "uk-037",
@@ -3449,7 +3515,8 @@
       "page": 15,
       "section": "Automotive"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 355600
   },
   {
     "id": "uk-038",
@@ -3505,7 +3572,8 @@
       "page": 15,
       "section": "Automotive"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 246964
   },
   {
     "id": "uk-039",
@@ -3561,7 +3629,8 @@
       "page": 16,
       "section": "Auctions"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-040",
@@ -3617,7 +3686,8 @@
       "page": 17,
       "section": "Alternative"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 582268
   },
   {
     "id": "uk-041",
@@ -3673,7 +3743,8 @@
       "page": 17,
       "section": "Alternative"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1581150
   },
   {
     "id": "uk-042",
@@ -3729,7 +3800,8 @@
       "page": 17,
       "section": "Alternative"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1320825
   },
   {
     "id": "uk-043",
@@ -3785,7 +3857,8 @@
       "page": 18,
       "section": "Hotels"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-044",
@@ -3841,7 +3914,8 @@
       "page": 18,
       "section": "Hotels"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 2159000
   },
   {
     "id": "uk-045",
@@ -3897,7 +3971,8 @@
       "page": 18,
       "section": "Hotels"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-046",
@@ -3953,7 +4028,8 @@
       "page": 22,
       "section": "Residential Tenanted Investment"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-047",
@@ -4009,7 +4085,8 @@
       "page": 22,
       "section": "Residential Tenanted Investment"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": null
   },
   {
     "id": "uk-048",
@@ -4065,6 +4142,7 @@
       "page": 22,
       "section": "Residential Tenanted Investment"
     },
-    "sourceNotes": []
+    "sourceNotes": [],
+    "netIncomeUSD": 1198297
   }
 ]

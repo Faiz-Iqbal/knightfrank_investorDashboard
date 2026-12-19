@@ -9,8 +9,8 @@ const fx = JSON.parse(readFileSync(new URL('../src/data/fx-rates.json', import.m
   usdPerUnit: Record<Currency, number>
 }
 
-// The source file is complete except for the advisor, which is added below.
-type UkSourceRecord = Omit<Property, 'advisor'> & { advisor: null }
+// The source file is complete except for the advisor and netIncomeUSD, which are added below.
+type UkSourceRecord = Omit<Property, 'advisor' | 'netIncomeUSD'> & { advisor: null }
 
 const ukSource = JSON.parse(
   readFileSync(new URL('./data/uk-properties.json', import.meta.url), 'utf8'),
@@ -131,6 +131,7 @@ const fictional: Property[] = rows.map((r) => {
     sizeSqm: r.sizeSqm,
     sizeNote: null,
     netIncome: r.netIncome,
+    netIncomeUSD: toUSD(r.netIncome, r.currency),
     incomeBasis: null,
     yieldPct: r.yieldPct,
     askingPrice,
@@ -158,6 +159,7 @@ const fictional: Property[] = rows.map((r) => {
 const uk: Property[] = ukSource.map((r, i) => ({
   ...r,
   askingPriceUSD: r.askingPrice === null ? null : toUSD(r.askingPrice, r.currency),
+  netIncomeUSD: r.netIncome === null ? null : toUSD(r.netIncome, r.currency),
   advisor: ADVISORS.UK[i % ADVISORS.UK.length],
   sourceNotes: [], // internal remarks stay in the source file, because visitors can read shipped data
 }))
