@@ -14,10 +14,36 @@
 import { DEFAULT_FILTERS, type PropertyFilters, type SortKey } from '@/lib/filters'
 import { COUNT_PATTERN, parseCount, readQuantities, type Money } from '@/lib/quantities'
 import { buildUnderstoodChips, type UnderstoodChip } from '@/lib/understoodChips'
-import { ASSET_CLASS_SYNONYMS, REGION_SYNONYMS, regionSlug, type Vocabulary } from '@/lib/vocabulary'
+import {
+  ASSET_CLASS_SYNONYMS,
+  REGION_SYNONYMS,
+  findPropertiesByName,
+  normaliseText,
+  regionSlug,
+  simplifyName,
+  type Vocabulary,
+} from '@/lib/vocabulary'
 import type { AssetClass, Region, Tenure } from '@/types/property'
 
-export type Intent = 'search' | 'compare' | 'reset'
+/** search and compare change the cards; a question is answered in the thread; reset clears. */
+export type Intent = 'search' | 'compare' | 'question' | 'reset'
+
+/** wault is the weighted average unexpired lease term; leaseTerm is a leasehold's remaining years. */
+export type QuestionField = 'yield' | 'price' | 'income' | 'size' | 'wault' | 'leaseTerm'
+
+export type Question =
+  | { kind: 'ranking'; field: QuestionField; direction: 'asc' | 'desc'; count: number }
+  | { kind: 'count' }
+  | { kind: 'average'; field: QuestionField }
+  | { kind: 'total'; field: QuestionField }
+  /** ids of the properties whose name matched; more than one means the user must choose. */
+  | { kind: 'about'; name: string; ids: string[] }
+
+/**
+ * region: the whole region, ignoring the filters on screen. view: only the results on screen,
+ * chosen by words such as "these" or "shown".
+ */
+export type Scope = 'region' | 'view'
 /** replace: start from no filters. refine: add to the filters already on screen. */
 export type Mode = 'replace' | 'refine'
 
@@ -46,9 +72,14 @@ export interface ParsedQuery {
   regionSlug: string | undefined
   /** True when the text names a region other than the current one, so the UI should navigate. */
   regionChanged: boolean
-  /** The complete filters to put in the URL (already merged when refining). */
+  /**
+   * The complete filters to put in the URL (already merged when refining). For a question these are
+   * the question's own filters ("how many are freehold" gives tenure Freehold) and the cards stay as they are.
+   */
   filters: PropertyFilters
   parts: QueryParts
+  question?: Question
+  scope: Scope
   /** Chips for what this sentence was understood to mean. */
   understood: UnderstoodChip[]
   /** Words or numbers that were not understood, shown back to the user. */
@@ -72,24 +103,45 @@ const STOP_WORDS = new Set(
     'beneath exceeding excess upwards starting cheaper excluding exclude excludes except without non avoid ' +
     'per cent percent annum annual pa year market markets sale buy buying invest investing acquire purchase ' +
     'compare comparison side versus vs freehold leasehold freeholds leaseholds region regions country ' +
-    'countries city cities area'
+    'countries city cities area many much one ones shown screen result results stated listed ' +
+    // Descriptors with no filter behind them: "prime offices" means offices.
+    'prime modern large small new big strong attractive premium major key solid'
   ).split(' '),
 )
+
+// Superlatives. The sortable ones are a sort in a request ("the cheapest hotels") and a ranking
+// question when asked ("which is the cheapest?"); the rest can only be answered as a question.
+const RANKINGS: readonly { body: string; field: QuestionField; direction: 'asc' | 'desc'; sortable: boolean }[] = [
+  { body: String.raw`longest\s+(?:ground\s+lease|leasehold(?:\s+term)?)`, field: 'leaseTerm', direction: 'desc', sortable: false },
+  { body: String.raw`shortest\s+(?:ground\s+lease|leasehold(?:\s+term)?)`, field: 'leaseTerm', direction: 'asc', sortable: false },
+  { body: String.raw`longest\s+(?:unexpired\s+)?(?:lease|wault)s?(?:\s+(?:length|term))?|highest\s+wault`, field: 'wault', direction: 'desc', sortable: false },
+  { body: String.raw`shortest\s+(?:unexpired\s+)?(?:lease|wault)s?(?:\s+(?:length|term))?|lowest\s+wault`, field: 'wault', direction: 'asc', sortable: false },
+  { body: String.raw`highest\s+(?:net\s+)?income|most\s+income|biggest\s+(?:net\s+)?income|highest\s+rent`, field: 'income', direction: 'desc', sortable: true },
+  { body: String.raw`lowest\s+(?:net\s+)?income|least\s+income|smallest\s+(?:net\s+)?income|lowest\s+rent`, field: 'income', direction: 'asc', sortable: false },
+  { body: String.raw`highest\s+(?:net\s+initial\s+)?yield(?:s|ing)?|best\s+yield(?:s|ing)?|top\s+yielding`, field: 'yield', direction: 'desc', sortable: true },
+  { body: String.raw`lowest\s+(?:net\s+initial\s+)?yield(?:s|ing)?|worst\s+yield(?:s|ing)?`, field: 'yield', direction: 'asc', sortable: false },
+  { body: String.raw`most\s+expensive|priciest|highest\s+(?:asking\s+)?price[ds]?`, field: 'price', direction: 'desc', sortable: true },
+  { body: String.raw`cheapest|least\s+expensive|lowest\s+(?:asking\s+)?price[ds]?`, field: 'price', direction: 'asc', sortable: true },
+  { body: 'largest|biggest', field: 'size', direction: 'desc', sortable: true },
+  { body: 'smallest', field: 'size', direction: 'asc', sortable: false },
+]
+
+// The figure after "average" or "total": groups are yield, price, income, size, lease (WAULT).
+const AGGREGATE_FIELD = String.raw`(?:\s+(?:the\s+)?(?:net\s+initial\s+)?(?:(yields?|yielding)|(asking\s+(?:prices?|values?)|prices?|values?|cost)|((?:net\s+)?income|rent(?:al)?|noi)|(sizes?|floor\s+areas?)|(wault|lease\s+lengths?|leases?)))?`
+const AGGREGATE_FIELDS: readonly QuestionField[] = ['yield', 'price', 'income', 'size', 'wault']
+const fieldOf = (m: RegExpMatchArray, fallback: QuestionField) => AGGREGATE_FIELDS[[1, 2, 3, 4, 5].findIndex((g) => m[g] !== undefined)] ?? fallback
+
+const UNIT_WORDS = String.raw`(?:k|m|mn|bn|b|thousand|millions?|billions?|percent|per|sqm|sq|square|euros?|pounds?|dollars?)(?![a-z])`
+const QUESTION_START =/^(?:(?:and|so|ok|okay) )?(?:which|what|whats|what's|who|where)(?![a-z])/
+const SCOPE_WORDS = String.raw`of\s+these|these|those|them|shown|on\s+(?:the\s+)?screen|here|this\s+list|(?:the\s+|current\s+)?results`
+const ABOUT =
+  /^\s*(?:please\s+)?(?:(?:can|could)\s+you\s+)?(?:tell\s+me\s+(?:more\s+)?about|more\s+about|what\s+(?:can\s+you\s+tell\s+me|do\s+you\s+know)\s+about|details\s+(?:on|of|for|about)|information\s+(?:on|about))\s+(?:the\s+)?(.+?)[\s?.!]*$/d
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 // A phrase as a whole-word pattern: "middle east" also matches "middle  east".
 const words = (body: string) => new RegExp(String.raw`(?<![a-z0-9])(?:${body})(?![a-z0-9])`, 'g')
 const phrase = (p: string, plural = false) => escape(p).replace(/\s+/g, String.raw`\s+`) + (plural ? '(?:s|es)?' : '')
-
-// Accents and curly apostrophes are normalised first so "São Paulo" and "I’m" match.
-// Only A-Z is lowercased, so every position in the working copy lines up with the original text.
-function normalise(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[’‘`]/g, "'")
-}
 
 const RESET = /^(?:please )?(?:start again|start over|begin again|reset|reset (?:the |all )?filters|clear|clear all|clear everything|clear (?:the |all )?filters|new search)(?: please)?$/
 const RESET_PREFIX = /^\s*(?:start again|start over|reset|clear all|clear)(?![a-z])[\s,.:;-]*(?:with\s+|and\s+)?/
@@ -115,7 +167,7 @@ interface Found<T> {
 }
 
 export function parseQuery(text: string, context: ParseContext = {}): ParsedQuery {
-  const original = normalise(text)
+  const original = normaliseText(text)
   let rest = original.replace(/[A-Z]/g, (c) => c.toLowerCase()).replace(/(?<=[a-z])-(?=[a-z])/g, ' ')
   const plain = rest.replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim()
 
@@ -130,9 +182,12 @@ export function parseQuery(text: string, context: ParseContext = {}): ParsedQuer
   }
 
   if (RESET.test(plain)) return resetResult(context)
+  const about = aboutQuestion(original, rest, context)
+  if (about) return about
 
   const parts: QueryParts = {}
   const unrecognised: string[] = []
+  const questionShaped = QUESTION_START.test(plain)
 
   // 1. Mode. A leading "start again with ..." forces a fresh start.
   let mode: Mode | undefined
@@ -144,8 +199,37 @@ export function parseQuery(text: string, context: ParseContext = {}): ParsedQuer
   if (!mode && REFINE_START.test(plain)) mode = 'refine'
   if (!mode && FRESH_START.test(plain)) mode = 'replace'
 
-  // 2. Intent.
-  const intent: Intent = take(words(String.raw`compare|comparison|side\s+by\s+side|versus|vs`)).length > 0 ? 'compare' : 'search'
+  // 2. Intent, scope and the kind of question, if it is one.
+  const compare = take(words(String.raw`compare|comparison|side\s+by\s+side|versus|vs`)).length > 0
+  const scope: Scope = take(words(SCOPE_WORDS)).length > 0 ? 'view' : 'region'
+  let question: Question | undefined
+  const average = take(words(String.raw`(?:average|mean|typical|avg)${AGGREGATE_FIELD}`))[0]
+  const total = take(words(String.raw`(?:total|combined|aggregate|sum\s+of)${AGGREGATE_FIELD}`))[0]
+  if (take(words(String.raw`how\s+many|number\s+of`)).length > 0) question = { kind: 'count' }
+  else if (average) question = { kind: 'average', field: fieldOf(average, 'yield') }
+  else if (total) {
+    // A total yield means nothing, so "total yield" is answered as an average.
+    const field = fieldOf(total, 'price')
+    question = field === 'yield' ? { kind: 'average', field } : { kind: 'total', field }
+  } else {
+    for (const r of RANKINGS) {
+      const m = words(r.body).exec(rest)
+      if (!m) continue
+      // In a request ("show me the cheapest hotels") a sortable superlative is a sort: step 5.
+      if (!questionShaped && r.sortable) break
+      // "which three offices have the highest yield": a count up to three words before. A number with
+      // a currency or unit ("under 5 million have the highest yield") is a price, not a count.
+      const before = rest
+        .slice(0, m.index)
+        .match(new RegExp(String.raw`(?<![a-z0-9€£$¥.,])(${COUNT_PATTERN})(?![\d.,%])\s+(?:(?!${UNIT_WORDS})[a-z]+\s+){0,3}$`))
+      const count = before ? (parseCount(before[1]) ?? 1) : 1
+      if (before) blank(m.index - before[0].length, m.index - before[0].length + before[1].length)
+      blank(m.index, m.index + m[0].length)
+      question = { kind: 'ranking', field: r.field, direction: r.direction, count }
+      break
+    }
+  }
+  const intent: Intent = question ? 'question' : compare ? 'compare' : 'search'
 
   // 3. Tenure. "excluding leasehold" means freehold, and the other way round.
   const tenure = new Set<Tenure>()
@@ -184,8 +268,8 @@ export function parseQuery(text: string, context: ParseContext = {}): ParsedQuer
   const vocab = context.vocabulary
   const candidates = [
     ...REGION_SYNONYMS.map((r) => ({ key: r.phrase, add: (i: number, t: string) => regions.push({ index: i, value: r.region, text: t }) })),
-    ...(vocab?.countries ?? []).map((c) => ({ key: normalise(c.name).toLowerCase(), add: (i: number, t: string) => countries.push({ index: i, value: c, text: t }) })),
-    ...(vocab?.cities ?? []).map((c) => ({ key: normalise(c.name).toLowerCase(), add: (i: number, t: string) => cities.push({ index: i, value: c, text: t }) })),
+    ...(vocab?.countries ?? []).map((c) => ({ key: normaliseText(c.name).toLowerCase(), add: (i: number, t: string) => countries.push({ index: i, value: c, text: t }) })),
+    ...(vocab?.cities ?? []).map((c) => ({ key: normaliseText(c.name).toLowerCase(), add: (i: number, t: string) => cities.push({ index: i, value: c, text: t }) })),
   ].sort((a, b) => b.key.length - a.key.length)
   for (const c of candidates) {
     for (const m of take(words(phrase(c.key)))) c.add(m.index ?? 0, m[0])
@@ -230,8 +314,12 @@ export function parseQuery(text: string, context: ParseContext = {}): ParsedQuer
   // ("hotels in Dubai"); anything shorter is a refinement of what is on screen ("Scotland").
   const where = parts.regionSlug !== undefined || parts.country !== undefined || parts.city !== undefined
   mode ??= parts.assetClass !== undefined && where ? 'replace' : 'refine'
+  // A question carries its own filters and never merges. "these" always means the results on screen.
+  if (question) mode = 'replace'
+  else if (scope === 'view') mode = 'refine'
+  if (question?.kind === 'ranking' && parts.limit !== undefined) question.count = parts.limit
 
-  const understoodSomething = intent === 'compare' || Object.values(parts).some((v) => v !== undefined)
+  const understoodSomething = intent !== 'search' || Object.values(parts).some((v) => v !== undefined)
   const merged = merge(parts, mode, context, intent)
   return {
     ok: understoodSomething && unrecognised.length === 0,
@@ -239,9 +327,54 @@ export function parseQuery(text: string, context: ParseContext = {}): ParsedQuer
     mode,
     ...merged,
     parts,
+    ...(question ? { question } : {}),
+    scope,
     understood: buildUnderstoodChips(parts),
     unrecognised,
   }
+}
+
+// "Tell me about Durr HQ". Only treated as a name when it matches a property name exactly, or when
+// it has a word that is not a filler, class or place word, so "tell me about offices in Scotland"
+// is still read as a search.
+function aboutQuestion(original: string, lower: string, context: ParseContext): ParsedQuery | undefined {
+  const m = ABOUT.exec(lower)
+  const names = context.vocabulary?.names
+  if (!m?.indices?.[1] || !names) return undefined
+  const [start, end] = m.indices[1]
+  const name = original.slice(start, end).trim()
+  const matches = findPropertiesByName(names, name)
+  if (matches.length === 0) return undefined
+  const exact = matches.some((n) => simplifyName(n.name) === simplifyName(name))
+  if (!exact && !hasDistinctiveWord(name, context.vocabulary as Vocabulary)) return undefined
+  return {
+    ok: true,
+    intent: 'question',
+    mode: 'replace',
+    regionSlug: context.regionSlug,
+    regionChanged: false,
+    filters: { ...DEFAULT_FILTERS },
+    parts: {},
+    question: { kind: 'about', name, ids: matches.map((n) => n.id) },
+    scope: 'region',
+    understood: [],
+    unrecognised: [],
+  }
+}
+
+function hasDistinctiveWord(name: string, vocab: Vocabulary): boolean {
+  const generic = new Set(STOP_WORDS)
+  const addWords = (s: string) => simplifyName(s).split(' ').forEach((w) => generic.add(w))
+  for (const s of ASSET_CLASS_SYNONYMS) {
+    addWords(s.phrase)
+    addWords(`${s.phrase}s`)
+  }
+  REGION_SYNONYMS.forEach((r) => addWords(r.phrase))
+  vocab.countries.forEach((c) => addWords(c.name))
+  vocab.cities.forEach((c) => addWords(c.name))
+  return simplifyName(name)
+    .split(' ')
+    .some((w) => !generic.has(w))
 }
 
 function resetResult(context: ParseContext): ParsedQuery {
@@ -253,6 +386,7 @@ function resetResult(context: ParseContext): ParsedQuery {
     regionChanged: false,
     filters: { ...DEFAULT_FILTERS },
     parts: {},
+    scope: 'region',
     understood: [],
     unrecognised: [],
   }

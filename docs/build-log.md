@@ -111,3 +111,27 @@ Entry format:
 - Built: the logic half of the AI assistant, with no UI yet. `parseQuery(text, context)` in `src/lib/queryParser.ts` is the single seam a real LLM could replace. It turns a sentence into the same `PropertyFilters` object the filter rail uses, plus intent (search, compare, reset), mode (replace or refine), the target region, understood chips and the words it did not understand. `filters.ts` gains `city`, `incomeProducing` and `limit` (with URL params `city`, `incomeProducing=1` and `limit`; old URLs read as before; tab counts are capped by the limit). New modules: `currency.ts` (fixed rates, the generator's rounding, so €150m is exactly USD 162m), `vocabulary.ts` (countries, cities and names built from the loaded data, plus asset class and region synonyms), `quantities.ts` (money formats, %, sqm, comparators, ranges, number words) and `understoodChips.ts` (Title Case chips, converted prices shown both ways, chip removal). Anything left over that is not a known filler word makes the result ok: false, keeping what was understood; lowercase "us" never means the USA. Questions, answers, reply sentences and zero-result recovery are slice 4b. 235 tests pass (131 new), including the four brief queries asserted in full.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-19: Slice 4b: answer engine
+- Built: the parser now recognises questions:
+  - ranking (highest or lowest yield, cheapest, largest, smallest, longest or shortest lease from WAULT, leasehold term);
+  - count ("how many");
+  - average and total (yield, asking price, net income, size, WAULT);
+  - "tell me about <name>", matched case-insensitively, with candidates when the name is ambiguous.
+
+  Each question carries its own filters and a scope: the whole region, unless it says "these", "shown" or similar, in which case it uses the results on screen. "Compare these" refines the filters on screen.
+
+  New `assistantAnswers.ts`:
+  - answers from the data, skipping nulls and saying how many records a figure covers ("7.7%, across 37 of 48 with a stated yield");
+  - keeps money in local currency when the set shares one currency, and uses USD otherwise;
+  - returns compare rows as raw values, with WAULT as the lease column;
+  - gives confidential properties the limited view.
+
+  New `assistantReply.ts`:
+  - one-sentence search replies built from `applyFilters` counts;
+  - zero-result recovery that recounts with each filter removed ("Remove the yield filter to see 1");
+  - a plain failure reply with three of the four brief queries.
+
+  Descriptor words (prime, modern, large and so on) are now filler. 307 tests pass (72 new). Still no UI; slice 5 wires this into the dashboard.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

@@ -93,6 +93,41 @@ export const REGION_SYNONYMS: readonly { phrase: string; region: Region }[] = [
   { phrase: 'latam', region: 'Rest of the World' },
 ]
 
+/**
+ * Accents and curly apostrophes are normalised so "São Paulo" and "I’m" match their plain spellings.
+ * The length stays the same for ordinary text, so positions line up with the original.
+ */
+export function normaliseText(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’‘`]/g, "'")
+}
+
+/** Lowercase, no accents or punctuation, single spaces: the form names are compared in. */
+export const simplifyName = (s: string) =>
+  normaliseText(s)
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+/**
+ * Property names that match a typed name, case and punctuation ignored. An exact match wins;
+ * otherwise every typed word must appear in the name, so "premier inn" finds both Premier Inns.
+ */
+export function findPropertiesByName(names: Vocabulary['names'], query: string): Vocabulary['names'] {
+  const q = simplifyName(query)
+  if (!q) return []
+  const exact = names.filter((n) => simplifyName(n.name) === q)
+  if (exact.length > 0) return exact
+  const typed = q.split(' ')
+  return names.filter((n) => {
+    const words = simplifyName(n.name).split(' ')
+    return typed.every((w) => words.includes(w))
+  })
+}
+
 export function regionSlug(region: Region): string {
   return REGIONS.find((r) => r.name === region)?.slug ?? ''
 }

@@ -27,6 +27,7 @@ describe('the four brief queries', () => {
         { key: 'assetClass', label: `Asset Class: ${IND}` },
         { key: 'yield', label: 'Yield: 6.5% and above' },
       ],
+      scope: 'region',
       unrecognised: [],
     })
     // Inclusive bound: Rhine Gateway at 6.6% is in, and so would be a record at exactly 6.5%.
@@ -53,6 +54,7 @@ describe('the four brief queries', () => {
         { key: 'assetClass', label: 'Asset Class: Hotels' },
         { key: 'price', label: 'Price: Up to AED 500m (USD 136.15m)' },
       ],
+      scope: 'region',
       unrecognised: [],
     })
     expect(results('middle-east', r.filters)).toEqual(['Palm Crescent Beach Hotel'])
@@ -74,6 +76,7 @@ describe('the four brief queries', () => {
         { key: 'sort', label: 'Sort: Highest Yield' },
         { key: 'limit', label: 'Top 3' },
       ],
+      scope: 'region',
       unrecognised: [],
     })
     expect(results('uk', r.filters)).toEqual(['Durr HQ', 'Jellicoe House', 'Vanbrugh House'])
@@ -117,6 +120,7 @@ describe('the four brief queries', () => {
         { key: 'tenure-freehold', label: 'Freehold' },
         { key: 'incomeProducing', label: 'Income-Producing' },
       ],
+      scope: 'region',
       unrecognised: [],
     })
     // Scheldt Port is leasehold, so it drops out.
@@ -384,6 +388,104 @@ describe('start again', () => {
     const r = parse('start again with hotels', { regionSlug: 'europe', filters: { sort: 'price-asc', minYield: 7 } })
     expect(r.mode).toBe('replace')
     expect(r.filters).toEqual({ sort: 'yield-desc', assetClass: 'Hotels' })
+  })
+})
+
+describe('descriptor words carry no filter but never fail', () => {
+  it.each(['prime', 'modern', 'large', 'small', 'new', 'big', 'great', 'strong', 'attractive', 'premium', 'major', 'key', 'solid'])(
+    'Show me %s offices in the UK',
+    (word) => {
+      const r = parse(`Show me ${word} offices in the UK`)
+      expect(r.ok, r.unrecognised.join(', ')).toBe(true)
+      expect(r.parts).toEqual({ regionSlug: 'uk', assetClass: 'Offices' })
+    },
+  )
+})
+
+describe('questions', () => {
+  it('reads a ranking question, which carries its own filters and does not merge', () => {
+    const r = parse('Which office has the longest lease?', { regionSlug: 'uk', filters: { sort: 'yield-desc', minYield: 8 } })
+    expect(r).toMatchObject({
+      ok: true,
+      intent: 'question',
+      mode: 'replace',
+      scope: 'region',
+      regionSlug: 'uk',
+      question: { kind: 'ranking', field: 'wault', direction: 'desc', count: 1 },
+    })
+    expect(r.filters).toEqual({ sort: 'yield-desc', assetClass: 'Offices' })
+  })
+
+  it.each([
+    ['Which has the highest yield?', { field: 'yield', direction: 'desc', count: 1 }],
+    ['What is the lowest yield?', { field: 'yield', direction: 'asc', count: 1 }],
+    ['Which three offices have the highest yield?', { field: 'yield', direction: 'desc', count: 3 }],
+    ['Which is the cheapest hotel?', { field: 'price', direction: 'asc', count: 1 }],
+    ['Which is the smallest?', { field: 'size', direction: 'asc', count: 1 }],
+    ['Which has the longest leasehold term?', { field: 'leaseTerm', direction: 'desc', count: 1 }],
+    ['lowest yielding offices', { field: 'yield', direction: 'asc', count: 1 }],
+  ])('%s', (text, expected) => {
+    const r = parse(text, { regionSlug: 'uk' })
+    expect(r.ok, r.unrecognised.join(', ')).toBe(true)
+    expect(r.question).toEqual({ kind: 'ranking', ...expected })
+  })
+
+  it('does not read a price as the count in a ranking question', () => {
+    const r = parse('Which offices under £5 million have the highest yield?')
+    expect(r.question).toEqual({ kind: 'ranking', field: 'yield', direction: 'desc', count: 1 })
+    expect(r.filters.maxPrice).toBe(6.35)
+  })
+
+  it('keeps a sortable superlative in a request as a sort, not a question', () => {
+    const r = parse('Show me the cheapest hotels in Europe')
+    expect(r.intent).toBe('search')
+    expect(r.filters.sort).toBe('price-asc')
+  })
+
+  it.each([
+    ['How many are freehold?', { kind: 'count' }, { tenure: ['Freehold'] }],
+    ['What is the average yield of offices in the UK?', { kind: 'average', field: 'yield' }, { assetClass: 'Offices' }],
+    ['average asking price of hotels', { kind: 'average', field: 'price' }, { assetClass: 'Hotels' }],
+    ['What is the total asking value?', { kind: 'total', field: 'price' }, {}],
+    ['total net income of retail assets', { kind: 'total', field: 'income' }, { assetClass: 'Retail' }],
+    ['total yield of offices', { kind: 'average', field: 'yield' }, { assetClass: 'Offices' }],
+  ])('%s', (text, question, filters) => {
+    const r = parse(text, { regionSlug: 'uk' })
+    expect(r.ok, r.unrecognised.join(', ')).toBe(true)
+    expect(r.question).toEqual(question)
+    expect(r.filters).toEqual({ sort: 'yield-desc', ...filters })
+  })
+
+  it('uses the results on screen when the text says "these"', () => {
+    expect(parse('How many of these are freehold?').scope).toBe('view')
+    expect(parse('Which of them has the highest yield?').scope).toBe('view')
+    expect(parse('average yield of the results shown').scope).toBe('view')
+    expect(parse('How many are freehold?').scope).toBe('region')
+  })
+
+  it('"compare these" compares the results on screen', () => {
+    const r = parse('compare these', { regionSlug: 'uk', filters: { sort: 'yield-desc', assetClass: 'Retail' } })
+    expect(r).toMatchObject({ ok: true, intent: 'compare', mode: 'refine', scope: 'view' })
+    expect(r.filters).toEqual({ sort: 'yield-desc', assetClass: 'Retail', limit: 3 })
+  })
+})
+
+describe('tell me about a property', () => {
+  it('finds an exact name, ignoring case', () => {
+    const r = parse('Tell me about durr hq', { regionSlug: 'europe' })
+    expect(r).toMatchObject({ ok: true, intent: 'question', question: { kind: 'about', name: 'durr hq', ids: ['uk-019'] } })
+  })
+
+  it('offers every candidate when a name is ambiguous', () => {
+    const r = parse('tell me more about Premier Inn')
+    const names = (r.question?.kind === 'about' ? r.question.ids : []).map((id) => all.find((p) => p.id === id)?.name)
+    expect(names).toEqual(['Premier Inn, Hind Street', 'Premier Inn West Thurrock'])
+  })
+
+  it('reads "tell me about offices in Scotland" as a search, not a name', () => {
+    const r = parse('Tell me about offices in Scotland')
+    expect(r).toMatchObject({ ok: true, intent: 'search' })
+    expect(r.parts).toEqual({ regionSlug: 'uk', country: 'Scotland', assetClass: 'Offices' })
   })
 })
 

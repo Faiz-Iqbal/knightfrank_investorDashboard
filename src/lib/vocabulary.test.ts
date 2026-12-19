@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import raw from '@/data/properties.json'
 import type { Property } from '@/types/property'
-import { buildVocabulary, regionName, regionSlug } from './vocabulary'
+import { buildVocabulary, findPropertiesByName, normaliseText, regionName, regionSlug } from './vocabulary'
 
 const all = raw as unknown as Property[]
 const vocab = buildVocabulary(all)
@@ -21,6 +21,23 @@ describe('buildVocabulary', () => {
   it('lists every property name with its id', () => {
     expect(vocab.names).toHaveLength(all.length)
     expect(vocab.names).toContainEqual({ id: all[0].id, name: all[0].name, region: all[0].region })
+  })
+})
+
+describe('findPropertiesByName', () => {
+  it('prefers an exact match, ignoring case and punctuation', () => {
+    expect(findPropertiesByName(vocab.names, 'durr hq').map((n) => n.name)).toEqual(['Durr HQ'])
+    expect(findPropertiesByName(vocab.names, 'EQ Bristol').map((n) => n.name)).toEqual(['EQ, Bristol'])
+  })
+
+  it('otherwise needs every typed word in the name', () => {
+    expect(findPropertiesByName(vocab.names, 'premier inn')).toHaveLength(2)
+    expect(findPropertiesByName(vocab.names, 'premier castle')).toEqual([])
+    expect(findPropertiesByName(vocab.names, '  ')).toEqual([])
+  })
+
+  it('normalises accents and curly apostrophes without changing the length', () => {
+    expect(normaliseText('São Paulo’s')).toBe("Sao Paulo's")
   })
 })
 
