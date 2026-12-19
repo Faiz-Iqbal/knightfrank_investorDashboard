@@ -76,3 +76,8 @@ Entry format:
 - Built: the 8 region photos are now 800px wide WebP files (`public/images/regions/<slug>.webp`) in place of the 1200px JPEGs, so the gateway's images drop from about 1,886 KB to about 373 KB (largest file 86 KB); `regions.ts` and its test point at `.webp`; the old JPEGs were removed with `git rm`; `RegionTile` images decode asynchronously; `netlify.toml` gains cache headers (`/assets/*` for one year and immutable, because Vite hashes those file names; `/images/*` for one week and not immutable, because those names are not hashed). In Chrome, all 8 images load as `image/webp` (about 375 KB transferred in total with the cache off) at 1440x900 and 390x844, with no console errors, and the gateway still fits at 1440x900. The cache headers can only be verified on Netlify after deploy. The login cover was left as it was.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-19: New SVG favicon
+- Built: the browser tab icon is now `public/favicon.svg` (supplied as `KF_favi.svg`, used unedited; checked it is a plain SVG with a viewBox and no script) instead of the JPEG; `index.html` points at it with `type="image/svg+xml"`; the old `favicon.jpg` was removed; image credits updated. Not tested or built, by request; to be checked visually.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

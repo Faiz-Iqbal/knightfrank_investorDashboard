@@ -6,7 +6,7 @@ Every image in the app, and where it came from. Fill in the Source column.
 | --- | --- | --- | --- |
 | `public/brand/knight-frank-logo-red.svg` | Logo on white (login page) | `Main_Logo.svg` | [fill in] |
 | `public/brand/knight-frank-logo-white.png` | Kept but not currently used (for dark photography if ever needed) | `knight-frank-logo-white.png` | [fill in] |
-| `public/favicon.jpg` | Browser tab icon | `Icon.jpeg` | [fill in] |
+| `public/favicon.svg` | Browser tab icon | `KF_favi.svg` | [fill in] |
 | `public/images/login-cover.webp` | Login page photo | `Login_Cover.webp` | [fill in] |
 | `public/images/regions/africa.webp` | Africa tile | `region_africa.jpg` | [fill in] |
 | `public/images/regions/asia.webp` | Asia tile | `region_asia.jpg` | [fill in] |
@@ -22,4 +22,4 @@ Every image in the app, and where it came from. Fill in the Source column.
 
 - The region photos were resized to 800px WebP for load time (about 1.9 MB of JPEG became about 373 KB). The originals were 3000 to 6000px wide and 0.9 to 4 MB.
 - The supplied logo red (#D0103A) differs slightly from the brand guide value in CLAUDE.md (#D50032). The logo files are used as supplied and are not recoloured.
-- The favicon is a JPEG, so it has no transparent background.
+- The favicon is an SVG (vector), so it stays sharp at any size.
