@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { IconLabel } from '@/components/IconLabel'
 import { Logo } from '@/components/Logo'
+import { PageContainer } from '@/components/PageContainer'
 import { cn } from '@/lib/utils'
 import { useSessionStore } from '@/store/sessionStore'
 
@@ -31,7 +32,8 @@ export function Header() {
   }, [open])
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-white px-6 py-4 text-ink md:px-20">
+    <header className="border-b border-border bg-white py-4 text-ink">
+      <PageContainer className="flex flex-wrap items-center justify-between gap-4">
       <Link to="/regions" aria-label="Knight Frank, regions">
         <Logo variant="red" />
       </Link>
@@ -76,6 +78,7 @@ export function Header() {
           )}
         </div>
       </nav>
+      </PageContainer>
     </header>
   )
 }

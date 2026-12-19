@@ -24,18 +24,19 @@ export function formatMoney(value: number, currency: string): string {
   const sign = value < 0 ? '-' : ''
   const abs = Math.abs(value)
   // Round on integers (two decimals) so 2.825 becomes 2.83, not 2.82 as floating point would give.
-  const scaled = (divisor: number) => Math.round(abs / (divisor / 100)) / 100
+  // Thousands are whole numbers ("£633k"); millions and billions keep up to two decimals.
+  const scaled = (divisor: number, suffix: string) =>
+    suffix === 'k' ? Math.round(abs / divisor) : Math.round(abs / (divisor / 100)) / 100
   const trim = (n: number) => String(n)
 
   for (let i = 0; i < UNITS.length; i++) {
     const { divisor, suffix } = UNITS[i]
     if (abs < divisor) continue
-    let n = scaled(divisor)
-    // 999,999 rounds up to 1000k: show it as the next unit instead.
+    const n = scaled(divisor, suffix)
+    // 999,500 rounds up to 1000k: show it as the next unit instead.
     if (n >= 1000 && i > 0) {
       const next = UNITS[i - 1]
-      n = scaled(next.divisor)
-      return `${sign}${prefix}${trim(n)}${next.suffix}`
+      return `${sign}${prefix}${trim(scaled(next.divisor, next.suffix))}${next.suffix}`
     }
     return `${sign}${prefix}${trim(n)}${suffix}`
   }

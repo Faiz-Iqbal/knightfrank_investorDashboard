@@ -29,6 +29,14 @@ describe('formatMoney', () => {
   it('handles small values and rounding up into the next unit', () => {
     expect(formatMoney(950, 'GBP')).toBe('£950')
     expect(formatMoney(999_999, 'GBP')).toBe('£1m')
+    expect(formatMoney(999_500, 'GBP')).toBe('£1m')
+    expect(formatMoney(999_400, 'GBP')).toBe('£999k')
+  })
+
+  it('shows whole thousands for the k unit', () => {
+    expect(formatMoney(632_664, 'GBP')).toBe('£633k')
+    expect(formatMoney(477_930, 'GBP')).toBe('£478k')
+    expect(formatMoney(421_000, 'GBP')).toBe('£421k')
   })
 })
 

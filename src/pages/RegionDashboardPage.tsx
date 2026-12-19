@@ -1,6 +1,8 @@
 import { useMemo } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { AssetClassTabs } from '@/components/AssetClassTabs'
+import { PageContainer } from '@/components/PageContainer'
+import { GRID_CLASS } from '@/components/PropertyGrid'
 import { PropertyResults } from '@/components/PropertyResults'
 import { RegionTitleBar } from '@/components/RegionTitleBar'
 import { ResultsToolbar } from '@/components/ResultsToolbar'
@@ -19,7 +21,7 @@ import {
 } from '@/lib/filters'
 import { useProperties } from '@/lib/useProperties'
 
-const pageClass = 'flex flex-col gap-6 px-6 py-10 md:px-20'
+const pageClass = 'flex flex-col gap-6 py-10'
 
 export default function RegionDashboardPage() {
   const { slug } = useParams()
@@ -36,12 +38,14 @@ export default function RegionDashboardPage() {
 
   if (!region || !slug) {
     return (
-      <main className={`${pageClass} items-start`}>
-        <h1 className="font-serif text-4xl">Region Not Found</h1>
-        <p className="text-muted">We could not find that region.</p>
-        <Link to="/regions" className="font-semibold text-primary underline underline-offset-4">
-          Back to Regions
-        </Link>
+      <main>
+        <PageContainer className={`${pageClass} items-start`}>
+          <h1 className="font-serif text-4xl">Region Not Found</h1>
+          <p className="text-muted">We could not find that region.</p>
+          <Link to="/regions" className="font-semibold text-primary underline underline-offset-4">
+            Back to Regions
+          </Link>
+        </PageContainer>
       </main>
     )
   }
@@ -60,7 +64,8 @@ export default function RegionDashboardPage() {
   const activeSlug: AssetClassSlug = activeTab?.slug ?? 'all'
 
   return (
-    <main className={pageClass}>
+    <main>
+      <PageContainer className={pageClass}>
       <RegionTitleBar
         regionName={region.name}
         regionSlug={region.slug}
@@ -79,7 +84,7 @@ export default function RegionDashboardPage() {
       />
 
       {status === 'loading' && (
-        <div role="status" aria-label="Loading opportunities" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div role="status" aria-label="Loading opportunities" className={GRID_CLASS}>
           {Array.from({ length: 6 }, (_, i) => (
             <div key={i} className="h-[420px] bg-surface" />
           ))}
@@ -112,6 +117,7 @@ export default function RegionDashboardPage() {
           />
         </>
       )}
+      </PageContainer>
     </main>
   )
 }

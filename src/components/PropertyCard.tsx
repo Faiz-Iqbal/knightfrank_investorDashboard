@@ -41,19 +41,19 @@ export function PropertyCard({ property: p }: { property: Property }) {
       ) : (
         <ImagePlaceholder label="Image Not Available" className="aspect-[16/10] w-full" />
       )}
-      <div className="flex flex-1 flex-col gap-4 p-5">
+      <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-bold leading-snug">{p.name}</h2>
           <p className="text-sm text-muted">
             {p.city}, {p.country}
           </p>
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <span className="border border-border-strong px-2 py-0.5 text-xs text-ink">{p.assetClass}</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
+            <span className="min-w-0 border border-border-strong px-2 py-0.5 text-xs text-ink">{p.assetClass}</span>
             {p.confidential && <span className="text-xs font-semibold text-kf-red">Confidential</span>}
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-4">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
           <div className="flex flex-col gap-0.5">
             <dt className="text-[13px] text-muted">Yield</dt>
             <dd className="font-serif text-3xl leading-none text-ink">
@@ -69,7 +69,7 @@ export function PropertyCard({ property: p }: { property: Property }) {
           <Metric label="Size" value={sizeText(p)} />
         </dl>
 
-        <p className="mt-auto border-t border-border pt-3 text-sm text-muted">{tenureText(p)}</p>
+        <p className="mt-auto border-t border-border pt-2.5 text-sm text-muted">{tenureText(p)}</p>
       </div>
     </article>
   )

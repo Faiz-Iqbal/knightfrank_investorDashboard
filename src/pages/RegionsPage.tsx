@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { PageContainer } from '@/components/PageContainer'
 import { RegionTile } from '@/components/RegionTile'
 import { Button } from '@/components/ui/button'
 import { REGIONS } from '@/data/regions'
@@ -14,7 +15,8 @@ export default function RegionsPage() {
   const stats = useMemo(() => computeRegionStats(properties), [properties])
 
   return (
-    <main className="flex flex-1 flex-col gap-12 px-6 pb-16 pt-14 md:px-20 fit:gap-6 fit:pb-8 fit:pt-8">
+    <main className="flex flex-1 flex-col">
+      <PageContainer className="flex flex-1 flex-col gap-12 pb-16 pt-14 fit:gap-6 fit:pb-8 fit:pt-8">
       <section className="flex flex-col gap-5 fit:gap-2">
         <h1 className="font-serif text-4xl leading-tight md:text-[56px] md:leading-[60px] fit:whitespace-nowrap fit:text-[44px] fit:leading-[50px]">
           Global Investment Opportunities<span className="text-kf-red">.</span>
@@ -61,6 +63,7 @@ export default function RegionsPage() {
           </div>
         )}
       </section>
+      </PageContainer>
     </main>
   )
 }
