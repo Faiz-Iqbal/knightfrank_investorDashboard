@@ -46,6 +46,8 @@ export function runTurn(text: string, ctx: TurnContext): Turn {
       applied: action.kind === 'apply',
       suggestions: reply.suggestions ?? [],
       examples: reply.examples ?? [],
+      // Ranking answers also carry rows, but only a compare is shown as a table.
+      rows: parsed.ok && parsed.intent === 'compare' ? (reply.rows ?? []) : [],
     },
     action,
   }

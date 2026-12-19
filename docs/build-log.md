@@ -149,3 +149,42 @@ Entry format:
 - Not built yet (5b and later): Expand, the compare table, property links, follow-up suggestion chips.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-19: Slice 5b: expandable conversation and compare table
+- Built:
+  - **Taller compact box.** Measured in headless Chrome at 1440 and 2560 wide. Typical exchanges (brief queries 1 and 2, a question, a refinement, a count) need 230 to 250px. Brief query 4 (a four-line question with six chips) needs 358px. The box is now 360px, so every brief search fits without scrolling. Compare, examples and recovery replies may scroll.
+  - **Expand and Collapse.** The button (icon plus word) sits in the conversation header and has `aria-expanded`.
+    - On desktop the conversation becomes a layer from just under the search bar to the bottom of the window. Its slot keeps the compact height in the page, so nothing moves and the page does not grow.
+    - Below 1024px the whole assistant (caption, bar and conversation) becomes a fixed sheet under the header, with 44px tap targets throughout. The conversation header wraps its buttons as a group on phones.
+    - While expanded, page scroll is locked with `overflow: hidden`, which keeps the scroll position. `scrollbar-gutter: stable` stops the width shifting.
+    - The covered content is `inert` but stays mounted, so the cards keep updating from the URL.
+    - Esc closes the Try Asking dropdown first (the bar stops that Esc from reaching the collapse listener), and otherwise collapses.
+    - Collapse, Esc and Show Results all return focus to the Expand button.
+    - The layer's height is measured before paint (`useCoveringLayer`) and rounded down, so it never passes the window edge.
+  - **Show Results.** A text button on the latest reply that changed the cards, shown only while expanded. It collapses the box.
+  - **Compare table in the thread.**
+    - `runTurn` now carries the compare rows that `answerQuestion` already produced, as `AssistantMessage.rows`. Ranking questions stay as text. The parser and `answerQuestion` are unchanged.
+    - It is a real `<table>` with an sr-only caption and `scope` on every header.
+    - One column per property: name, a red Confidential tag where it applies, and city and country muted.
+    - Rows: Yield, Net Income with its basis, Asking Price (On Application and guide price handled), Size, Tenure, and Lease (WAULT in years, "Average lease length remaining").
+    - Null shows "Not stated". The text of each cell comes from the pure `compareTable.ts` and is unit-tested.
+    - The table scrolls sideways inside its bubble on narrow screens.
+  - **Small shared changes.** `formatYears` moved to `format.ts` (the answer text is unchanged). The `Button` props now accept a ref, which React 19 passes as an ordinary prop.
+  - **CLAUDE.md** brought in line: USD m rail units, the URL params including `city`, `incomeProducing` and `limit`, one asset class at a time, and the assistant's bubbles, question-versus-search behaviour, inclusive bounds, question scope, WAULT, the 360px box and the expanded behaviour.
+- Checks: lint, build and 338 tests (10 new) pass. Headless Chrome via a CDP script passed 36 of 36 checks:
+  - the 360px box fits brief query 4 at 1440 and 2560;
+  - brief query 3 shows 3 columns and a Lease row;
+  - the UK hotels compare shows "Not stated" for the two hotels with no size, and no zeros;
+  - Expand covers from the bar to the window bottom, with the cards still mounted and inert;
+  - scrollY is unchanged (120 to 120) across expand and collapse;
+  - Collapse, Esc and Show Results return focus to Expand, and Esc with the dropdown open closes only the dropdown;
+  - a search while expanded changes the URL and the cards underneath (12 to 11);
+  - no Show Results on a question;
+  - no horizontal page scroll at 2560, 1440, 1024 and 390;
+  - at 390 the sheet starts under the header, every button has a 44px target, and the table scrolls inside its bubble;
+  - Start Again while expanded unlocks the page;
+  - no console errors.
+- **Fixed during the check.** A minimum-height clamp pushed the layer 5px below the window at 1024 × 768, where only 355px is free under the bar. The clamp was removed: the layer now always ends at the window edge.
+- Not built yet: property links, the detail page, "which one do you mean" buttons, follow-up suggestion chips.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

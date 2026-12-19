@@ -2,7 +2,7 @@
 // every figure is computed from real records and can be tested. Null means "not stated": it is
 // skipped, never counted as zero, and the sentence says how many records a figure covers.
 import { DEFAULT_FILTERS, applyFilters, getRegionProperties, type PropertyFilters, type SortKey } from '@/lib/filters'
-import { formatMoney, formatSize, formatYield } from '@/lib/format'
+import { formatMoney, formatSize, formatYears as years, formatYield } from '@/lib/format'
 import type { Money } from '@/lib/quantities'
 import type { ParsedQuery, Question, QuestionField } from '@/lib/queryParser'
 import { regionName } from '@/lib/vocabulary'
@@ -55,7 +55,6 @@ const CLASS_NOUNS: Record<AssetClass, [string, string]> = {
 }
 
 const num = (n: number) => new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 }).format(n)
-const years = (n: number) => `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 }).format(n)} years`
 const withArticle = (phrase: string) => `${/^[aeiou]/.test(phrase) ? 'an' : 'a'} ${phrase}`
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many)
 

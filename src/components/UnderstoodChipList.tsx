@@ -11,7 +11,8 @@ interface Props {
 
 export function UnderstoodChipList({ chips, removable, onRemove }: Props) {
   return (
-    <ul aria-label="Understood" className="flex flex-wrap gap-1.5">
+    // Wider gaps below 1024px, so the 44px tap areas of neighbouring remove buttons never overlap.
+    <ul aria-label="Understood" className="flex flex-wrap gap-1.5 max-lg:gap-x-3 max-lg:gap-y-4">
       {chips.map((chip) => {
         // The region lives in the path, so it is changed with the Region dropdown, not here.
         const canRemove = removable && chip.key !== 'region'
@@ -28,7 +29,8 @@ export function UnderstoodChipList({ chips, removable, onRemove }: Props) {
               <button
                 type="button"
                 aria-label={`Remove ${chip.label}`}
-                className="flex size-6 items-center justify-center hover:bg-surface"
+                // An invisible 44px tap area below 1024px; the visible chip stays small.
+                className="relative flex size-6 items-center justify-center hover:bg-surface max-lg:before:absolute max-lg:before:-inset-2.5"
                 onClick={() => onRemove(chip.key)}
               >
                 <X className="size-3" aria-hidden="true" />

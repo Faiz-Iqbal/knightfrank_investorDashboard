@@ -33,6 +33,7 @@ describe('runTurn: the four brief queries', () => {
     const t = turn(EXAMPLE_QUERIES[2], 'uk')
     expect(t.action).toEqual({ kind: 'apply', regionSlug: 'uk', filters: { sort: 'yield-desc', assetClass: 'Offices', limit: 3 } })
     expect(t.reply.text).toBe('Comparing the top 3 offices in the UK by highest yield.')
+    expect(t.reply.rows.map((r) => r.name)).toEqual(['Durr HQ', 'Jellicoe House', 'Vanbrugh House'])
   })
 
   it('4: the long query applies every part', () => {
@@ -51,6 +52,18 @@ describe('runTurn: other kinds of turn', () => {
     expect(t.action).toEqual({ kind: 'none' })
     expect(t.reply.applied).toBe(false)
     expect(t.reply.text).toMatch(/lowest asking price of hotels in Asia/)
+    expect(t.reply.rows).toEqual([])
+  })
+
+  it('only a compare carries table rows: a search and a ranking question do not', () => {
+    expect(turn(EXAMPLE_QUERIES[0], 'europe').reply.rows).toEqual([])
+    expect(turn('Which three offices have the highest yield?', 'uk').reply.rows).toEqual([])
+  })
+
+  it('a compare row keeps a missing figure as null, never zero', () => {
+    const t = turn('Compare the three highest-yielding hotels in the UK', 'uk')
+    expect(t.reply.rows).toHaveLength(3)
+    expect(t.reply.rows.some((r) => r.sizeSqm === null)).toBe(true)
   })
 
   it('a sentence with an unknown word leaves the cards alone, keeps what it read and offers 3 examples', () => {

@@ -124,6 +124,8 @@ Style rules:
      Numeric filters are min/max boxes with an Apply button; nothing changes until Apply. Each
      applied filter appears as a removable chip above the results; chips appear only when
      filters are applied. A minimum-yield filter hides records whose yield is null.
+     Asking Price and Minimum Net Income are entered in USD millions (boxes labelled "USD m"),
+     because they filter on `askingPriceUSD` and `netIncomeUSD`.
    - Sort options: Highest Yield (default), Price Low to High, Price High to Low, Net Income, Size.
    - Favourite hearts stay off the cards until the favourites feature exists.
 4. Property detail: image gallery, key metrics strip, summary, highlights, advisor (name in red),
@@ -165,7 +167,7 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
 - UK `country` is "England" or "Scotland"; the region is "UK".
 - Advisors are fictional on every record, including real UK listings, and must be labelled so.
 - Asset classes: Industrial, Logistics & Data Centres; Retail; Offices; Hotels; Mixed Use; Other.
-  "All" is a UI filter, not a data value.
+  "All" is a UI filter, not a data value. Only one asset class can be filtered at a time.
 - Display prices and income in local currency. Filter and sort price on `askingPriceUSD` and net
   income on `netIncomeUSD` so cross-currency comparisons are consistent. `netIncomeUSD` is
   generated in the data generator with the same exchange rates as `askingPriceUSD`, and is null
@@ -177,8 +179,14 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
 - The region lives in the path (`/region/:slug`). Country, asset class, filters, sort and search
   text live in URL query params, so switching is instant, shareable and survives refresh and
   back/forward.
+- URL params (`filtersFromSearchParams` / `filtersToSearchParams` in `src/lib/filters.ts`):
+  `country`, `city`, `class` (tab slug), `minPrice` / `maxPrice` and `minIncome` (USD millions),
+  `minYield` / `maxYield`, `minSize` / `maxSize`, `tenure` (comma list), `incomeProducing=1`,
+  `sort` (omitted when it is the default) and `limit`. `city` (exact name, case-insensitive),
+  `incomeProducing` (stated net income above zero) and `limit` (top N after sorting) come from the
+  assistant, not the rail; they show as page chips, Apply keeps them and Clear All removes them.
 - Zustand holds only things that are not in the URL: session, favourites, compare list,
-  recently viewed.
+  recently viewed, and the assistant thread and its expanded state (in memory only).
 - The persistent top bar appears on all authenticated pages. Changing a selector must
   never lose the other active filters unless they no longer apply.
 
@@ -209,16 +217,38 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
   - Focusing the empty bar opens a "Try Asking" dropdown listing the four example queries below,
     each tagged with what it does, plus a note that the assistant is simulated and not a live
     language model.
-  - Submitting a question filters the dashboard immediately through the URL (the same filter
-    object the filter rail uses). Results always appear as cards on the dashboard, never inside
-    the chat.
-  - A response box sits under the bar. Compact: fixed height of about 240px, with a header
+  - Submitting a search or compare filters the dashboard immediately through the URL (the same
+    filter object the filter rail uses). Results always appear as cards on the dashboard, never
+    inside the chat. A question (ranking, average, total, count or lookup) is answered in the
+    thread and leaves the cards and URL unchanged; a sentence that is not fully understood changes
+    nothing.
+  - Bounds are inclusive: "above 6%" and "below AED 500 million" include 6% and AED 500 million,
+    and replies say so ("yielding 6% and above").
+  - Questions look at the whole region (the one named, else the one on screen) unless they say
+    "these" or "shown", in which case they use the results on screen.
+  - Lease length in answers and in the compare table is WAULT (weighted average unexpired lease
+    term), shown in years with the label "Average lease length remaining".
+  - Messages are square bubbles: the user's in black on the right, replies on ivory on the left.
+    Only the latest reply's chips and buttons can be used; older ones are a record.
+  - A response box sits under the bar. Compact: fixed height of 360px (measured so one exchange,
+    including the longest brief query, fits without scrolling), with a header
     holding "Conversation", the question count, Start Again and an Expand button. The thread
     scrolls inside it, newest message at the bottom, auto-scrolling unless the user has scrolled
     up. Expanded: the box covers the cards from the bar to the bottom of the screen; Collapse
     and Esc close it. The page itself never grows.
+    - The Expand button has `aria-expanded` and reads Collapse when open. Collapsing (button,
+      Esc or Show Results) returns focus to it. If the Try Asking dropdown is open, Esc closes
+      only the dropdown.
+    - While expanded, page scroll is locked (the scroll position is kept), and the covered
+      content is `inert` but stays mounted, so the cards keep updating from the URL.
+    - A reply that changed the cards shows a "Show Results" text button while expanded; it
+      collapses the box.
+    - Below 1024px the whole assistant (caption, bar and conversation) becomes a fixed sheet
+      under the header, with 44px tap targets.
   - Each reply is one short sentence plus removable "understood" chips and follow-up suggestion
-    chips. A compare question returns a side-by-side table inside the thread. Ranking and lookup
+    chips. A compare question returns a side-by-side table inside the thread: one column per
+    property, rows Yield, Net Income (with its basis), Asking Price, Size, Tenure and Lease;
+    "Not stated" for nulls; a "Confidential" tag by the name. Ranking and lookup
     questions ("which has the longest lease?") are answered in the thread from the data.
   - Cross-region questions navigate to `/region/<slug>` with the filters in the URL. Zero results
     offer a recovery ("Remove the yield filter to see 9").

@@ -43,6 +43,11 @@ export function formatMoney(value: number, currency: string): string {
   return `${sign}${prefix}${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(abs)}`
 }
 
+/** "2.5 years", "10 years": at most one decimal place. */
+export function formatYears(n: number): string {
+  return `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 }).format(n)} years`
+}
+
 /** "58,000 sqm": lowercase unit, a space, thousands separator. */
 export function formatSize(sqm: number): string {
   return `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(sqm)} sqm`

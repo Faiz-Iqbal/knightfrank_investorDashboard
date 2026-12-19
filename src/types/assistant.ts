@@ -1,3 +1,4 @@
+import type { AnswerRow } from '@/lib/assistantAnswers'
 import type { Recovery } from '@/lib/assistantReply'
 import type { UnderstoodChip } from '@/lib/understoodChips'
 
@@ -19,6 +20,8 @@ export interface AssistantMessage {
   suggestions: Recovery[]
   /** Example queries offered when the question was not understood. */
   examples: string[]
+  /** The properties of a compare reply, one table column each. Empty for every other reply. */
+  rows: AnswerRow[]
 }
 
 export type ChatMessage = UserMessage | AssistantMessage

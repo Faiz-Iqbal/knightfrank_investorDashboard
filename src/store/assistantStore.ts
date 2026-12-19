@@ -10,6 +10,10 @@ interface AssistantState {
   addExchange: (question: string, reply: AssistantReplyDraft) => void
   /** Drops one chip from a reply. Its recovery buttons go too, because they no longer fit the filters. */
   removeChip: (messageId: number, key: UnderstoodKey) => void
+  /** True while the conversation covers the cards. */
+  expanded: boolean
+  setExpanded: (expanded: boolean) => void
+  /** Empties the thread and collapses, so the next question starts in the compact box. */
   clear: () => void
 }
 
@@ -35,5 +39,7 @@ export const useAssistantStore = create<AssistantState>()((set) => ({
           : m,
       ),
     })),
-  clear: () => set({ messages: [] }),
+  expanded: false,
+  setExpanded: (expanded) => set({ expanded }),
+  clear: () => set({ messages: [], expanded: false }),
 }))

@@ -47,6 +47,8 @@ export function AssistantBar({ disabled, hasThread, onAsk }: Props) {
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key !== 'Escape' || !menuOpen) return
+    // This Esc was for the dropdown only: stop it reaching the listener that collapses the conversation.
+    e.stopPropagation()
     setMenuOpen(false)
     inputRef.current?.focus()
   }
@@ -96,7 +98,7 @@ export function AssistantBar({ disabled, hasThread, onAsk }: Props) {
           <Button
             type="submit"
             disabled={disabled}
-            className="h-10 px-6 text-[14px] focus-visible:outline-white focus-visible:-outline-offset-4"
+            className="h-10 px-6 text-[14px] focus-visible:outline-white focus-visible:-outline-offset-4 max-lg:h-11"
           >
             Ask
           </Button>

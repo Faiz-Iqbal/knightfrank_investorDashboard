@@ -12,6 +12,7 @@ const reply = (over: Partial<AssistantReplyDraft> = {}): AssistantReplyDraft => 
   applied: true,
   suggestions: [],
   examples: [],
+  rows: [],
   ...over,
 })
 
@@ -43,5 +44,14 @@ describe('assistant store', () => {
     store().addExchange('a', reply())
     store().clear()
     expect(store().messages).toEqual([])
+  })
+
+  it('starts collapsed, expands, and clear collapses it again', () => {
+    expect(store().expanded).toBe(false)
+    store().addExchange('a', reply())
+    store().setExpanded(true)
+    expect(store().expanded).toBe(true)
+    store().clear()
+    expect(store().expanded).toBe(false)
   })
 })

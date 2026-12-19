@@ -26,7 +26,9 @@ import {
   type PropertyFilters,
 } from '@/lib/filters'
 import { useAssistant } from '@/lib/useAssistant'
+import { DESKTOP_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
 import { useProperties } from '@/lib/useProperties'
+import { useAssistantStore } from '@/store/assistantStore'
 
 const pageClass = 'flex flex-col gap-6 py-10'
 
@@ -44,6 +46,9 @@ export default function RegionDashboardPage() {
   const countries = useMemo(() => listCountries(regionProperties), [regionProperties])
   // Called before the not-found return below, because hooks must run on every render.
   const assistant = useAssistant({ slug: slug ?? '', filters, properties })
+  // While the conversation is expanded, what it covers is inert: hidden from Tab and screen readers.
+  const covering = useAssistantStore((s) => s.expanded && s.messages.length > 0)
+  const wide = useMediaQuery(DESKTOP_QUERY)
 
   if (!region || !slug) {
     return (
@@ -81,22 +86,25 @@ export default function RegionDashboardPage() {
   return (
     <main>
       <PageContainer className={pageClass}>
-      <RegionTitleBar
-        regionName={region.name}
-        regionSlug={region.slug}
-        countries={countries}
-        country={filters.country}
-        onRegionChange={changeRegion}
-        onCountryChange={(country) => update({ country })}
-      />
+      {/* Only the mobile sheet covers the title and tabs; on desktop they stay usable. */}
+      <div className="flex flex-col gap-6" inert={covering && !wide}>
+        <RegionTitleBar
+          regionName={region.name}
+          regionSlug={region.slug}
+          countries={countries}
+          country={filters.country}
+          onRegionChange={changeRegion}
+          onCountryChange={(country) => update({ country })}
+        />
 
-      <AssetClassTabs
-        active={activeSlug}
-        counts={counts}
-        onChange={(tabSlug) =>
-          update({ assetClass: ASSET_CLASS_TABS.find((t) => t.slug === tabSlug)?.value ?? 'all' })
-        }
-      />
+        <AssetClassTabs
+          active={activeSlug}
+          counts={counts}
+          onChange={(tabSlug) =>
+            update({ assetClass: ASSET_CLASS_TABS.find((t) => t.slug === tabSlug)?.value ?? 'all' })
+          }
+        />
+      </div>
 
       <AssistantPanel
         disabled={status !== 'ready'}
@@ -105,7 +113,8 @@ export default function RegionDashboardPage() {
         onStartAgain={assistant.startAgain}
       />
 
-      <div className="flex gap-8">
+      {/* Covered, not removed: the cards keep updating from the URL underneath. */}
+      <div className="flex gap-8" inert={covering}>
         <aside className="hidden w-[260px] shrink-0 lg:block" aria-label="Filters">
           <FilterRail
             key={searchParams.toString()}

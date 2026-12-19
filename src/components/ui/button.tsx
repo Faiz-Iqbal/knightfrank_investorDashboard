@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import type { ButtonHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
@@ -16,7 +16,8 @@ const buttonVariants = cva(
   },
 )
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonVariants>
+// ComponentProps includes ref: in React 19 a ref is an ordinary prop, so it reaches the <button>.
+type Props = ComponentProps<'button'> & VariantProps<typeof buttonVariants>
 
 export function Button({ className, variant, ...props }: Props) {
   return <button className={cn(buttonVariants({ variant }), className)} {...props} />

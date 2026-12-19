@@ -43,7 +43,8 @@
 }
 
 @layer base {
-  html { font-family: var(--font-sans); color: var(--ink); background: var(--white); }
+  /* scrollbar-gutter: the page keeps its width when the expanded assistant hides the scrollbar. */
+  html { font-family: var(--font-sans); color: var(--ink); background: var(--white); scrollbar-gutter: stable; }
   body { margin: 0; font-variant-numeric: tabular-nums; }
   :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 }
