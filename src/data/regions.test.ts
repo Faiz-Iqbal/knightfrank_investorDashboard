@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { REGIONS } from './regions'
 
 // Lists the real filenames, so a wrong upper or lower case letter fails here and not only on Netlify.
-const files = Object.keys(import.meta.glob('/public/images/regions/*.jpg')).map((path) => path.replace('/public', ''))
+const files = Object.keys(import.meta.glob('/public/images/regions/*.webp')).map((path) => path.replace('/public', ''))
 
 describe('region images', () => {
   it('gives all 8 regions an image', () => {

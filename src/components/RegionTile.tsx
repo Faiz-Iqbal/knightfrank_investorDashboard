@@ -22,6 +22,7 @@ export function RegionTile({ stats }: { stats: RegionStats }) {
           <img
             src={image}
             alt={region}
+            decoding="async"
             onError={() => setImageFailed(true)}
             className="absolute inset-0 size-full object-cover"
           />

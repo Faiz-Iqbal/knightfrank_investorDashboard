@@ -19,8 +19,8 @@ const REGION_NAMES: { name: Region; slug: string }[] = [
   { name: 'Rest of the World', slug: 'rest-of-the-world' },
 ]
 
-// Each photo is named after its slug: /images/regions/<slug>.jpg
-export const REGIONS: RegionInfo[] = REGION_NAMES.map((r) => ({ ...r, image: `/images/regions/${r.slug}.jpg` }))
+// Each photo is named after its slug: /images/regions/<slug>.webp
+export const REGIONS: RegionInfo[] = REGION_NAMES.map((r) => ({ ...r, image: `/images/regions/${r.slug}.webp` }))
 
 export function getRegionBySlug(slug: string | undefined): RegionInfo | undefined {
   return REGIONS.find((r) => r.slug === slug)

@@ -71,3 +71,8 @@ Entry format:
 - Built: by client decision, black replaces Knight Frank green as the structural colour and the neutrals move to warm greys, stone and ivory (`tokens.css`, mapped into Tailwind as `primary`, `primary-hover`, `border-strong` and so on); a white header with the red logo, an "Account" menu label and black focus outlines; a new black `GreetingBar` on every signed-in page, so the gateway intro no longer repeats the greeting; buttons, links, tiles, code boxes, placeholders and the login layout restyled; CLAUDE.md, `readme.md` and image credits updated. No green remains in the source or the built CSS. Checked in Chrome at 1440x900 and 390x844.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-19: Region photos optimised for slow connections
+- Built: the 8 region photos are now 800px wide WebP files (`public/images/regions/<slug>.webp`) in place of the 1200px JPEGs, so the gateway's images drop from about 1,886 KB to about 373 KB (largest file 86 KB); `regions.ts` and its test point at `.webp`; the old JPEGs were removed with `git rm`; `RegionTile` images decode asynchronously; `netlify.toml` gains cache headers (`/assets/*` for one year and immutable, because Vite hashes those file names; `/images/*` for one week and not immutable, because those names are not hashed). In Chrome, all 8 images load as `image/webp` (about 375 KB transferred in total with the cache off) at 1440x900 and 390x844, with no console errors, and the gateway still fits at 1440x900. The cache headers can only be verified on Netlify after deploy. The login cover was left as it was.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
