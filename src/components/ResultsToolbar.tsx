@@ -1,0 +1,48 @@
+import type { SortKey } from '@/lib/filters'
+import { Label } from '@/components/ui/label'
+
+const SORT_LABELS: { key: SortKey; label: string }[] = [
+  { key: 'yield-desc', label: 'Highest Yield' },
+  { key: 'price-asc', label: 'Price Low to High' },
+  { key: 'price-desc', label: 'Price High to Low' },
+  { key: 'income-desc', label: 'Net Income' },
+  { key: 'size-desc', label: 'Size' },
+]
+
+interface Props {
+  count: number
+  regionName: string
+  country?: string
+  assetClassLabel?: string
+  sort: SortKey
+  onSortChange: (sort: SortKey) => void
+}
+
+export function ResultsToolbar({ count, regionName, country, assetClassLabel, sort, onSortChange }: Props) {
+  const place = [regionName, country, assetClassLabel].filter(Boolean).join(', ')
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <p aria-live="polite">
+        <b>
+          {count} {count === 1 ? 'Opportunity' : 'Opportunities'}
+        </b>{' '}
+        in {place}
+      </p>
+      <div className="flex items-center gap-2">
+        <Label htmlFor="sort-select">Sort</Label>
+        <select
+          id="sort-select"
+          className="h-10 border border-border-strong bg-white px-3 text-[15px] text-ink"
+          value={sort}
+          onChange={(e) => onSortChange(e.target.value as SortKey)}
+        >
+          {SORT_LABELS.map((s) => (
+            <option key={s.key} value={s.key}>
+              {s.label}
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+  )
+}

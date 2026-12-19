@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest'
+import { withFilters } from './dashboardUrl'
+import { filtersFromSearchParams } from './filters'
+
+describe('withFilters', () => {
+  it('changes one filter and keeps unrelated params', () => {
+    const current = new URLSearchParams('country=England&class=offices&q=hello')
+    const next = withFilters(current, { ...filtersFromSearchParams(current), sort: 'price-asc' })
+    expect(next.get('sort')).toBe('price-asc')
+    expect(next.get('country')).toBe('England')
+    expect(next.get('class')).toBe('offices')
+    expect(next.get('q')).toBe('hello')
+  })
+
+  it('removes a filter that was cleared', () => {
+    const current = new URLSearchParams('country=England&class=offices')
+    const next = withFilters(current, { ...filtersFromSearchParams(current), country: undefined })
+    expect(next.has('country')).toBe(false)
+    expect(next.get('class')).toBe('offices')
+  })
+})

@@ -2,3 +2,47 @@
 export function formatYield(pct: number): string {
   return `${pct.toFixed(1)}%`
 }
+
+// Currencies whose symbol is one character in en-US (US$ and A$ style symbols are two or more, so
+// those currencies show their code instead and can never be confused with each other).
+const UNITS = [
+  { divisor: 1_000_000_000, suffix: 'bn' },
+  { divisor: 1_000_000, suffix: 'm' },
+  { divisor: 1_000, suffix: 'k' },
+] as const
+
+function currencyPrefix(currency: string): string {
+  const symbol = new Intl.NumberFormat('en-US', { style: 'currency', currency })
+    .formatToParts(0)
+    .find((part) => part.type === 'currency')?.value
+  return symbol && symbol.length === 1 ? symbol : `${currency} `
+}
+
+/** Compact money: 114000000 EUR is "€114m", 2825000 GBP is "£2.83m", 500000000 AED is "AED 500m". */
+export function formatMoney(value: number, currency: string): string {
+  const prefix = currencyPrefix(currency)
+  const sign = value < 0 ? '-' : ''
+  const abs = Math.abs(value)
+  // Round on integers (two decimals) so 2.825 becomes 2.83, not 2.82 as floating point would give.
+  const scaled = (divisor: number) => Math.round(abs / (divisor / 100)) / 100
+  const trim = (n: number) => String(n)
+
+  for (let i = 0; i < UNITS.length; i++) {
+    const { divisor, suffix } = UNITS[i]
+    if (abs < divisor) continue
+    let n = scaled(divisor)
+    // 999,999 rounds up to 1000k: show it as the next unit instead.
+    if (n >= 1000 && i > 0) {
+      const next = UNITS[i - 1]
+      n = scaled(next.divisor)
+      return `${sign}${prefix}${trim(n)}${next.suffix}`
+    }
+    return `${sign}${prefix}${trim(n)}${suffix}`
+  }
+  return `${sign}${prefix}${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(abs)}`
+}
+
+/** "58,000 sqm": lowercase unit, a space, thousands separator. */
+export function formatSize(sqm: number): string {
+  return `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(sqm)} sqm`
+}
