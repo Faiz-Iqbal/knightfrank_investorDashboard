@@ -29,11 +29,19 @@ viewed, recommended for you, map view, follow-up suggestion chips in assistant r
 back-office. Data: only the UK has real records and photos (48); the other 30 are fictional with
 no property photos (placeholder shown), 3 to 8 per region.
 
+Favourites: the header Favourites item is a disabled placeholder. The feature is planned after the
+small fixes and the data and images work.
+
+Images: region tile photos are WebP in `public/images/regions`; UK property photos are `.jpg` in
+`public/images/properties`; the 30 fictional records have no photos yet (the placeholder shows).
+Every image needs a row in `docs/image-credits.md`.
+
 ## Stack
 - React + Vite + TypeScript (strict mode)
 - Tailwind CSS + shadcn/ui, lucide-react for icons
 - React Router (client-side routing)
-- Zustand for app state, persisted to localStorage (session, favourites, compare, recently viewed)
+- Zustand for app state. Today only the session is persisted to localStorage; the assistant store
+  is in memory only. Favourites, compare and recently viewed stores do not exist yet (planned).
 - Static JSON dataset at `src/data/properties.json`, filtered client-side
 - No backend and no paid APIs. The AI assistant is a rule-based natural-language parser that runs in the browser
 - Hosting: Netlify (static). `public/_redirects` contains `/* /index.html 200`
@@ -184,9 +192,9 @@ Style rules:
 5. AI assistant: a full-width AI search bar on the dashboard only, not on the gateway. There is
    no floating button and no slide-over panel. Details are in the "AI assistant" section below.
 
-Build order: 1 docs, 2 filter engine and data (netIncomeUSD), 3 dashboard shell and cards,
-4 filter rail and chips, 5 query parser, 6 assistant UI. The property detail page, favourites and
-compare come after.
+Build order (steps 1 to 6 are finished, and the property detail page is built too): 1 docs,
+2 filter engine and data (netIncomeUSD), 3 dashboard shell and cards, 4 filter rail and chips,
+5 query parser, 6 assistant UI.
 
 Design reference: the Claude Design canvas "Knight Frank region landing", boards "Region
 Dashboard", "Assistant Layout: Compact Desktop", "Expanded Desktop", "Try Asking Opens Upward",
@@ -195,7 +203,7 @@ boards are superseded.
 Use the brand tokens in this file, not the mockup's placeholder fonts. Placeholder text such as
 "[Investor Name]" becomes a demo investor name.
 
-Stretch (only after core is solid, in this order): favourites, compare, recently viewed,
+Stretch (future work, in this order): favourites, compare (as a page), recently viewed,
 recommended for you, map view. Admin back-office is NOT built; describe it in the tech note.
 
 ## Data and domain rules
@@ -318,7 +326,8 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
       but only below 1024px, only when not expanded, only if it is not already within 24px of the
       top, and never when the reply lands. Instant scroll with reduced motion.
   - Each reply is one short sentence plus removable "understood" chips and follow-up suggestion
-    chips. A compare question returns a side-by-side table inside the thread: one column per
+    chips. (Known gap: follow-up chips are not built yet, decision pending; the reply chips that
+    exist are the understood chips and the zero-result recovery.) A compare question returns a side-by-side table inside the thread: one column per
     property, rows Yield, Net Income (with its basis), Asking Price, Size, Tenure and Lease;
     "Not stated" for nulls; a "Confidential" tag by the name. Ranking and lookup
     questions ("which has the longest lease?") are answered in the thread from the data.
@@ -373,8 +382,8 @@ I am new to React and must be able to explain every part of this code in a live 
 - The app deploys as a static Vite site on Netlify from the repo root. Build command
   `npm run build`, publish directory `dist`.
 - Include `public/_redirects` with `/* /index.html 200` so deep links and refreshes work.
-- Include an `.nvmrc` (and, if needed, a `netlify.toml`) that pins the same Node major version
-  used locally, so Netlify builds match.
+- `.nvmrc` pins Node 26, the same major version used locally, so Netlify builds match.
+  `netlify.toml` exists and sets the cache headers.
 - Use lowercase, hyphenated filenames for images, data and assets. macOS ignores filename
   case but Netlify's Linux build does not, so mismatched case breaks the live site.
 - Never commit `node_modules`, `dist` or `.env`. Keep the default Vite `.gitignore`.
@@ -384,9 +393,11 @@ I am new to React and must be able to explain every part of this code in a live 
 
 ## Commands
 - `npm run dev` start locally
-- `npm run build` production build
+- `npm run build` production build (runs `tsc -b` first)
+- `npm run preview` serve the production build locally
 - `npm run lint` lint
 - `npm test` run the parser and filter unit tests
+- `npm run data:generate` regenerate `src/data/properties.json`
 
 ## Not building (document in the tech note)
 Production authentication, real multi-factor authentication (the authenticator code step is

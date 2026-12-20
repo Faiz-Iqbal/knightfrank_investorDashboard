@@ -542,3 +542,8 @@ Entry format:
 - Built: documentation only, no code, tests, data or styles changed. The motion rules from the four polish commits are now one headed block ("Motion and states"); Icons and Tap targets are their own short bullets; a "Current status" section lists what is built and not built (checked against the code); a "Working rules for Claude Code" subsection sits under "How to work with me". Stale items were listed in the report, not fixed.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Docs: bring CLAUDE.md in line with the code
+- Built: documentation only. Fixed the stale items: Zustand persistence (session only), build order (1 to 6 finished, detail page built, stretch list as future work), commands (build, preview, data:generate), Netlify (Node 26, `netlify.toml` exists), images (WebP regions, JPG UK photos, no fictional photos, credits rule), the follow-up chips known gap, and the favourites placeholder note.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
