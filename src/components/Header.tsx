@@ -8,7 +8,11 @@ import { cn } from '@/lib/utils'
 import { useSessionStore } from '@/store/sessionStore'
 
 // Every header control: icon and label together, icon only under 640px with a 44px touch target.
-const navControl = 'flex min-h-11 min-w-11 items-center justify-center gap-2 py-1.5 sm:min-h-0 sm:min-w-0'
+// All share a 2px bottom border (transparent unless active or hovered), so they are the same height.
+const navControl =
+  'flex min-h-11 min-w-11 items-center justify-center gap-2 border-b-2 border-transparent py-1.5 transition-colors sm:min-h-0 sm:min-w-0'
+// Hover and pressed for the controls that are not the current page.
+const navHover = 'hover:border-border-strong active:text-muted'
 
 export function Header() {
   const logOut = useSessionStore((s) => s.logOut)
@@ -44,7 +48,7 @@ export function Header() {
           to="/regions"
           aria-current={onRegions ? 'page' : undefined}
           title="Regions"
-          className={cn(navControl, 'border-b-2 border-transparent', onRegions && 'border-primary font-semibold')}
+          className={cn(navControl, onRegions ? 'border-primary font-semibold' : navHover)}
         >
           <IconLabel icon={Globe} label="Regions" collapse />
         </Link>
@@ -61,10 +65,10 @@ export function Header() {
             aria-haspopup="true"
             onClick={() => setOpen((o) => !o)}
             title="Account"
-            className={navControl}
+            className={cn(navControl, navHover)}
           >
             <IconLabel icon={UserRound} label="Account" collapse />
-            <ChevronDown className="hidden size-4 lg:block" strokeWidth={1.5} aria-hidden="true" />
+            <ChevronDown className="hidden size-4 lg:block" aria-hidden="true" />
           </button>
           {open && (
             <div className="absolute right-0 top-full z-10 mt-2 min-w-40 border border-border bg-white text-ink">

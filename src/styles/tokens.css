@@ -43,4 +43,28 @@
 
   /* The brand is square. */
   --radius: 0;
+
+  /* Motion: calm and short. Components use these through the Tailwind names mapped in index.css,
+     never raw durations. Only opacity, transform and colours are animated. */
+  --motion-fast: 150ms; /* hover and press: colour, border, underline */
+  --motion-base: 200ms; /* menus, fades, small reveals */
+  --motion-slow: 250ms; /* sheet, modals, card and section entry, image zoom */
+  --motion-stagger: 40ms; /* delay step between items entering one after another */
+  --motion-shift: 6px; /* how far a menu, card or section travels as it fades in */
+  --motion-zoom: 1.03; /* image scale on card and tile hover */
+  --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* state changes */
+  --motion-ease-enter: cubic-bezier(0, 0, 0.2, 1); /* arrivals: slow down, no overshoot */
+}
+
+/* Reduced motion: every duration, distance and zoom becomes zero here, so all motion is instant
+   without each component having to know. The assistant glow has its own rule in index.css. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+    --motion-stagger: 0ms;
+    --motion-shift: 0px;
+    --motion-zoom: 1;
+  }
 }

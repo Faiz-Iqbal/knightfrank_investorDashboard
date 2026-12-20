@@ -43,12 +43,14 @@ export function ResultsToolbar({
         </b>{' '}
         in {place}
       </p>
-      <div className="flex items-center gap-4">
+      {/* min-w-0 on the group and the select: on a 360px phone the select gives up a little width,
+          so the Filters button never has to wrap. 44px tall below 1024px for touch. */}
+      <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         {filterControl}
         <Label htmlFor="sort-select">Sort</Label>
         <select
           id="sort-select"
-          className="h-10 border border-border-strong bg-white px-3 text-[15px] text-ink"
+          className="h-10 min-w-0 border border-border-strong bg-white px-3 text-[15px] text-ink transition-colors hover:border-muted max-lg:h-11"
           value={sort}
           onChange={(e) => onSortChange(e.target.value as SortKey)}
         >

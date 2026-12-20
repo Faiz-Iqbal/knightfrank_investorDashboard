@@ -9,11 +9,11 @@ import { KeyMetrics } from '@/components/KeyMetrics'
 import { PageContainer } from '@/components/PageContainer'
 import { PropertyOverview } from '@/components/PropertyOverview'
 import { Button } from '@/components/ui/button'
+import { textLinkClass } from '@/components/ui/text-link'
 import { backHref } from '@/lib/propertyDetail'
 import { useProperties } from '@/lib/useProperties'
 
 const pageClass = 'flex flex-col gap-8 py-10'
-const textLink = 'font-semibold text-primary underline underline-offset-4'
 // Investors screen by numbers first: on desktop a wide crop, capped at 280px, keeps the first row of key
 // figures above the fold at 1440 × 900 (measured; 320px left it cut off).
 const heroClass = 'aspect-[16/9] w-full object-cover lg:aspect-[21/9] lg:max-h-[280px]'
@@ -63,7 +63,7 @@ export default function PropertyDetailPage() {
         <PageContainer className={`${pageClass} items-start`}>
           <h1 className="font-serif text-4xl">Property Not Found</h1>
           <p className="text-muted">We could not find that property.</p>
-          <Link to="/regions" className={textLink}>
+          <Link to="/regions" className={textLinkClass}>
             Back to Regions
           </Link>
         </PageContainer>
@@ -81,7 +81,7 @@ export default function PropertyDetailPage() {
           to={backHref(searchParams.get('from'), p.region)}
           className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-primary lg:min-h-0"
         >
-          <ArrowLeft className="size-4" strokeWidth={1.5} aria-hidden="true" />
+          <ArrowLeft className="size-4" aria-hidden="true" />
           Back to Results
         </Link>
 

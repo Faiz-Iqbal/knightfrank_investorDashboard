@@ -53,7 +53,7 @@ export function ActionPanel({ property: p }: { property: Property }) {
       </Button>
       {accessRequested && (
         <p className="flex items-center gap-2 border-t border-border pt-4 text-sm text-muted">
-          <Check className="size-4" strokeWidth={1.5} aria-hidden="true" />
+          <Check className="size-4" aria-hidden="true" />
           Access requested
         </p>
       )}

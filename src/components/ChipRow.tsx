@@ -21,7 +21,7 @@ export function ChipRow({ chips, onRemove }: Props) {
             <button
               type="button"
               aria-label={`Remove ${chip.label}`}
-              className="flex size-7 items-center justify-center text-ink hover:bg-surface"
+              className="flex size-7 items-center justify-center text-ink transition-colors hover:bg-surface active:bg-border"
               onClick={() => onRemove(chip.key)}
             >
               <X className="size-4" aria-hidden="true" />

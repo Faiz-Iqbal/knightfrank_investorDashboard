@@ -27,7 +27,7 @@ interface Props {
 // Within this distance of the bottom counts as "at the bottom", so a pixel of rounding does not stop auto-scroll.
 const STICK_PX = 24
 // Text buttons in the header: 44px tall below 1024px for touch.
-const headerButton = 'text-[13px] underline underline-offset-4 max-lg:min-h-11'
+const headerButton = 'text-[13px] max-lg:min-h-11'
 
 export function Conversation(props: Props) {
   const { messages, pending, pendingId, expanded, onAsk, onRemoveChip, onStartAgain, onToggleExpanded, onShowResults, className } = props
@@ -98,7 +98,7 @@ export function Conversation(props: Props) {
           </span>
         </div>
         <div className="flex items-center gap-5 max-sm:gap-3">
-          <Button type="button" variant="text" className={headerButton} onClick={onStartAgain}>
+          <Button type="button" variant="link" className={headerButton} onClick={onStartAgain}>
             Start Again
           </Button>
           {/* Bordered, as on the boards. Below 1024px icon only in a 44px square; the label stays for

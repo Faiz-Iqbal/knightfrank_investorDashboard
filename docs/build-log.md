@@ -380,3 +380,44 @@ Entry format:
   - **not verified (needs a real iPhone):** that iOS reports the keyboard through `visualViewport` as simulated; whether iOS pans or scrolls the page anyway despite `overflow: hidden`; a frame where the bar sits under the keyboard during its animation, before the `resize` event lands; Safari's bottom toolbar overlapping the pinned bar; the page returning to the same place after the keyboard closes and Collapse is pressed.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Polish pass 1 of 4: motion tokens, control states and icon audit
+- Goal: one consistent way for every control to respond (hover, pressed, focus, disabled), motion values defined once, and icons on one stroke and size scale. No new features, no layout or data changes; the assistant's behaviour is frozen.
+- Built:
+  - **Motion tokens** in `tokens.css`:
+    - `--motion-fast` 150ms, `--motion-base` 200ms, `--motion-slow` 250ms, `--motion-stagger` 40ms, `--motion-shift` 6px, `--motion-zoom` 1.03, and two easings;
+    - under `prefers-reduced-motion: reduce` they all become zero, so every transition and animation is instant from one place;
+    - `index.css` maps them into Tailwind's theme. Tailwind's *default* transition duration and easing point at the tokens, so every `transition-colors` follows them. Four entry keyframes (fade, rise, drop, sheet) and a `stagger` utility are ready for the next commits.
+  - **Control states.**
+    - Buttons: primary pressed goes to ink (#1A1A1A); secondary pressed to stone; text buttons get an underline that fades in on hover and grey text while pressed.
+    - Links: a new `link` button variant and a shared `textLinkClass` (`src/components/ui/text-link.ts`) for underlined links, where hover thickens the underline. This replaces the class string repeated in 5 files.
+    - Selects, inputs and the textarea: the border darkens on hover; an input with an error keeps its ink border.
+    - Chips and assistant reply buttons: hover ivory, pressed stone.
+    - Header: inactive links get a stone underline on hover. Every header control now has the same transparent 2px bottom border, so all three are 34px tall.
+  - **Tabs no longer shift.** The active tab turns bold, which made the tabs to its right move 4.66px (measured). The label now reserves its bold width with a hidden bold copy (`::after`, zero height, `visibility: hidden`, empty alternative text `/ ''`), so nothing moves and screen readers hear each tab once.
+  - **Icon audit.**
+    - Stroke: `LucideProvider strokeWidth={1.5}` in `main.tsx` sets it once. Six icons were on 2 and the form error icon on 1.75; all per-icon `strokeWidth` props are removed.
+    - Sizes: on one scale, 16px inline, 20px lead and 32px emblem. The header icons went from 18 to 20px; the header height did not change, because the 20px text line already set it. The understood-chip X went from 12 to 16px, matching the page chips.
+    - Advisor phone and email icons are now hidden from screen readers, and the words "Phone:" and "Email:" are read instead (an `aria-label` on a bare SVG is not reliably announced).
+    - No icon was missing.
+  - **Filters (1) fixed at 360px.** The button was squeezed to 87px, so its text wrapped. It no longer shrinks or wraps, the Sort select gives up 10px instead (157px at 360), and the gaps are 12px below 640px.
+  - **44px tap targets:** the Filters button and the Sort select are 44px tall below 1024px (40px above, as before).
+  - **Reduced motion:** the sign-in spinner no longer spins with reduced motion.
+  - **CLAUDE.md:** two Style rules added (Motion, Icons).
+- Checks:
+  - tests (379), lint and build pass; no new unit tests (styles only);
+  - headless Chrome, 64 of 64 against the production build:
+    - header height identical to the pre-change baseline at 1440, 1024, 768, 390 and 360;
+    - no horizontal overflow at any width;
+    - "Filters (1)" on one line and on one row with Sort at 768, 390 and 360;
+    - Filters and Sort 44px below 1024px, 40px above;
+    - tab accessible names identical to the baseline from Chrome's accessibility tree (for example "Offices 12"), each label once, and 0.00px tab movement on four switches (baseline 4.66px);
+    - hover, pressed and focus colours read from computed styles for primary, secondary and text buttons, an underlined link, a tab, a select, an input (and an invalid one), the header controls and a chip;
+    - the built CSS has 15 hover rules, all inside `@media (hover: hover)`, and touch emulation shows no hover colours;
+    - every icon has stroke 1.5 and is 16, 20 or 32px;
+    - reduced motion: every computed transition is 0s, no animations run, and the spinner does not spin;
+    - no console errors;
+  - the assistant is unchanged (9 of 9): tabs end at 293, box 317 to 677, bar 689 to 745 at 1440x900, the reply lands after 2023ms with the URL unchanged before it, Start Again and Show Results are still underlined, and Esc collapses and refocuses Expand;
+  - **not verified:** real iPhone hover behaviour and VoiceOver reading of the tabs.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

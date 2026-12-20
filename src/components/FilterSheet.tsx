@@ -26,7 +26,8 @@ export function FilterSheet({ filters, appliedCount, onApply, onClearAll }: Prop
 
   return (
     <div className="lg:hidden">
-      <Button variant="secondary" className="h-10 px-4" onClick={() => setOpen(true)}>
+      {/* Only shown below 1024px, so 44px tall for touch. Never wraps or shrinks: "Filters (1)" stays on one line. */}
+      <Button variant="secondary" className="h-11 shrink-0 whitespace-nowrap px-4" onClick={() => setOpen(true)}>
         Filters{appliedCount > 0 ? ` (${appliedCount})` : ''}
       </Button>
       {/* onClose also fires for Esc, which keeps `open` in step with the dialog. */}

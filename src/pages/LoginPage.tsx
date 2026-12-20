@@ -5,7 +5,9 @@ import { FormError } from '@/components/FormError'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { textLinkClass } from '@/components/ui/text-link'
 import { DEMO_INVESTOR } from '@/data/demo-investor'
+import { cn } from '@/lib/utils'
 import { useSessionStore } from '@/store/sessionStore'
 
 interface LocationState {
@@ -91,13 +93,13 @@ export default function LoginPage() {
 
         <div className="flex items-center justify-between gap-4">
           <Button type="submit" disabled={loading}>
-            {loading && <Loader2 className="size-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />}
+            {loading && <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
             {loading ? 'Signing In' : 'Login'}
           </Button>
           <button
             type="button"
             onClick={() => setNotice('Password resets are not available in this prototype.')}
-            className="text-sm font-semibold text-primary underline underline-offset-4"
+            className={cn(textLinkClass, 'text-sm')}
           >
             Forgot Password
           </button>

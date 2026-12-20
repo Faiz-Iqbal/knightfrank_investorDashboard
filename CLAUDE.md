@@ -93,6 +93,14 @@ Style rules:
 - Photography does the visual work. Cards lead with metrics, not marketing text.
 - One primary button per view. Everything else is secondary or text-only.
 - One exception to the no-shadow rule: a faint red glow on the AI Assistant bar only (tokens in tokens.css). Nowhere else.
+- Motion: calm and short. Durations, easings, slide distance, stagger step and zoom live once in
+  tokens.css (`--motion-*`) and reach components through the Tailwind theme; never a raw duration
+  or easing in a component. Animate only opacity, transform and colours. Hover is purely additive
+  (Tailwind's `hover:` applies only on devices that can hover); pressed is one step darker. Things
+  animate in; closing is instant. Under reduced motion the tokens become zero, so all motion is
+  instant. The assistant glow is the only loop.
+- Icons: lucide-react only, stroke 1.5 set once by `LucideProvider` in `main.tsx`. Sizes: 16px
+  inline, 20px lead icons (header, assistant sparkle, region arrow), 32px emblem.
 
 ## Copy and formatting rules (from the brand guide)
 - Headings and labels use Title Case, never UPPERCASE (no `text-transform: uppercase`).

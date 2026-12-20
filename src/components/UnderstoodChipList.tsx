@@ -30,10 +30,10 @@ export function UnderstoodChipList({ chips, removable, onRemove }: Props) {
                 type="button"
                 aria-label={`Remove ${chip.label}`}
                 // An invisible 44px tap area below 1024px; the visible chip stays small.
-                className="relative flex size-6 items-center justify-center hover:bg-surface max-lg:before:absolute max-lg:before:-inset-2.5"
+                className="relative flex size-6 items-center justify-center transition-colors hover:bg-surface active:bg-border max-lg:before:absolute max-lg:before:-inset-2.5"
                 onClick={() => onRemove(chip.key)}
               >
-                <X className="size-3" aria-hidden="true" />
+                <X className="size-4" aria-hidden="true" />
               </button>
             )}
           </li>

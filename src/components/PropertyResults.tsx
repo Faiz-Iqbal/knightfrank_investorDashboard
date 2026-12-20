@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { PropertyGrid } from '@/components/PropertyGrid'
+import { textLinkClass } from '@/components/ui/text-link'
 import type { Property } from '@/types/property'
 
 const PAGE_SIZE = 12
@@ -20,7 +21,7 @@ export function PropertyResults({ properties, clearHref }: Props) {
     return (
       <div className="flex flex-col items-start gap-3 border border-border bg-surface p-8">
         <p className="text-lg font-bold">No opportunities match these filters</p>
-        <Link to={clearHref} className="font-semibold text-primary underline underline-offset-4">
+        <Link to={clearHref} className={textLinkClass}>
           Clear Filters
         </Link>
       </div>

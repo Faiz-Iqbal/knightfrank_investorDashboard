@@ -11,7 +11,7 @@ interface Props {
 }
 
 const selectClass =
-  'h-11 min-w-[200px] border border-border-strong bg-white px-3 text-[15px] text-ink focus-visible:outline-2'
+  'h-11 min-w-[200px] border border-border-strong bg-white px-3 text-[15px] text-ink transition-colors hover:border-muted'
 
 export function RegionTitleBar({ regionName, regionSlug, countries, country, onRegionChange, onCountryChange }: Props) {
   return (

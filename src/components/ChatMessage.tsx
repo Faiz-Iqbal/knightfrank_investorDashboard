@@ -17,7 +17,8 @@ interface Props {
 }
 
 // 44px tall below 1024px, so every button is easy to tap.
-const actionClass = 'border border-primary bg-white px-3 py-1.5 text-left text-[13px] text-ink hover:bg-surface max-lg:min-h-11'
+const actionClass =
+  'border border-primary bg-white px-3 py-1.5 text-left text-[13px] text-ink transition-colors hover:bg-surface active:bg-border max-lg:min-h-11'
 
 export function ChatMessage({ message, latest, expanded, onRemoveChip, onAsk, onShowResults }: Props) {
   if (message.role === 'user') {
@@ -68,8 +69,8 @@ export function ChatMessage({ message, latest, expanded, onRemoveChip, onAsk, on
       {latest && applied && expanded && (
         <Button
           type="button"
-          variant="text"
-          className="self-start text-[13px] underline underline-offset-4 max-lg:min-h-11"
+          variant="link"
+          className="self-start text-[13px] max-lg:min-h-11"
           onClick={onShowResults}
         >
           Show Results

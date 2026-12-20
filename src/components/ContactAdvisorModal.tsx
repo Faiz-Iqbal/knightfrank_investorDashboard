@@ -29,7 +29,7 @@ export function ContactAdvisorModal({ advisor }: { advisor: Advisor }) {
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full resize-y border border-input bg-white p-3 text-[15px] text-ink placeholder:text-muted"
+          className="w-full resize-y border border-input bg-white p-3 text-[15px] text-ink placeholder:text-muted transition-colors hover:border-muted"
         />
       </div>
       <Button type="submit" className="self-start" disabled={!message.trim()}>

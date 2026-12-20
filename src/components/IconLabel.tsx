@@ -12,7 +12,7 @@ interface Props {
 export function IconLabel({ icon: Icon, label, collapse = false }: Props) {
   return (
     <>
-      <Icon className="size-[18px] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+      <Icon className="size-5 shrink-0" aria-hidden="true" />
       <span className={collapse ? 'sr-only sm:not-sr-only' : undefined}>{label}</span>
     </>
   )

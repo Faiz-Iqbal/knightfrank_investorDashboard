@@ -11,6 +11,7 @@ import { PropertyResults } from '@/components/PropertyResults'
 import { RegionTitleBar } from '@/components/RegionTitleBar'
 import { ResultsToolbar } from '@/components/ResultsToolbar'
 import { Button } from '@/components/ui/button'
+import { textLinkClass } from '@/components/ui/text-link'
 import { getRegionBySlug } from '@/data/regions'
 import { regionPath, withFilters } from '@/lib/dashboardUrl'
 import { buildFilterChips, buildPageChips, clearRailFilters, removeChip, withRailValues } from '@/lib/filterChips'
@@ -56,7 +57,7 @@ export default function RegionDashboardPage() {
         <PageContainer className={`${pageClass} items-start`}>
           <h1 className="font-serif text-4xl">Region Not Found</h1>
           <p className="text-muted">We could not find that region.</p>
-          <Link to="/regions" className="font-semibold text-primary underline underline-offset-4">
+          <Link to="/regions" className={textLinkClass}>
             Back to Regions
           </Link>
         </PageContainer>

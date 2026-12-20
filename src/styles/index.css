@@ -42,6 +42,39 @@
 
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
+
+  /* Motion. Every transition-* utility, including the plain transition-colors, now uses the tokens. */
+  --default-transition-duration: var(--motion-fast);
+  --default-transition-timing-function: var(--motion-ease-standard);
+  --ease-standard: var(--motion-ease-standard);
+  --ease-enter: var(--motion-ease-enter);
+
+  /* Entry animations only: things arrive, closing is instant. backwards fill holds the start
+     frame during a stagger delay and leaves no transform behind once finished. */
+  --animate-fade-in: fade-in var(--motion-base) var(--motion-ease-enter) backwards;
+  --animate-rise-in: rise-in var(--motion-slow) var(--motion-ease-enter) backwards;
+  --animate-menu-down: drop-in var(--motion-base) var(--motion-ease-enter) backwards;
+  --animate-menu-up: rise-in var(--motion-base) var(--motion-ease-enter) backwards;
+  --animate-sheet-in: sheet-in var(--motion-slow) var(--motion-ease-enter) backwards;
+  --animate-modal-in: rise-in var(--motion-slow) var(--motion-ease-enter) backwards;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(var(--motion-shift)); }
+  }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(calc(var(--motion-shift) * -1)); }
+  }
+  @keyframes sheet-in {
+    from { transform: translateX(100%); }
+  }
+}
+
+/* Items that enter one after another set --i (their position) inline; each waits one step longer. */
+@utility stagger {
+  animation-delay: calc(var(--i, 0) * var(--motion-stagger));
 }
 
 /* A faint red halo round the assistant bar, on its own layer. The pulse animates only the layer's
