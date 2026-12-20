@@ -1,6 +1,5 @@
 import { Search } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FocusEvent, type FormEvent, type KeyboardEvent } from 'react'
-import { AssistantTrace } from '@/components/AssistantTrace'
 import { TryAskingMenu } from '@/components/TryAskingMenu'
 import { Button } from '@/components/ui/button'
 
@@ -80,7 +79,7 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
         <form
           role="search"
           onSubmit={submit}
-          className="relative flex h-14 items-center gap-3 border border-primary bg-white pr-2 pl-5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary"
+          className="flex h-14 items-center gap-3 border border-primary bg-white pr-2 pl-5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary"
         >
           <Search className="size-5 shrink-0 text-ink" aria-hidden="true" />
           <input
@@ -113,7 +112,6 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
           >
             Ask
           </Button>
-          <AssistantTrace />
         </form>
         {showMenu && <TryAskingMenu id={menuId} onPick={run} />}
       </div>
