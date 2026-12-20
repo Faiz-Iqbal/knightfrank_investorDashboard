@@ -314,3 +314,18 @@ Entry format:
   - no console errors.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Try Asking examples on iPhone Safari
+- Problem: on iPhone Safari, tapping an example in the Try Asking menu did nothing. On desktop it worked.
+- Cause (found in the code, not yet confirmed on a real iPhone): iOS Safari does not give focus to a tapped button. The tap therefore blurs the input with no related target, the bar's `onBlur` closes the menu, React removes the example buttons, and the click has nothing left to land on. The outside-click `mousedown` listener is not involved: a tap inside the menu is inside the bar's box.
+- Fix:
+  - `TryAskingMenu` stops the menu taking focus when pressed (`preventDefault` on `onMouseDown` on the menu container), so the input never blurs and the menu stays until the click lands.
+  - `AssistantBar` blurs the input after an example is picked. Without this the focus would now stay in the input and the phone keyboard would stay open over the reply; before, focus dropped when the button vanished.
+  - Unchanged: Esc closes only the dropdown and returns focus to the input, Tabbing out closes it, a click outside closes it, and the dropdown stays closed while thinking.
+- Known gap, left out by decision: a tap on a blank part of the page may not close the menu on iOS, because iOS only fires mouse events for clickable elements. Switching that listener to `pointerdown` would fix it.
+- Checks:
+  - tests, lint and build pass; no unit test (a browser focus behaviour);
+  - headless Chrome, 14 checks at 390x844 and at 1440x900, all pass on the new code. A simulated iOS tap (mousedown, then the input blurs only if the mousedown was not cancelled, then click) fails on the old code (the button is gone before the click) and passes on the new code;
+  - **not verified:** real iOS Safari. Headless Chrome focuses buttons on click, so it cannot reproduce the missing focus. Needs a manual test on an iPhone after deploy.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

@@ -42,6 +42,13 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
     if (onAsk(text)) setValue('')
   }
 
+  // The menu keeps focus on the input while pressed, so drop it here: the phone keyboard closes and the
+  // reply is visible, as it was before when the menu button took the focus and then vanished.
+  const pick = (text: string) => {
+    run(text)
+    inputRef.current?.blur()
+  }
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (value.trim()) run(value)
@@ -118,7 +125,7 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
             Ask
           </Button>
         </form>
-        {showMenu && <TryAskingMenu id={menuId} onPick={run} />}
+        {showMenu && <TryAskingMenu id={menuId} onPick={pick} />}
       </div>
     </div>
   )

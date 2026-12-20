@@ -11,7 +11,13 @@ interface Props {
 
 export function TryAskingMenu({ id, onPick }: Props) {
   return (
-    <div id={id} className="absolute inset-x-0 top-full z-20 mt-1 border border-primary bg-white">
+    // Pressing the menu must not take focus from the input. iOS Safari does not focus a tapped button, so
+    // the input would blur with no related target, the bar would close this menu, and the click would never land.
+    <div
+      id={id}
+      onMouseDown={(e) => e.preventDefault()}
+      className="absolute inset-x-0 top-full z-20 mt-1 border border-primary bg-white"
+    >
       <p className="px-5 pt-3 pb-2 text-[12px] text-muted">Try Asking</p>
       <ul aria-label="Try Asking">
         {EXAMPLE_QUERIES.map((query, i) => (
