@@ -553,3 +553,8 @@ Entry format:
 - Checks: 386 tests, lint (0 warnings) and build pass. Headless Chrome against the old and new production builds at 1440x900 and 390x664, normal and reduced motion: keyframes touch only opacity and transform, 1400ms infinite with delays 0, 250 and 500ms, red on ivory, 20x20; reduced motion has no animation and opacity 0.85; the reply lands 2026 to 2039ms after the question; bubble height 40px before and after; the compact box is identical before and after (1440: one exchange fits unscrolled; 390: the longest query's exchange already overflowed by 169px before this change, unchanged). No console errors. Earlier assistant check scripts (keyboard sheet, expand, focus) are gone and were not rerun.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Account menu placeholders and red Log Out
+- Built: the account menu lists Profile, Settings and Dark Mode (non-functional placeholders with the shared hover and pressed colours; the menu stays open when they are clicked), a thin divider, then Log Out in `--kf-red` (behaviour unchanged). Esc now returns focus to the Account button. Red contrast: 5.42:1 on white, 4.85:1 on the ivory hover; red on the stone pressed colour is 4.01:1, so Log Out's pressed state turns the text ink instead. CLAUDE.md: red allowed for Log Out; placeholders noted.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

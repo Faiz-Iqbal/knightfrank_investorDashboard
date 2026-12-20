@@ -1,4 +1,4 @@
-import { ChevronDown, Globe, Heart, LogOut, UserRound } from 'lucide-react'
+import { ChevronDown, Globe, Heart, LogOut, Moon, Settings, UserRound } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { IconLabel } from '@/components/IconLabel'
@@ -14,16 +14,29 @@ const navControl =
 // Hover and pressed for the controls that are not the current page.
 const navHover = 'hover:border-border-strong active:text-muted'
 
+const menuItem =
+  'flex w-full items-center gap-2 px-4 py-3 text-left text-sm transition-colors hover:bg-surface max-lg:min-h-11'
+const placeholders = [
+  { icon: UserRound, label: 'Profile' },
+  { icon: Settings, label: 'Settings' },
+  { icon: Moon, label: 'Dark Mode' },
+]
+
 export function Header() {
   const logOut = useSessionStore((s) => s.logOut)
   const onRegions = useLocation().pathname.startsWith('/region')
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+  const accountRef = useRef<HTMLButtonElement>(null)
 
   // Close the account menu on Escape or a click elsewhere.
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      accountRef.current?.focus()
+    }
     const onClick = (e: MouseEvent) => {
       if (!menuRef.current?.contains(e.target as Node)) setOpen(false)
     }
@@ -60,6 +73,7 @@ export function Header() {
 
         <div ref={menuRef} className="relative">
           <button
+            ref={accountRef}
             type="button"
             aria-expanded={open}
             aria-haspopup="true"
@@ -79,10 +93,18 @@ export function Header() {
           </button>
           {open && (
             <div className="absolute right-0 top-full z-10 mt-2 min-w-40 animate-menu-down border border-border bg-white text-ink">
+              {/* Prototype placeholders: they look and press like items but do nothing. */}
+              {placeholders.map(({ icon, label }) => (
+                <button key={label} type="button" className={cn(menuItem, 'active:bg-border')}>
+                  <IconLabel icon={icon} label={label} />
+                </button>
+              ))}
+              <div role="separator" className="border-t border-border" />
+              {/* Red on stone is 4.0:1, so pressed turns the text ink on the ivory instead. */}
               <button
                 type="button"
                 onClick={logOut}
-                className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm hover:bg-surface"
+                className={cn(menuItem, 'text-kf-red active:text-ink')}
               >
                 <IconLabel icon={LogOut} label="Log Out" />
               </button>

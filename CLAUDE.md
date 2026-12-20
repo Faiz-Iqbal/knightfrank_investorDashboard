@@ -29,6 +29,9 @@ viewed, recommended for you, map view, follow-up suggestion chips in assistant r
 back-office. Data: only the UK has real records and photos (48); the other 30 are fictional with
 no property photos (placeholder shown), 3 to 8 per region.
 
+Account menu: Profile, Settings and Dark Mode are non-functional prototype placeholders (they
+look like items and do nothing); only Log Out works.
+
 Favourites: the header Favourites item is a disabled placeholder. The feature is planned after the
 small fixes and the data and images work.
 
@@ -81,6 +84,8 @@ How colour is used:
   - the Knight Frank name inside copy (sparingly)
   - advisor / staff names (always red)
   - rare emphasis such as a "Confidential" tag
+  - the Log Out item in the account menu (red text on white or ivory, never on black). Its pressed
+    state turns the text ink, because red on the stone pressed background is only 4.0:1
   - the sparkle icon on the AI Assistant bar and the animated sparkle in the assistant's Thinking
     bubble (on ivory, never on black)
 - Never put red text on black (poor contrast). Red text on white is fine.
