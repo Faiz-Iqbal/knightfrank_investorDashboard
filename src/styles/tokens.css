@@ -52,12 +52,16 @@
   --motion-stagger: 40ms; /* delay step between items entering one after another */
   --motion-shift: 6px; /* how far a menu, card or section travels as it fades in */
   --motion-zoom: 1.03; /* image scale on card and tile hover */
+  --motion-loop: 1400ms; /* one lap of the Thinking sparkles */
+  --motion-loop-step: 250ms; /* delay between one sparkle and the next */
   --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* state changes */
   --motion-ease-enter: cubic-bezier(0, 0, 0.2, 1); /* arrivals: slow down, no overshoot */
 }
 
 /* Reduced motion: every duration, distance and zoom becomes zero here, so all motion is instant
-   without each component having to know. The assistant glow has its own rule in index.css. */
+   without each component having to know. The assistant glow has its own rule in index.css. The
+   loop tokens are left alone on purpose: a 0ms infinite loop is wrong, so the Thinking sparkles
+   switch the animation off (motion-reduce:animate-none) instead. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-fast: 0ms;

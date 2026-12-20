@@ -57,6 +57,8 @@
   --animate-menu-up: rise-in var(--motion-base) var(--motion-ease-enter) backwards;
   --animate-sheet-in: sheet-in var(--motion-slow) var(--motion-ease-enter) backwards;
   --animate-modal-in: rise-in var(--motion-slow) var(--motion-ease-enter) backwards;
+  /* The one loop besides the assistant glow. backwards fill holds the first frame during the delay. */
+  --animate-sparkle-pulse: sparkle-pulse var(--motion-loop) ease-in-out infinite backwards;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -70,6 +72,15 @@
   @keyframes sheet-in {
     from { transform: translateX(100%); }
   }
+  @keyframes sparkle-pulse {
+    0%, 100% { transform: scale(0.45); opacity: 0.35; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+}
+
+/* Loop items set --i (their position) inline; each starts one loop step after the one before. */
+@utility loop-stagger {
+  animation-delay: calc(var(--i, 0) * var(--motion-loop-step));
 }
 
 /* Items that enter one after another set --i (their position) inline; each waits one step longer. */

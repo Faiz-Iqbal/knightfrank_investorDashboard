@@ -81,7 +81,8 @@ How colour is used:
   - the Knight Frank name inside copy (sparingly)
   - advisor / staff names (always red)
   - rare emphasis such as a "Confidential" tag
-  - the sparkle icon on the AI Assistant bar
+  - the sparkle icon on the AI Assistant bar and the animated sparkle in the assistant's Thinking
+    bubble (on ivory, never on black)
 - Never put red text on black (poor contrast). Red text on white is fine.
 - One narrow exception, form error messages only (the login and verify banners): a very pale red
   tint (`--error-surface`) with dark red text (`--error-ink`), a thin red border and an alert icon.
@@ -133,7 +134,8 @@ Style rules:
 - Animate only opacity, transform and colour, never layout.
 - Things animate in; closing is instant. Menus slide in from the side they open towards, the filter
   sheet from the right, modals rise in over a fading backdrop (when one modal hands over to another
-  the backdrop stays as it is). The assistant glow is the only loop.
+  the backdrop stays as it is). The Thinking sparkle is the only looping animation besides the
+  assistant bar glow; it stops under reduced motion (`animation: none`, not a 0ms loop).
 - Cards rise in with a stagger (`--motion-stagger`, counted from 0 within each page of 12)
   whenever they mount: first load, region, tab, filter, sort, assistant search, Show More and Back.
   A card that stays in the results stays mounted (keyed by property id) and never replays. The
@@ -282,8 +284,8 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
     inside the chat. A question (ranking, average, total, count or lookup) is answered in the
     thread and leaves the cards and URL unchanged; a sentence that is not fully understood changes
     nothing.
-  - Thinking pause: the question shows at once, then a "Thinking" bubble (polite live region; static
-    text with reduced motion) for a fixed 2000ms, then the reply. The reply is worked out when the pause
+  - Thinking pause: the question shows at once, then a "Thinking" bubble (polite live region, with a red
+    animated sparkle that is still under reduced motion) for a fixed 2000ms, then the reply. The reply is worked out when the pause
     ends, against the screen at that moment, and the cards and URL change with it, never before. While
     thinking, only "start again" is accepted (it cancels the pending reply); leaving the page cancels it.
   - Bounds are inclusive: "above 6%" and "below AED 500 million" include 6% and AED 500 million,
