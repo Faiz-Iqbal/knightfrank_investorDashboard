@@ -222,6 +222,10 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
     inside the chat. A question (ranking, average, total, count or lookup) is answered in the
     thread and leaves the cards and URL unchanged; a sentence that is not fully understood changes
     nothing.
+  - Thinking pause: the question shows at once, then a "Thinking" bubble (polite live region; static
+    text with reduced motion) for a fixed 2000ms, then the reply. The reply is worked out when the pause
+    ends, against the screen at that moment, and the cards and URL change with it, never before. While
+    thinking, only "start again" is accepted (it cancels the pending reply); leaving the page cancels it.
   - Bounds are inclusive: "above 6%" and "below AED 500 million" include 6% and AED 500 million,
     and replies say so ("yielding 6% and above").
   - Questions look at the whole region (the one named, else the one on screen) unless they say

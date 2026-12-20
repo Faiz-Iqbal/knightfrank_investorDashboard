@@ -46,6 +46,32 @@ describe('assistant store', () => {
     expect(store().messages).toEqual([])
   })
 
+  it('holds a pending question outside the thread until its reply arrives', () => {
+    expect(store().pending).toBeNull()
+    store().setPending('offices in the UK')
+    expect(store().pending).toBe('offices in the UK')
+    expect(store().messages).toEqual([])
+    store().addExchange('offices in the UK', reply())
+    expect(store().pending).toBeNull()
+    expect(store().messages.map((x) => x.role)).toEqual(['user', 'assistant'])
+  })
+
+  it('clear drops a pending question', () => {
+    store().addExchange('a', reply())
+    store().setPending('b')
+    store().clear()
+    expect(store().pending).toBeNull()
+    expect(store().messages).toEqual([])
+  })
+
+  it('the pending question takes the id its message will get', () => {
+    store().addExchange('a', reply())
+    const next = store().nextId
+    store().setPending('b')
+    store().addExchange('b', reply())
+    expect(store().messages[2]).toMatchObject({ id: next, role: 'user', text: 'b' })
+  })
+
   it('starts collapsed, expands, and clear collapses it again', () => {
     expect(store().expanded).toBe(false)
     store().addExchange('a', reply())

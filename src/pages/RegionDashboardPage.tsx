@@ -47,7 +47,7 @@ export default function RegionDashboardPage() {
   // Called before the not-found return below, because hooks must run on every render.
   const assistant = useAssistant({ slug: slug ?? '', filters, properties })
   // While the conversation is expanded, what it covers is inert: hidden from Tab and screen readers.
-  const covering = useAssistantStore((s) => s.expanded && s.messages.length > 0)
+  const covering = useAssistantStore((s) => s.expanded && (s.messages.length > 0 || s.pending !== null))
   const wide = useMediaQuery(DESKTOP_QUERY)
 
   if (!region || !slug) {

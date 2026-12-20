@@ -233,3 +233,27 @@ Entry format:
 - Not built (by decision): a gallery or thumbnails, a file download, a limited view for confidential records, favourites, compare as a page, recently viewed, map view.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Tweak 1: assistant thinking delay
+- What was built: a fixed 2000 ms "Thinking" pause before every assistant reply.
+  - **Flow.** The question appears at once. An ivory "Thinking" bubble with three pulsing square dots follows. After 2000 ms the reply lands, and the cards and URL change in the same step.
+    - The pause covers searches, compares, questions and "could not understand" replies. A typed "start again" resets straight away and cancels a pending reply.
+    - Fixed rather than random: the pause is a simulation, so a fixed value is honest, predictable and exact in tests.
+  - **Worked out when it lands.** `useAssistant` calls the pure `runTurn` when the timer fires, reading the latest screen state from a ref. So a tab, Apply or chip change made during the pause is kept, and the reply always matches the cards. `runTurn` and `parseQuery` are unchanged.
+  - **Timer.** The new `src/lib/delayedTurn.ts` (`createDelayedTurn`, `THINKING_MS`) is plain TypeScript with no React, so it is unit-tested with fake timers. Start Again (button or typed) and leaving the dashboard cancel it, so no stale reply can land.
+  - **Store.** `pending` is the question waiting for its reply. `addExchange` and `clear` both reset it, and the rule "question and reply are added together" is unchanged. The pending question is rendered with the id it will keep, so screen readers do not hear it twice.
+  - **While thinking:**
+    - the input stays usable (focus kept) and typed text is kept;
+    - submit is ignored except for "start again";
+    - Ask has `aria-disabled` and is described by the caption "Thinking. You can ask again in a moment.";
+    - Try Asking stays closed;
+    - older replies' chips and buttons are only a record;
+    - Expand, Collapse and Esc work as usual.
+  - **Accessibility.** The bubble is announced through the conversation's existing polite live region. With reduced motion the dots are hidden and the static word stays, with the same delay.
+  - **CLAUDE.md:** one paragraph in the AI assistant section describes the pause.
+- Checks:
+  - lint and build pass, and all tests pass (10 new: 7 for the delayed turn with fake timers, 3 for the store); no existing test changed;
+  - headless Chrome via a CDP script passed 35 of 35 checks: the timing at 1.5 s and 2 s, a second submit ignored, typed and button Start Again with no stale reply, a tab click kept by a late follow-up, Expand and Esc during thinking, leaving the page, reduced motion, 390 wide, and no console errors.
+- Noted, not changed: at 390 x 844 the compact conversation box already reaches below the fold, so on a phone the bubble and the reply start partly off screen until the user scrolls or expands. This was already the case before this tweak.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

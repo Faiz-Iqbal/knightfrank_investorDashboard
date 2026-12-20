@@ -10,7 +10,8 @@ import { useAssistantStore } from '@/store/assistantStore'
 interface Props {
   /** True until the properties have loaded: the assistant needs them to build its vocabulary. */
   disabled: boolean
-  onAsk: (text: string) => void
+  /** Returns false when the question was not taken, for example while a reply is pending. */
+  onAsk: (text: string) => boolean
   onRemoveChip: (messageId: number, key: UnderstoodKey) => void
   onStartAgain: () => void
 }
@@ -19,9 +20,13 @@ interface Props {
 // covers the cards on desktop; below 1024px the whole assistant becomes a sheet under the header.
 export function AssistantPanel({ disabled, onAsk, onRemoveChip, onStartAgain }: Props) {
   const messages = useAssistantStore((s) => s.messages)
+  const pending = useAssistantStore((s) => s.pending)
+  const pendingId = useAssistantStore((s) => s.nextId)
   const expanded = useAssistantStore((s) => s.expanded)
   const setExpanded = useAssistantStore((s) => s.setExpanded)
-  const open = expanded && messages.length > 0
+  // A pending question counts: the conversation appears as soon as it is asked.
+  const hasThread = messages.length > 0 || pending !== null
+  const open = expanded && hasThread
   const wide = useMediaQuery(DESKTOP_QUERY)
   const panelRef = useRef<HTMLDivElement>(null)
   const slotRef = useRef<HTMLDivElement>(null)
@@ -50,12 +55,14 @@ export function AssistantPanel({ disabled, onAsk, onRemoveChip, onStartAgain }: 
         className={cn('flex flex-col gap-3', sheet && 'fixed inset-x-0 bottom-0 z-40 bg-white px-6 py-4 md:px-20')}
         style={sheet ? { top: sheet.top } : undefined}
       >
-        <AssistantBar disabled={disabled} hasThread={messages.length > 0} onAsk={onAsk} />
-        {messages.length > 0 && (
+        <AssistantBar disabled={disabled} hasThread={hasThread} thinking={pending !== null} onAsk={onAsk} />
+        {hasThread && (
           // On desktop the slot keeps the compact height in the page while the conversation covers the cards.
           <div ref={slotRef} className={cn('relative', sheet && 'min-h-0 flex-1')} style={sheet ? undefined : { height: COMPACT_HEIGHT }}>
             <Conversation
               messages={messages}
+              pending={pending}
+              pendingId={pendingId}
               expanded={open}
               onAsk={onAsk}
               onRemoveChip={onRemoveChip}

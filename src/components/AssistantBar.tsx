@@ -7,10 +7,13 @@ interface Props {
   disabled: boolean
   /** Once a thread exists the placeholder suggests a follow-up instead. */
   hasThread: boolean
-  onAsk: (text: string) => void
+  /** A reply is pending. The input stays usable, so focus is kept and the next question can be typed. */
+  thinking: boolean
+  /** Returns false when the question was not taken; the typed text is then kept. */
+  onAsk: (text: string) => boolean
 }
 
-export function AssistantBar({ disabled, hasThread, onAsk }: Props) {
+export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
   const uid = useId()
   const inputId = `${uid}-input`
   const noteId = `${uid}-note`
@@ -19,6 +22,8 @@ export function AssistantBar({ disabled, hasThread, onAsk }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
   const boxRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  // While thinking the menu stays closed, so Esc and aria-expanded follow what is actually shown.
+  const showMenu = menuOpen && !disabled && !thinking
 
   // A click anywhere outside the bar and its menu closes the menu. Listening only while open.
   useEffect(() => {
@@ -31,9 +36,9 @@ export function AssistantBar({ disabled, hasThread, onAsk }: Props) {
   }, [menuOpen])
 
   const run = (text: string) => {
-    onAsk(text)
-    setValue('')
     setMenuOpen(false)
+    // useAssistant decides: while thinking it takes only "start again", so other text stays in the box.
+    if (onAsk(text)) setValue('')
   }
 
   const submit = (e: FormEvent) => {
@@ -41,12 +46,13 @@ export function AssistantBar({ disabled, hasThread, onAsk }: Props) {
     if (value.trim()) run(value)
   }
 
+  // Not while thinking, or the menu would pop open by itself the moment the reply lands.
   const openIfEmpty = () => {
-    if (value === '') setMenuOpen(true)
+    if (value === '' && !thinking) setMenuOpen(true)
   }
 
   const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key !== 'Escape' || !menuOpen) return
+    if (e.key !== 'Escape' || !showMenu) return
     // This Esc was for the dropdown only: stop it reaching the listener that collapses the conversation.
     e.stopPropagation()
     setMenuOpen(false)
@@ -64,8 +70,9 @@ export function AssistantBar({ disabled, hasThread, onAsk }: Props) {
         <label htmlFor={inputId} className="text-[13px] font-semibold">
           AI Assistant
         </label>
+        {/* Also the reason the Ask button is unavailable while thinking: both point here. */}
         <span id={noteId} className="text-[13px] text-muted">
-          Simulated. Ask in plain English.
+          {thinking ? 'Thinking. You can ask again in a moment.' : 'Simulated. Ask in plain English.'}
         </span>
       </div>
       <div ref={boxRef} className="relative" onKeyDown={onKeyDown} onBlur={onBlur}>
@@ -81,29 +88,32 @@ export function AssistantBar({ disabled, hasThread, onAsk }: Props) {
             type="text"
             autoComplete="off"
             aria-describedby={noteId}
-            aria-expanded={menuOpen}
+            aria-expanded={showMenu}
             aria-controls={menuId}
             disabled={disabled}
             value={value}
             placeholder={hasThread ? 'Ask a follow-up, for example “Only freehold”' : 'Ask anything about these investments…'}
             onChange={(e) => {
               setValue(e.target.value)
-              setMenuOpen(e.target.value === '')
+              setMenuOpen(e.target.value === '' && !thinking)
             }}
             onFocus={openIfEmpty}
             onClick={openIfEmpty}
             className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted disabled:opacity-60"
           />
-          {/* White inset outline: the button is black, so the usual black outline would not show on it. */}
+          {/* White inset outline: the button is black, so the usual black outline would not show on it.
+              aria-disabled, not disabled, while thinking: a disabled button would drop keyboard focus. */}
           <Button
             type="submit"
             disabled={disabled}
-            className="h-10 px-6 text-[14px] focus-visible:outline-white focus-visible:-outline-offset-4 max-lg:h-11"
+            aria-disabled={thinking || undefined}
+            aria-describedby={thinking ? noteId : undefined}
+            className="h-10 px-6 text-[14px] focus-visible:outline-white focus-visible:-outline-offset-4 aria-disabled:opacity-50 max-lg:h-11"
           >
             Ask
           </Button>
         </form>
-        {menuOpen && !disabled && <TryAskingMenu id={menuId} onPick={run} />}
+        {showMenu && <TryAskingMenu id={menuId} onPick={run} />}
       </div>
     </div>
   )

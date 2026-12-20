@@ -1,6 +1,7 @@
 import { Maximize2, Minimize2 } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { ChatMessage } from '@/components/ChatMessage'
+import { ThinkingBubble } from '@/components/ThinkingBubble'
 import { Button } from '@/components/ui/button'
 import type { UnderstoodKey } from '@/lib/understoodChips'
 import { cn } from '@/lib/utils'
@@ -14,6 +15,10 @@ export const COMPACT_HEIGHT = 360
 
 interface Props {
   messages: Message[]
+  /** The question waiting for its reply during the thinking pause, or null. */
+  pending: string | null
+  /** The id the pending question will get once its reply arrives. */
+  pendingId: number
   expanded: boolean
   onAsk: (text: string) => void
   onRemoveChip: (messageId: number, key: UnderstoodKey) => void
@@ -32,17 +37,22 @@ const STICK_PX = 24
 const headerButton = 'text-[13px] underline underline-offset-4 max-lg:min-h-11'
 
 export function Conversation(props: Props) {
-  const { messages, expanded, onAsk, onRemoveChip, onStartAgain, onToggleExpanded, onShowResults, className, style } = props
+  const { messages, pending, pendingId, expanded, onAsk, onRemoveChip, onStartAgain, onToggleExpanded, onShowResults, className, style } =
+    props
   const titleId = useId()
   const logId = useId()
   const logRef = useRef<HTMLDivElement>(null)
   const expandRef = useRef<HTMLButtonElement>(null)
   // False once the user scrolls up to read; true again when they return to the bottom.
   const stick = useRef(true)
-  const questions = messages.filter((m) => m.role === 'user').length
+  // The pending question is shown with the id it will keep, so React reuses the same element when the
+  // reply arrives and screen readers do not hear the question twice.
+  const shown: Message[] = pending === null ? messages : [...messages, { id: pendingId, role: 'user', text: pending }]
+  const questions = shown.filter((m) => m.role === 'user').length
   const seenQuestions = useRef(questions)
   const wasExpanded = useRef(expanded)
-  const latestId = messages[messages.length - 1]?.id
+  // While thinking, no earlier reply is "latest", so its chips and buttons are only a record.
+  const latestId = pending === null ? messages[messages.length - 1]?.id : undefined
 
   // Layout effect, so the jump happens before the browser paints and the thread never flickers.
   useLayoutEffect(() => {
@@ -52,7 +62,7 @@ export function Conversation(props: Props) {
     if (questions > seenQuestions.current) stick.current = true
     seenQuestions.current = questions
     if (stick.current) el.scrollTop = el.scrollHeight
-  }, [messages, questions])
+  }, [messages, pending, questions])
 
   // Expanding and collapsing change the box's height. Keep the newest message in view if it was.
   useEffect(() => {
@@ -120,7 +130,7 @@ export function Conversation(props: Props) {
       >
         {/* mt-auto keeps a short thread at the bottom, next to the bar's latest answer. */}
         <div className="mt-auto flex flex-col gap-4">
-          {messages.map((m) => (
+          {shown.map((m) => (
             <ChatMessage
               key={m.id}
               message={m}
@@ -131,6 +141,7 @@ export function Conversation(props: Props) {
               onShowResults={onShowResults}
             />
           ))}
+          {pending !== null && <ThinkingBubble />}
         </div>
       </div>
     </section>
