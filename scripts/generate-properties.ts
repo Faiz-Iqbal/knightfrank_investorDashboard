@@ -3,7 +3,7 @@
 // Every other region is FICTIONAL: its price is calculated here from income and yield so the
 // numbers always agree with each other. Advisors are fictional on every record.
 import { readFileSync, writeFileSync } from 'node:fs'
-import type { Advisor, AssetClass, Currency, Property, Region, Tenure } from '../src/types/property.ts'
+import type { Advisor, AssetClass, Currency, Property, PropertyImage, Region, Tenure } from '../src/types/property.ts'
 
 const fx = JSON.parse(readFileSync(new URL('../src/data/fx-rates.json', import.meta.url), 'utf8')) as {
   usdPerUnit: Record<Currency, number>
@@ -109,6 +109,42 @@ const rows: Row[] = [
   { name: 'Polanco Business Hotel', region: 'Rest of the World', country: 'Mexico', city: 'Mexico City', lat: 19.4326, lng: -99.1962, assetClass: 'Hotels', subType: 'Business Hotel', sizeSqm: 14500, netIncome: 190_000_000, yieldPct: 7.3, currency: 'MXN', occ: 80, wault: null, summary: 'Business and leisure hotel with 280 rooms near the main embassy district.', highlights: ['Strong weekday corporate demand', 'Rooms renovated in 2024'] },
 ]
 
+// Stock photos for the fictional records, one each, chosen by asset class and by the wording in the
+// name or summary. Keyed by name so a swap is a one-line edit. The alt text names the photo type only.
+const stock = (file: string, alt: string): PropertyImage => ({ src: `/images/properties/${file}.jpg`, alt })
+const STOCK_PHOTOS: Record<string, PropertyImage> = {
+  'Jurong Logistics Hub': stock('stock-logistics-01', 'Logistics warehouse exterior'),
+  'Rhine Gateway Logistics Park': stock('stock-logistics-02', 'Logistics warehouse exterior'),
+  'Tullamarine Logistics Estate': stock('stock-logistics-03', 'Logistics warehouse exterior'),
+  'Riyadh Logistics Hub': stock('stock-logistics-04', 'Logistics warehouse exterior'),
+  'Scheldt Port Distribution Centre': stock('stock-distribution-01', 'Distribution centre exterior'),
+  'Trinity Logistics Center': stock('stock-distribution-02', 'Distribution centre exterior'),
+  'Cajamar Logistics Centre': stock('stock-distribution-03', 'Distribution centre exterior'),
+  'Casablanca Logistics Park': stock('stock-industrial-01', 'Industrial building exterior'),
+  'Navi Mumbai Data Campus': stock('stock-data-centre-01', 'Data centre facility'),
+  'Vistula Data Centre': stock('stock-server-01', 'Data centre facility'),
+  'Harbourside Offices': stock('stock-office-tower-01', 'Office tower exterior'),
+  'Peachtree Offices': stock('stock-office-tower-02', 'Office tower exterior'),
+  'King West Offices': stock('stock-office-tower-03', 'Office tower exterior'),
+  'Shibuya Terrace Offices': stock('stock-office-building-01', 'Office building exterior'),
+  'Navigli Offices': stock('stock-office-building-02', 'Office building exterior'),
+  'Sandton Gateway Offices': stock('stock-office-building-03', 'Office building exterior'),
+  'Corniche Offices': stock('stock-commercial-tower-01', 'Commercial building exterior'),
+  'Sukhumvit Boutique Hotel': stock('stock-hotel-01', 'Hotel building exterior'),
+  'Prado Boutique Hotel': stock('stock-hotel-02', 'Hotel building exterior'),
+  'Brickell Waterfront Hotel': stock('stock-hotel-03', 'Hotel building exterior'),
+  'Downtown Grand Hotel': stock('stock-hotel-04', 'Hotel building exterior'),
+  'Polanco Business Hotel': stock('stock-hotel-05', 'Hotel building exterior'),
+  'Palm Crescent Beach Hotel': stock('stock-hotel-palm', 'Beachfront resort hotel'),
+  'Rhône Retail Park': stock('stock-retail-megastore-01', 'Retail building exterior'),
+  'Fortitude Valley Retail Centre': stock('stock-retail-megastore-02', 'Retail building exterior'),
+  'Camelback Retail Plaza': stock('stock-retail-complex-01', 'Shopping centre exterior'),
+  'Westlands Retail Centre': stock('stock-retail-mall-01', 'Shopping centre exterior'),
+  'Alster Quarter': stock('stock-mixed-use-01', 'Mixed-use building exterior'),
+  'Fulton Market Exchange': stock('stock-mixed-use-02', 'Mixed-use building exterior'),
+  'Nordhavn Student Residences': stock('stock-residential-01', 'Residential building exterior'),
+}
+
 const counters: Record<string, number> = {}
 
 const toUSD = (price: number, currency: Currency) => Math.round(price * fx.usdPerUnit[currency])
@@ -118,6 +154,8 @@ const fictional: Property[] = rows.map((r) => {
   const tenure: Tenure = r.tenure ?? 'Freehold'
   const askingPrice = Number((r.netIncome / (r.yieldPct / 100)).toPrecision(3))
   const advisors = ADVISORS[r.region]
+  const photo = STOCK_PHOTOS[r.name]
+  if (!photo) throw new Error(`No stock photo assigned to ${r.name}`)
   return {
     id: `${CODES[r.region]}-${String(n).padStart(3, '0')}`,
     name: r.name,
@@ -147,7 +185,7 @@ const fictional: Property[] = rows.map((r) => {
     vacant: false,
     summary: r.summary,
     highlights: r.highlights,
-    images: [], // photos are added later
+    images: [photo],
     advisor: advisors[n % advisors.length],
     confidential: r.confidential ?? false,
     isSampleData: true,
