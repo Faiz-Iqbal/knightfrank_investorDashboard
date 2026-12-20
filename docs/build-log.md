@@ -284,3 +284,18 @@ Entry format:
 - Tried a short red dash (then two longer, thicker ones) travelling round the search bar's border, as an SVG rect stroke. Dropped by decision before anything was pushed, and reverted with `git revert` (commits `8c200ca` and `bc0dc00` stay in the history). Replaced by a faint pulsing glow.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Faint pulsing red glow on the assistant bar
+- What was built: a faint red halo round the search bar (the bar only, not the conversation box) that fades slowly between a weaker and a stronger glow, endlessly.
+  - **Technique:** a separate decorative layer (`AssistantGlow`) exactly the size of the bar, with a red `box-shadow`, whose **opacity** is animated. Opacity changes are composited by the browser without repainting, so it is smoother than animating `box-shadow`, and just as simple. The layer is `aria-hidden` with `pointer-events: none`, sits before the form, and the form is `relative`, so the form and its focus outline paint on top of it. The caption above is `relative z-10`, so the glow never tints the text.
+  - **Colour:** the shadow uses `--kf-red` itself and the faintness comes from the layer's opacity, so nothing is hard-coded and no `color-mix` is needed.
+  - **Values (tokens.css):** colour `var(--kf-red)`, blur `14px`, spread `2px` (one extra token, so the halo is not too thin at its edge), min opacity `0.35`, max opacity `0.7`, lap `4.5s`, ease-in-out, endless. A blurred edge shows only about 42% of the layer's opacity, so measured against white, 1px outside the bar, it is **14.9% red at its weakest and 29.8% at its peak**, falling to about 5% at 8px and about 1% at 14px.
+  - **Reduced motion:** no animation, a steady middle strength (opacity 0.525, about 22% red next to the bar).
+  - **Brand rule:** the glow is a deliberate exception to "no shadows". CLAUDE.md gets one line under Style rules: a faint red glow on the AI Assistant bar only. No other rule changed.
+- Checks:
+  - tests, lint and build pass; presentation only, so no new unit tests;
+  - headless Chrome passed 47 of 47 checks at 1440, at 390 and in the 390 expanded sheet, with the pulse paused at its weakest and strongest points and real screenshot pixels read inside the page;
+  - one defect found and fixed on the way: the form was not positioned (the revert had removed `relative`), so the glow painted over the focus outline and tinted it dark red. Putting `relative` back on the form fixed it, and the outline now measures pure black on top of the glow.
+- Not checked: how the glow looks in Safari and on the iPhone (colour, softness and the opacity animation). Still a manual check.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

@@ -24,6 +24,19 @@
   --error-surface: #fcf0f3; /* very pale tint of Knight Frank red */
   --error-ink: #9b0025; /* dark red text and icon */
 
+  /* The faint glow round the assistant bar: the only place to tune it. It is the one shadow in the
+     prototype (see Style rules in CLAUDE.md), derived from --kf-red, never a hard-coded colour.
+     Blur and spread are the reach of the halo. Min and max are the layer's opacity (0 to 1) at the
+     weakest and strongest point of the pulse; a blurred edge shows only about 42% of that, so
+     0.35 and 0.7 measure as roughly 15% and 30% red right beside the bar. Lap is one full fade up
+     and back down. With reduced motion it stays at the steady middle of min and max. */
+  --assistant-glow-colour: var(--kf-red);
+  --assistant-glow-blur: 14px;
+  --assistant-glow-spread: 2px;
+  --assistant-glow-min: 0.35;
+  --assistant-glow-max: 0.7;
+  --assistant-glow-lap: 4.5s;
+
   /* Fonts: swap the real Suisse Int'l and Romain Headline in here only. */
   --font-sans: 'Inter Variable', Arial, Helvetica, sans-serif;
   --font-serif: 'Playfair Display', 'Times New Roman', Times, serif;

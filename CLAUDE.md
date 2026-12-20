@@ -91,6 +91,7 @@ Style rules:
   text on black; anything focusable on black gets a white focus outline.
 - Photography does the visual work. Cards lead with metrics, not marketing text.
 - One primary button per view. Everything else is secondary or text-only.
+- One exception to the no-shadow rule: a faint red glow on the AI Assistant bar only (tokens in tokens.css). Nowhere else.
 
 ## Copy and formatting rules (from the brand guide)
 - Headings and labels use Title Case, never UPPERCASE (no `text-transform: uppercase`).

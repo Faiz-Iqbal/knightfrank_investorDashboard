@@ -44,6 +44,25 @@
   --font-serif: var(--font-serif);
 }
 
+/* A faint red halo round the assistant bar, on its own layer. The pulse animates only the layer's
+   opacity, which the browser composites without repainting, so it is smoother than animating
+   box-shadow. The layer is the same size as the bar, so the shadow shows only outside it. Without
+   a motion preference (reduced motion) there is no animation and it rests at the middle strength.
+   Values come from tokens.css. */
+@keyframes assistant-glow {
+  0%, 100% { opacity: var(--assistant-glow-min); }
+  50% { opacity: var(--assistant-glow-max); }
+}
+.assistant-glow {
+  box-shadow: 0 0 var(--assistant-glow-blur) var(--assistant-glow-spread) var(--assistant-glow-colour);
+  opacity: calc((var(--assistant-glow-min) + var(--assistant-glow-max)) / 2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .assistant-glow {
+    animation: assistant-glow var(--assistant-glow-lap) ease-in-out infinite;
+  }
+}
+
 @layer base {
   /* scrollbar-gutter: the page keeps its width when the expanded assistant hides the scrollbar. */
   html { font-family: var(--font-sans); color: var(--ink); background: var(--white); scrollbar-gutter: stable; }

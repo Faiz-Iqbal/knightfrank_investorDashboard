@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FocusEvent, type FormEvent, type KeyboardEvent } from 'react'
+import { AssistantGlow } from '@/components/AssistantGlow'
 import { TryAskingMenu } from '@/components/TryAskingMenu'
 import { Button } from '@/components/ui/button'
 
@@ -66,7 +67,8 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      {/* relative z-10: the caption stays above the glow, so the glow never tints the text. */}
+      <div className="relative z-10 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <label htmlFor={inputId} className="text-[13px] font-semibold">
           AI Assistant
         </label>
@@ -76,10 +78,13 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
         </span>
       </div>
       <div ref={boxRef} className="relative" onKeyDown={onKeyDown} onBlur={onBlur}>
+        {/* The glow comes first and the form is relative (positioned), so the form and its focus
+            outline paint over the glow. Without relative the glow would paint over the outline. */}
+        <AssistantGlow />
         <form
           role="search"
           onSubmit={submit}
-          className="flex h-14 items-center gap-3 border border-primary bg-white pr-2 pl-5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary"
+          className="relative flex h-14 items-center gap-3 border border-primary bg-white pr-2 pl-5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary"
         >
           <Search className="size-5 shrink-0 text-ink" aria-hidden="true" />
           <input
