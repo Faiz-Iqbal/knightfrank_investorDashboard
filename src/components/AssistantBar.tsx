@@ -1,5 +1,14 @@
 import { Sparkle } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type FocusEvent, type FormEvent, type KeyboardEvent } from 'react'
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FocusEvent,
+  type FormEvent,
+  type KeyboardEvent,
+  type Ref,
+} from 'react'
 import { AssistantGlow } from '@/components/AssistantGlow'
 import { TryAskingMenu } from '@/components/TryAskingMenu'
 import { Button } from '@/components/ui/button'
@@ -13,11 +22,15 @@ interface Props {
   thinking: boolean
   /** Down over the cards when compact; up over the conversation when the bar is pinned at the bottom. */
   menuPlacement: 'up' | 'down'
+  /** Upward only: the most height the menu may take before it scrolls inside. */
+  menuMaxHeight?: number
   /** Returns false when the question was not taken; the typed text is then kept. */
   onAsk: (text: string) => boolean
+  /** On the outer box, whose top is the top of the bar: the panel measures the menu's room from it. */
+  ref?: Ref<HTMLDivElement>
 }
 
-export function AssistantBar({ disabled, hasThread, thinking, menuPlacement, onAsk }: Props) {
+export function AssistantBar({ disabled, hasThread, thinking, menuPlacement, menuMaxHeight, onAsk, ref }: Props) {
   const wide = useMediaQuery(DESKTOP_QUERY)
   const uid = useId()
   const inputId = `${uid}-input`
@@ -80,7 +93,7 @@ export function AssistantBar({ disabled, hasThread, thinking, menuPlacement, onA
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div ref={ref} className="flex flex-col gap-3">
       <div ref={boxRef} className="relative" onKeyDown={onKeyDown} onBlur={onBlur}>
         {/* The glow comes first and the form is relative (positioned), so the form and its focus
             outline paint over the glow. Without relative the glow would paint over the outline. */}
@@ -122,7 +135,7 @@ export function AssistantBar({ disabled, hasThread, thinking, menuPlacement, onA
             Ask
           </Button>
         </form>
-        {showMenu && <TryAskingMenu id={menuId} placement={menuPlacement} onPick={pick} />}
+        {showMenu && <TryAskingMenu id={menuId} placement={menuPlacement} maxHeight={menuMaxHeight} onPick={pick} />}
       </div>
       {/* Under the bar, chat-app style. relative z-10: the caption stays above the glow, so the glow
           never tints the text. */}

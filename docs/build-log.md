@@ -362,3 +362,21 @@ Entry format:
   - **not verified:** real iPhone Safari. The phone sheet does not yet follow the on-screen keyboard (next commit).
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Phone assistant sheet follows the keyboard
+- Problem: below 1024px the expanded assistant is a fixed sheet with the bar pinned at the bottom. On iOS the on-screen keyboard does not shrink the layout viewport that fixed elements are placed against, so the bar would sit behind the keyboard. Also, the conversation header wrapped onto two rows on a 390px phone.
+- Built:
+  - **`sheetBox` in `src/lib/coveringLayout.ts`**, a pure function: the sheet runs from under the header (or from the top of what is visible, if iOS has panned the page past the header) to the bottom of the visible area, which is the top of the keyboard. Never below 160px. Seven unit tests.
+  - **`useCoveringLayer`**: in sheet mode it reads `window.visualViewport` (falling back to `innerHeight`) and re-measures on its `resize` and `scroll` events. The sheet now uses `top` plus `height` instead of `bottom: 0`. Desktop still uses `innerHeight`, so a trackpad pinch-zoom never resizes the layer.
+  - **Upward menu room**: `AssistantPanel` measures the space between the top of the layer and the bar once the layer is in place, and the upward Try Asking menu takes at most that height and scrolls inside. With the keyboard up every example stays reachable.
+  - **Not used:** the `interactive-widget=resizes-content` viewport setting (Chromium on Android only; iOS Safari ignores it, and it would change the viewport for the whole app on Android), the VirtualKeyboard API (Chromium only) and `dvh` (it follows Safari's toolbars, not the keyboard).
+  - **Header on one row.** Measured at 390: title group 170px plus buttons 136px plus gap 16px plus padding 40px is 362px, against 340px of room (310px at 360). Tried in the agreed order: smaller gaps alone reach 342px, still 2px too wide at 390. So below 640px the gaps are smaller **and** the count shows only its number (the word "Questions" stays for screen readers): about 286px, one row at 390 and 360, also at 10+ questions. Start Again stays a text button; making it icon-only was not needed (and alone it would wrap again at 10+ questions). Both tap targets stay 44px.
+  - CLAUDE.md updated: the sheet follows the visible area, the upward menu is capped, the phone header.
+- Checks:
+  - tests (seven new), lint and build pass;
+  - headless Chrome, 30 of 30 new checks: header on one row at 390 and 360 (also with a two-digit count), tap targets 44px, the accessible names "2 Questions" and "Expand"; a simulated keyboard (visualViewport overridden to 508px at 390x844 and 328px at 390x664, events fired) makes the sheet end exactly at the keyboard with the bar and caption above it and Collapse on screen; the menu opens up inside the sheet, is capped (323px and 143px) and scrolls to show the last example whole; a simulated 120px iOS pan moves the sheet with it; closing the keyboard restores full height; collapse refocuses Expand and unlocks scroll; on desktop the layer ignores the visual viewport and the menu fits without scrolling; no console errors;
+  - commit 1's 79 checks rerun, all pass;
+  - measured with the keyboard: at 390x844 sheet 77 to 508, box 93 to 393, bar 405 to 461; at 390x664 sheet 77 to 328, box 93 to 213 (cramped, a physical limit), bar 225 to 281, menu 143px, just room for the longest example (138px);
+  - **not verified (needs a real iPhone):** that iOS reports the keyboard through `visualViewport` as simulated; whether iOS pans or scrolls the page anyway despite `overflow: hidden`; a frame where the bar sits under the keyboard during its animation, before the `resize` event lands; Safari's bottom toolbar overlapping the pinned bar; the page returning to the same place after the keyboard closes and Collapse is pressed.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

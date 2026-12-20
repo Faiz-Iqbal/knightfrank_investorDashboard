@@ -82,19 +82,22 @@ export function Conversation(props: Props) {
   const ToggleIcon = expanded ? Minimize2 : Maximize2
   return (
     <section aria-labelledby={titleId} className={cn('flex flex-col border border-primary bg-white', className)}>
-      {/* On a phone the buttons wrap below the title as a group, never breaking a label in two. */}
       {/* py-1 and a 30px button keep this header as short as it was with text buttons, so the
-          360px box still fits the longest brief example unscrolled. */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-border px-5 py-1 whitespace-nowrap max-lg:py-0">
-        <div className="flex items-baseline gap-3 max-lg:min-h-11 max-lg:items-center">
+          360px box still fits the longest brief example unscrolled. Below 640px the gaps are smaller
+          and the count shows only its number (the word stays for screen readers), so the header fits
+          one row on a 360px phone, even at 10+ questions. If it still runs out of room, the buttons
+          wrap below the title as a group, never breaking a label in two. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-border px-5 py-1 whitespace-nowrap max-lg:py-0 max-sm:gap-x-2">
+        <div className="flex items-baseline gap-3 max-lg:min-h-11 max-lg:items-center max-sm:gap-2">
           <h2 id={titleId} className="text-[13px] font-semibold">
             Conversation
           </h2>
           <span className="text-[13px] text-muted">
-            {questions} {questions === 1 ? 'Question' : 'Questions'}
+            {questions}
+            <span className="max-sm:sr-only"> {questions === 1 ? 'Question' : 'Questions'}</span>
           </span>
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-5 max-sm:gap-3">
           <Button type="button" variant="text" className={headerButton} onClick={onStartAgain}>
             Start Again
           </Button>

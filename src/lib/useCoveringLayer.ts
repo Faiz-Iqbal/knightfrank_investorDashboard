@@ -1,10 +1,12 @@
 import { useLayoutEffect, useState, type RefObject } from 'react'
+import { sheetBox } from '@/lib/coveringLayout'
 
 /**
  * Where the expanded assistant goes. In both modes the whole assistant (conversation, bar, caption)
  * leaves the page flow and `reserve` keeps its compact height in the page, so nothing underneath moves.
  * desktop: absolute inside the panel, `top` px below its top, down to the bottom of the window.
- * sheet: below 1024px, fixed under the header, `top` px from the top of the window, down to the bottom.
+ * sheet: below 1024px, fixed under the header, `top` px from the top of the window, down to the bottom
+ * of what is visible (the top of the on-screen keyboard when it is open).
  */
 export type CoveringLayout = { mode: 'desktop' | 'sheet'; top: number; height: number; reserve: number }
 
@@ -35,13 +37,20 @@ export function useCoveringLayer(
         const start = Math.max(0, panelTop)
         setLayout({ mode: 'desktop', top: start - panelTop, height: Math.floor(window.innerHeight - start), reserve })
       } else {
+        // Sized to what is visible, so the bar sits on top of the on-screen keyboard rather than behind it.
         const headerBottom = document.getElementById('site-header')?.getBoundingClientRect().bottom ?? 0
-        const top = Math.max(0, Math.round(headerBottom))
-        setLayout({ mode: 'sheet', top, height: window.innerHeight - top, reserve })
+        const vv = window.visualViewport
+        const visible = vv ? { offsetTop: vv.offsetTop, height: vv.height } : { offsetTop: 0, height: window.innerHeight }
+        setLayout({ mode: 'sheet', ...sheetBox(headerBottom, visible), reserve })
       }
     }
     measure()
     window.addEventListener('resize', measure)
+    // Only the sheet follows the visual viewport: the keyboard opening or closing resizes it, and iOS
+    // may pan it. Desktop ignores it, so a trackpad pinch-zoom never resizes the layer.
+    const vv = wide ? null : window.visualViewport
+    vv?.addEventListener('resize', measure)
+    vv?.addEventListener('scroll', measure)
 
     // overflow: hidden stops the page scrolling but keeps its scroll position.
     const html = document.documentElement
@@ -50,6 +59,8 @@ export function useCoveringLayer(
 
     return () => {
       window.removeEventListener('resize', measure)
+      vv?.removeEventListener('resize', measure)
+      vv?.removeEventListener('scroll', measure)
       html.style.overflow = previous
       setLayout(null)
     }

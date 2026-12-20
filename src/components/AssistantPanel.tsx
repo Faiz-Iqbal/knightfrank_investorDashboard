@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AssistantBar } from '@/components/AssistantBar'
 import { Conversation } from '@/components/Conversation'
 import { useCoveringLayer } from '@/lib/useCoveringLayer'
@@ -39,7 +39,22 @@ export function AssistantPanel({ disabled, onAsk, onRemoveChip, onStartAgain }: 
   const open = expanded && hasThread
   const wide = useMediaQuery(DESKTOP_QUERY)
   const panelRef = useRef<HTMLDivElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
   const layout = useCoveringLayer(open, wide, panelRef)
+  // Expanded, the Try Asking menu opens upward and may use the room between the top of the layer and
+  // the bar, scrolling inside it. With a phone keyboard up the room is small, so every example stays reachable.
+  const [menuRoom, setMenuRoom] = useState<number | undefined>(undefined)
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    const bar = barRef.current
+    if (!layout || !section || !bar) {
+      setMenuRoom(undefined)
+      return
+    }
+    // 4px: the gap the menu leaves above the bar (mb-1).
+    setMenuRoom(Math.max(0, Math.floor(bar.getBoundingClientRect().top - section.getBoundingClientRect().top - 4)))
+  }, [layout])
 
   // On a phone the assistant sits low in the page, and the first question pushes the bar below the screen.
   // When a question starts, bring the assistant to the top of the screen. Not on desktop, not when expanded
@@ -72,6 +87,7 @@ export function AssistantPanel({ disabled, onAsk, onRemoveChip, onStartAgain }: 
     // While the assistant covers the cards, this box keeps its compact height in the page so nothing moves.
     <div ref={panelRef} className="relative" style={layout ? { height: layout.reserve } : undefined}>
       <section
+        ref={sectionRef}
         aria-label="AI Assistant"
         className={cn(
           'flex flex-col gap-3',
@@ -98,10 +114,12 @@ export function AssistantPanel({ disabled, onAsk, onRemoveChip, onStartAgain }: 
           </div>
         )}
         <AssistantBar
+          ref={barRef}
           disabled={disabled}
           hasThread={hasThread}
           thinking={pending !== null}
           menuPlacement={open ? 'up' : 'down'}
+          menuMaxHeight={menuRoom}
           onAsk={onAsk}
         />
       </section>

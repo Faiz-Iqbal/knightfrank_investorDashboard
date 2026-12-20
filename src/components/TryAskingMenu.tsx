@@ -9,10 +9,13 @@ interface Props {
   id: string
   /** Set by the panel from its expanded state: up when the bar is pinned at the bottom of the screen. */
   placement: 'up' | 'down'
+  /** Upward only: the room above the bar. Taller than that, the menu scrolls inside. */
+  maxHeight?: number
   onPick: (query: string) => void
 }
 
-export function TryAskingMenu({ id, placement, onPick }: Props) {
+export function TryAskingMenu({ id, placement, maxHeight, onPick }: Props) {
+  const up = placement === 'up'
   return (
     // Pressing the menu must not take focus from the input. iOS Safari does not focus a tapped button, so
     // the input would blur with no related target, the bar would close this menu, and the click would never land.
@@ -21,8 +24,9 @@ export function TryAskingMenu({ id, placement, onPick }: Props) {
       onMouseDown={(e) => e.preventDefault()}
       className={cn(
         'absolute inset-x-0 z-20 border border-primary bg-white',
-        placement === 'up' ? 'bottom-full mb-1' : 'top-full mt-1',
+        up ? 'bottom-full mb-1 overflow-y-auto overscroll-contain' : 'top-full mt-1',
       )}
+      style={up && maxHeight !== undefined ? { maxHeight } : undefined}
     >
       <p className="px-5 pt-3 pb-2 text-[12px] text-muted">Try Asking</p>
       <ul aria-label="Try Asking">

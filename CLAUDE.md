@@ -261,9 +261,13 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
     - A reply that changed the cards shows a "Show Results" text button while expanded; it
       collapses the box.
     - Expanded, below 1024px, the whole assistant (conversation, bar and caption) becomes a fixed
-      sheet under the header, with the bar and caption pinned at the bottom. Compact, it stays in
-      the page. Tap targets are 44px in both; below 1024px the Expand button is icon only (44px),
-      with its label kept for screen readers.
+      sheet under the header, with the bar and caption pinned at the bottom. The sheet is sized to
+      the visible area (`window.visualViewport`), so with the on-screen keyboard open the bar sits
+      just above it; the upward Try Asking menu is capped to the room above the bar and scrolls
+      inside. Compact, it stays in the page. Tap targets are 44px in both; below 1024px the Expand
+      button is icon only (44px), with its label kept for screen readers. Below 640px the
+      conversation header uses smaller gaps and shows the question count as a number only (the
+      word stays for screen readers), so it fits one row on a 360px phone.
     - Compact, below 1024px: the box is 360px but never taller than 100dvh minus 8rem, so the box
       and the bar and caption under it stay on screen. When a question starts, the page scrolls the
       assistant to the top of the screen,
