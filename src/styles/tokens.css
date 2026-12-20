@@ -25,11 +25,14 @@
   --error-ink: #9b0025; /* dark red text and icon */
 
   /* The moving line on the assistant bar: the only place to tune it.
-     Dash is "visible hidden" in percent of the outline (the SVG uses pathLength 100), so it
-     adds up to 100. Lap is the time for one full turn. Red only, no gradient. */
+     Dash is "visible hidden" in percent of the outline (the SVG uses pathLength 100). It must add
+     up to 50, so the pattern repeats twice per lap and the two lines stay half a lap apart.
+     Lap is the time for one full turn. Width is the visible thickness (the stroke is doubled in
+     index.css because half of it is clipped). Red only, no gradient. */
   --assistant-trace-colour: var(--kf-red);
   --assistant-trace-lap: 7s;
-  --assistant-trace-dash: 10 90;
+  --assistant-trace-dash: 18 32;
+  --assistant-trace-width: 2px;
 
   /* Fonts: swap the real Suisse Int'l and Romain Headline in here only. */
   --font-sans: 'Inter Variable', Arial, Helvetica, sans-serif;

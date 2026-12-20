@@ -91,9 +91,9 @@ Style rules:
   text on black; anything focusable on black gets a white focus outline.
 - Photography does the visual work. Cards lead with metrics, not marketing text.
 - One primary button per view. Everything else is secondary or text-only.
-- The only animated accent is a short red dash travelling round the AI Assistant bar's border
-  (SVG stroke, no gradient; colour, lap time and dash length are the `--assistant-trace-*` tokens in
-  tokens.css). Hidden with `prefers-reduced-motion`. Nothing else may animate its border or colour.
+- The only animated accent is two short red dashes, half a lap apart, travelling round the AI
+  Assistant bar's border (SVG stroke, no gradient; colour, lap time, dash length and thickness are
+  the `--assistant-trace-*` tokens in tokens.css). Hidden with `prefers-reduced-motion`. Nothing else may animate its border or colour.
 
 ## Copy and formatting rules (from the brand guide)
 - Headings and labels use Title Case, never UPPERCASE (no `text-transform: uppercase`).

@@ -294,3 +294,24 @@ Entry format:
 - Not checked: Safari (desktop and iOS). Headless Chrome cannot cover its handling of `pathLength` on a `<rect>`. If it misbehaves, the fallback is a `<path>` tracing the same outline.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Tweak 3 follow-up: longer double red line
+- What changed: the moving line on the assistant bar is now two lines, longer and thicker. Same single rect, same lap, same speed per line.
+  - **Two lines:** the dash pattern is `18 32` (adds up to 50), so it repeats twice per lap and the two lines are always half a lap apart. The offset still runs 0 to -100 over 7s, so the loop is seamless and each line moves at the old speed.
+  - **Longer:** each line is 18% of the outline (about 36% red in total).
+  - **Thicker:** `--assistant-trace-width` is the visible thickness, 2px. The CSS doubles it (4px stroke) because the svg clips the outer half. The visible 2px covers the 1px black border and extends 1px inward over white padding. The black border itself is unchanged at 1px.
+  - **Tokens:** a new `--assistant-trace-width`, and `--assistant-trace-dash` is now `18 32`. Colour and lap are unchanged. The tokens.css comment says the dash must add up to 50.
+  - **CLAUDE.md:** the accent line now says two dashes (it said one), and lists thickness as a token.
+- Checks:
+  - tests, lint and build pass; presentation only, so no new unit tests;
+  - headless Chrome passed 39 of 39 checks at 1440 and at 390. This time the animation was paused at offset 0, the bar was screenshotted, and red pixels were counted inside the page:
+    - dash length 481px at 1440 and 143px at 390, which is 18% of the outline, on both the top and the bottom edge;
+    - the lines start at opposite corners;
+    - red is exactly 2px thick, with 1px black border elsewhere;
+    - one lap is 7s, and each line moves 14.3 units per second as before;
+    - a hit on the border is not captured, the focus outline and typing still work, the line stays at least 6px from the text and the Ask button;
+    - reduced motion shows no svg and a plain black border;
+    - only one trace on the page, no console errors.
+- Still manual: the Safari (desktop and iPhone) check of the dash pattern, since headless Chrome cannot cover it.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

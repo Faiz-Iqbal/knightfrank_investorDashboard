@@ -44,15 +44,17 @@
   --font-serif: var(--font-serif);
 }
 
-/* One short red dash travelling round the assistant bar's border. The rect has pathLength 100, so
-   moving the offset by 100 is exactly one lap at any width. Values come from tokens.css. */
+/* Two short red dashes travelling round the assistant bar's border. The rect has pathLength 100 and
+   the pattern adds up to 50, so there are two dashes half a lap apart, and moving the offset by
+   100 is exactly one lap at any width. Values come from tokens.css. */
 @keyframes assistant-trace {
   to { stroke-dashoffset: -100; }
 }
 .assistant-trace rect {
   fill: none;
   stroke: var(--assistant-trace-colour);
-  stroke-width: 2px; /* centred on the edge, so the svg's clipping leaves the inner 1px over the border */
+  /* Centred on the edge and clipped by the svg, so only half shows: double it to show the full width. */
+  stroke-width: calc(var(--assistant-trace-width) * 2);
   stroke-dasharray: var(--assistant-trace-dash);
   animation: assistant-trace var(--assistant-trace-lap) linear infinite;
 }
