@@ -97,7 +97,9 @@ Style rules:
   tokens.css (`--motion-*`) and reach components through the Tailwind theme; never a raw duration
   or easing in a component. Animate only opacity, transform and colours. Hover is purely additive
   (Tailwind's `hover:` applies only on devices that can hover); pressed is one step darker. Things
-  animate in; closing is instant. Under reduced motion the tokens become zero, so all motion is
+  animate in; closing is instant. Menus slide in from the side they open towards, the filter sheet
+  from the right, and modals rise in over a fading backdrop; when one modal hands over to another the
+  backdrop stays as it is. Under reduced motion the tokens become zero, so all motion is
   instant. The assistant glow is the only loop.
 - Property cards rise in with a stagger (`--motion-stagger`, counted from 0 within each page of 12)
   whenever they mount: first load, region, tab, filter, sort, assistant search, Show More and Back.

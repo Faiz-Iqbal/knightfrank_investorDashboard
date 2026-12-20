@@ -24,7 +24,8 @@ export function TryAskingMenu({ id, placement, maxHeight, onPick }: Props) {
       onMouseDown={(e) => e.preventDefault()}
       className={cn(
         'absolute inset-x-0 z-20 border border-primary bg-white',
-        up ? 'bottom-full mb-1 overflow-y-auto overscroll-contain' : 'top-full mt-1',
+        // It slides in from the bar's side: down from above when compact, up from below when expanded.
+        up ? 'bottom-full mb-1 animate-menu-up overflow-y-auto overscroll-contain' : 'top-full mt-1 animate-menu-down',
       )}
       style={up && maxHeight !== undefined ? { maxHeight } : undefined}
     >

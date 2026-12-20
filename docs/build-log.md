@@ -465,3 +465,31 @@ Entry format:
   - **not verified:** real iPhone, and how the 40ms stagger feels (the last of 12 cards finishes at 690ms; to tune it, change `--motion-stagger` in `tokens.css`).
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Polish pass 3 of 4: menu, sheet and modal transitions
+- Goal: menus, the filter sheet and the property modals arrive with a short, calm entrance. Closing stays instant. No layout changes; the assistant's behaviour is frozen (only the Try Asking menu and Show Results gain an entrance).
+- Built (only the existing `--animate-*` utilities and motion tokens; no raw durations, no `transition-all`, no `will-change`):
+  - **Account menu** (`Header`): fades in and drops 6px (`animate-menu-down`, 200ms). The chevron turns 180° while open; its transition class is only present while open, so it turns back instantly on close, like the menu.
+  - **Try Asking** (`TryAskingMenu`): `animate-menu-down` when compact (opens down, slides from above), `animate-menu-up` when expanded (opens up, slides from below). Opacity and transform only, so the menu-room measurement (bar and section, never the menu) is untouched.
+  - **Show Results** (`ChatMessage`): opacity fade on mount.
+  - **Filter sheet** (`FilterSheet`): `open:animate-sheet-in` slides it in from the right (250ms) and `backdrop:animate-fade-in` fades the dimmed page. An animation starts whenever an element goes from hidden to shown, so the native `<dialog>`'s `[open]` state is the trigger; closing removes `[open]` and it disappears at once.
+  - **Modals** (`Modal`): `open:animate-modal-in` (fade plus a 6px rise, 250ms) and a fading backdrop.
+  - **Handover** (`ActionPanel`): Download → Request Access closes one dialog and opens the next in the same frame. A fresh backdrop fading in from zero would make the dimmed page blink bright, so a modal opened by handover keeps its backdrop steady (`fadeBackdrop={false}`, held in a `handedOver` state that resets on any panel button). The second modal still rises in.
+  - **Confirmation and "Access requested"** (`ModalConfirmation`, `ActionPanel`): fade in. Focus handling is unchanged (the confirmation still takes focus on mount; opacity does not affect focus).
+  - CLAUDE.md: one sentence added to the Motion rule.
+- Checks:
+  - tests (382), lint (0 warnings, no suppressions) and build pass; no new unit tests (styles only);
+  - headless Chrome over CDP against `vite preview`, **505 of 505** (scripts rewritten this session; the earlier scratch scripts were gone):
+    - each entrance read from the browser's own animation list: account menu `drop-in` 200ms, Try Asking `drop-in` / `rise-in` 200ms, Show Results `fade-in` 200ms, sheet `sheet-in` 250ms (transform only), modals `rise-in` 250ms, backdrops `fade-in` 200ms, confirmation and "Access requested" `fade-in` 200ms; all `backwards` fill; keyframes touch only opacity and transform;
+    - on the first visible frame each one starts hidden (for example the modal at opacity 0, 6px low; the compact menu 6px up, the expanded menu 6px down; the sheet off to the right) and afterwards nothing is running, transform and translate are `none`, opacity 1, `will-change` auto;
+    - handover: exactly one dialog open, the second rises in, its backdrop does not animate and stays at full dimness;
+    - closing: menus, sheet and modals are gone on the next check, the chevron is back at `none` with no animation running;
+    - dialogs at 1440, 1024, 768, 390 and 360 (the sheet exists only below 1024): focus starts inside; 25 Tabs (sheet) and 12 Tabs (modal) never reach anything outside; Esc and Close return focus to Filters, Download, Request Access and Speak to Knight Frank as before; the confirmation takes focus; no horizontal overflow while the sheet slides;
+    - reduced motion at 1440 and 390: every menu, sheet, modal, backdrop, confirmation and Show Results is at full opacity with no transform on its first frame;
+    - **layout shift at 4x CPU, counting every shift (stricter than CLS, which ignores shifts right after a click): 0.00 for each opening**: account menu, both Try Asking directions, the sheet at three widths, and each modal (memorandum, handover, access, contact) at five widths. Long animation frames: none in any window;
+    - reported, not caused by this slice: replacing a modal's form with its shorter confirmation re-centres the dialog (0.01 to 0.20, larger on phones, where the new "Access requested" line also pushes the summary down), and Expand moves the bar (frozen layout). Both happen right after a click, so the CLS metric itself ignores them;
+  - assistant, 24 of 24: at 1440x900 and 1024x768 tabs end 293, box 317 to 677, bar 689 to 745, caption 777; Thinking at 16ms, URL unchanged at 1900ms, reply and URL change at 2020 to 2025ms; the expanded layer runs from 317 to the window bottom with scroll locked and cards inert; Esc closes the menu, then collapses and refocuses Expand; the simulated keyboard gives exactly the recorded figures (390x844: sheet 77 to 508, box 93 to 393, bar 405 to 461, menu 323px; 390x664: sheet 77 to 328, box 93 to 213, bar 225 to 281, menu 143px);
+  - commits 1 and 2, a rerun subset of 46: no horizontal overflow on the gateway, dashboard and property page at five widths; every icon stroke 1.5 and 16/20/32px; Filters on one line and 44px with Sort below 1024, Sort 40px above; header controls 34px; tabs move 0.00px; all `:hover` rules inside `@media (hover: hover)`; reduced motion leaves no transition above 0s; cards stagger 0 to 440ms and clean up; Show More, tab and sort replay no kept card, CLS 0.00 (standard metric, as in commit 2); hover gives the black border and 1.03 zoom;
+  - **not verified:** real iPhone Safari (the sheet slide and backdrop fade on a real device; `::backdrop` reads the motion tokens only in Safari 17.4 and later, and older versions show the backdrop at once, which is harmless).
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

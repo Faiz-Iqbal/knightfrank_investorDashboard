@@ -16,6 +16,8 @@ const actionClass = 'h-auto min-h-12 w-full px-4 py-3 text-center'
 export function ActionPanel({ property: p }: { property: Property }) {
   const [openModal, setOpenModal] = useState<ModalName | null>(null)
   const [accessRequested, setAccessRequested] = useState(false)
+  // True when the memorandum handed over to the access request, so the page stays dimmed between them.
+  const [handedOver, setHandedOver] = useState(false)
   // The panel button that started the flow. Focus returns to it however the modal closes.
   const openerRef = useRef<HTMLButtonElement | null>(null)
 
@@ -26,7 +28,12 @@ export function ActionPanel({ property: p }: { property: Property }) {
 
   const open = (name: ModalName) => (e: MouseEvent<HTMLButtonElement>) => {
     openerRef.current = e.currentTarget
+    setHandedOver(false)
     setOpenModal(name)
+  }
+  const handOverToAccess = () => {
+    setHandedOver(true)
+    setOpenModal('access')
   }
   const close = () => setOpenModal(null)
 
@@ -52,7 +59,7 @@ export function ActionPanel({ property: p }: { property: Property }) {
         Speak to Knight Frank
       </Button>
       {accessRequested && (
-        <p className="flex items-center gap-2 border-t border-border pt-4 text-sm text-muted">
+        <p className="flex animate-fade-in items-center gap-2 border-t border-border pt-4 text-sm text-muted">
           <Check className="size-4" aria-hidden="true" />
           Access requested
         </p>
@@ -62,10 +69,15 @@ export function ActionPanel({ property: p }: { property: Property }) {
         <MemorandumModal
           propertyName={p.name}
           accessRequested={accessRequested}
-          onRequestAccess={() => setOpenModal('access')}
+          onRequestAccess={handOverToAccess}
         />
       </Modal>
-      <Modal open={openModal === 'access'} title="Request Access / Sign NDA" onClose={close}>
+      <Modal
+        open={openModal === 'access'}
+        title="Request Access / Sign NDA"
+        onClose={close}
+        fadeBackdrop={!handedOver}
+      >
         <AccessRequestModal requested={accessRequested} onConfirm={() => setAccessRequested(true)} />
       </Modal>
       <Modal open={openModal === 'contact'} title="Speak to Knight Frank" onClose={close}>

@@ -70,7 +70,7 @@ export function ChatMessage({ message, latest, expanded, onRemoveChip, onAsk, on
         <Button
           type="button"
           variant="link"
-          className="self-start text-[13px] max-lg:min-h-11"
+          className="animate-fade-in self-start text-[13px] max-lg:min-h-11"
           onClick={onShowResults}
         >
           Show Results

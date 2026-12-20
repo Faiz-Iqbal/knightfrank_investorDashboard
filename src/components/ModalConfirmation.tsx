@@ -10,7 +10,7 @@ export function ModalConfirmation({ heading }: { heading: string }) {
   }, [])
 
   return (
-    <p ref={ref} tabIndex={-1} role="status" className="border border-border bg-surface p-4 text-[15px]">
+    <p ref={ref} tabIndex={-1} role="status" className="animate-fade-in border border-border bg-surface p-4 text-[15px]">
       <strong className="font-semibold">{heading}</strong> Simulated for this prototype.
     </p>
   )

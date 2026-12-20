@@ -68,10 +68,17 @@ export function Header() {
             className={cn(navControl, navHover)}
           >
             <IconLabel icon={UserRound} label="Account" collapse />
-            <ChevronDown className="hidden size-4 lg:block" aria-hidden="true" />
+            {/* The transition is only present while open, so turning back on close is instant like the menu. */}
+            <ChevronDown
+              className={cn(
+                'hidden size-4 lg:block',
+                open && 'rotate-180 transition-transform duration-(--motion-base) ease-enter',
+              )}
+              aria-hidden="true"
+            />
           </button>
           {open && (
-            <div className="absolute right-0 top-full z-10 mt-2 min-w-40 border border-border bg-white text-ink">
+            <div className="absolute right-0 top-full z-10 mt-2 min-w-40 animate-menu-down border border-border bg-white text-ink">
               <button
                 type="button"
                 onClick={logOut}
