@@ -26,8 +26,8 @@ Built:
 
 Not built: favourites (the header item is a disabled placeholder), compare as a page, recently
 viewed, recommended for you, map view, follow-up suggestion chips in assistant replies, admin
-back-office. Data: only the UK has real records and photos (48); the other 30 are fictional with
-no property photos (placeholder shown), 3 to 8 per region.
+back-office. Data: only the UK has real records and photos (48); the other 30 are fictional, 3 to 8
+per region, with stock photos chosen by asset class (one each, no repeats).
 
 Account menu: Profile, Settings and Dark Mode are non-functional prototype placeholders (they
 look like items and do nothing); only Log Out works.
@@ -36,8 +36,11 @@ Favourites: the header Favourites item is a disabled placeholder. The feature is
 small fixes and the data and images work.
 
 Images: region tile photos are WebP in `public/images/regions`; UK property photos are `.jpg` in
-`public/images/properties`; the 30 fictional records have no photos yet (the placeholder shows).
-Every image needs a row in `docs/image-credits.md`.
+`public/images/properties`; the 30 fictional records use stock photos named `stock-*.jpg` (1600px
+wide at most, under 300 KB), assigned by record name in the `STOCK_PHOTOS` table in
+`scripts/generate-properties.ts` (never in `properties.json`). Their alt text names the photo type
+only. The placeholder stays as the fallback for any record without a photo.
+Every image needs a row in `docs/image-credits.md`; the stock photo credits are still to be filled in.
 
 ## Stack
 - React + Vite + TypeScript (strict mode)

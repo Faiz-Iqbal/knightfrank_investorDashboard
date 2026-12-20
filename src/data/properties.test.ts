@@ -90,6 +90,45 @@ describe('fictional records (every region except the UK)', () => {
       if (p.tenure === 'Leasehold') expect(p.leaseYearsRemaining, p.name).toBeGreaterThan(0)
     }
   })
+
+  it('each have one stock photo that exists in public/images/properties', () => {
+    for (const p of fictional) {
+      expect(p.images, p.name).toHaveLength(1)
+      const [image] = p.images
+      expect(image.src, p.name).toMatch(/^\/images\/properties\/stock-[a-z0-9-]+\.jpg$/)
+      expect(photos, p.name).toContain(image.src)
+      expect(image.alt, p.name).toBeTruthy()
+    }
+  })
+
+  it('never share a photo', () => {
+    const sources = fictional.map((p) => p.images[0].src)
+    expect(new Set(sources).size).toBe(fictional.length)
+  })
+
+  it('use a photo that fits the asset class', () => {
+    const prefixes: Record<string, string[]> = {
+      [IND]: ['logistics', 'distribution', 'industrial', 'data-centre', 'server'],
+      Offices: ['office', 'commercial'],
+      Hotels: ['hotel'],
+      Retail: ['retail'],
+      'Mixed Use': ['mixed-use'],
+      Other: ['residential'],
+    }
+    for (const p of fictional) {
+      const file = p.images[0].src.replace('/images/properties/stock-', '')
+      expect(
+        prefixes[p.assetClass].some((prefix) => file.startsWith(prefix)),
+        `${p.name}: ${file}`,
+      ).toBe(true)
+    }
+  })
+
+  it('give data centres a data centre photo', () => {
+    for (const p of fictional.filter((r) => r.subType === 'Data Centre')) {
+      expect(p.images[0].src, p.name).toMatch(/stock-(data-centre|server)-/)
+    }
+  })
 })
 
 describe('real UK records', () => {
