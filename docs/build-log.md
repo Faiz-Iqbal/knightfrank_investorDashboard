@@ -299,3 +299,18 @@ Entry format:
 - Not checked: how the glow looks in Safari and on the iPhone (colour, softness and the opacity animation). Still a manual check.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Red sparkle icon on the assistant bar
+- What changed: the magnifying glass inside the AI Assistant search bar is now the lucide-react `Sparkle` icon, in `text-kf-red`.
+  - **Same box as before:** `size-5 shrink-0`, `aria-hidden`, outline style (no fill, no gradient), same position and spacing.
+  - **Source:** the icon comes from the installed lucide-react package (it exports `Sparkle`). No external artwork or file was added, by decision.
+  - **Scope:** the bar only. The four example rows in the Try Asking menu keep their `Search` icon.
+  - **CLAUDE.md:** one new item in the allowed uses of red: "the sparkle icon on the AI Assistant bar". No other rule changed.
+  - **Contrast:** red `#d50032` on white is 5.42:1 (non-text needs 3:1).
+- Checks:
+  - tests, lint and build pass; presentation only, so no new unit tests;
+  - headless Chrome passed 28 of 28 checks at 1440 and at 390: the Sparkle class, the red token colour, 20 by 20px, 21px from the bar's edge with a 12px gap, centred, the focus outline, caption and Ask button unchanged, the four menu rows still on `Search`, and typing and submit working through to the filtered URL and a reply;
+  - a screenshot was checked by eye;
+  - no console errors.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

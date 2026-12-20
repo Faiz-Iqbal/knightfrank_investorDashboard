@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { Sparkle } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FocusEvent, type FormEvent, type KeyboardEvent } from 'react'
 import { AssistantGlow } from '@/components/AssistantGlow'
 import { TryAskingMenu } from '@/components/TryAskingMenu'
@@ -86,7 +86,7 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
           onSubmit={submit}
           className="relative flex h-14 items-center gap-3 border border-primary bg-white pr-2 pl-5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary"
         >
-          <Search className="size-5 shrink-0 text-ink" aria-hidden="true" />
+          <Sparkle className="size-5 shrink-0 text-kf-red" aria-hidden="true" />
           <input
             ref={inputRef}
             id={inputId}

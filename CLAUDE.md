@@ -55,6 +55,7 @@ How colour is used:
   - the Knight Frank name inside copy (sparingly)
   - advisor / staff names (always red)
   - rare emphasis such as a "Confidential" tag
+  - the sparkle icon on the AI Assistant bar
 - Never put red text on black (poor contrast). Red text on white is fine.
 - One narrow exception, form error messages only (the login and verify banners): a very pale red
   tint (`--error-surface`) with dark red text (`--error-ink`), a thin red border and an alert icon.
