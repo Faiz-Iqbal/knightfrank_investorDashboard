@@ -34,12 +34,12 @@ describe('search replies use real counts', () => {
 
   it('brief query 3 is a compare, answered with a table', () => {
     const r = reply('Compare the three highest-yielding office assets in the UK.', { regionSlug: 'uk' })
-    expect(r.text).toBe('Comparing the top 3 offices in the UK by highest yield.')
+    expect(r.text).toBe('Comparing the top 3 offices in the United Kingdom by highest yield.')
     expect(r.rows).toHaveLength(3)
   })
 
   it('mentions a limit or a sort other than the default', () => {
-    expect(reply('top 5 offices in the UK by income').text).toBe('Showing the top 5 offices in the UK by net income.')
+    expect(reply('top 5 offices in the UK by income').text).toBe('Showing the top 5 offices in the United Kingdom by net income.')
     expect(reply('Show me the cheapest hotels in Europe').text).toBe('Showing 1 hotel in Europe, sorted by lowest price.')
   })
 
@@ -53,7 +53,7 @@ describe('search replies use real counts', () => {
   })
 
   it('passes questions to the answer engine', () => {
-    expect(reply('How many are freehold?', { regionSlug: 'uk' }).text).toBe('There are 42 freehold opportunities in the UK, out of 48.')
+    expect(reply('How many are freehold?', { regionSlug: 'uk' }).text).toBe('There are 42 freehold opportunities in the United Kingdom, out of 48.')
   })
 })
 

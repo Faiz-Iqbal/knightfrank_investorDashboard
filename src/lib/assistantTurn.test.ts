@@ -32,7 +32,7 @@ describe('runTurn: the four brief queries', () => {
   it('3: a compare applies the top three offices and replies in text', () => {
     const t = turn(EXAMPLE_QUERIES[2], 'uk')
     expect(t.action).toEqual({ kind: 'apply', regionSlug: 'uk', filters: { sort: 'yield-desc', assetClass: 'Offices', limit: 3 } })
-    expect(t.reply.text).toBe('Comparing the top 3 offices in the UK by highest yield.')
+    expect(t.reply.text).toBe('Comparing the top 3 offices in the United Kingdom by highest yield.')
     expect(t.reply.rows.map((r) => r.name)).toEqual(['Durr HQ', 'Jellicoe House', 'Vanbrugh House'])
   })
 
@@ -78,7 +78,7 @@ describe('runTurn: other kinds of turn', () => {
   it('zero results still apply, and offer recoveries', () => {
     const t = turn('offices in the UK yielding above 30%', 'uk')
     expect(t.action.kind).toBe('apply')
-    expect(t.reply.text).toMatch(/^No offices in the UK/)
+    expect(t.reply.text).toMatch(/^No offices in the United Kingdom/)
     expect(t.reply.suggestions.length).toBeGreaterThan(0)
     expect(t.reply.suggestions[0].label).toMatch(/^Remove the yield filter to see \d+$/)
   })

@@ -5,6 +5,7 @@ import { DEFAULT_FILTERS, applyFilters, getRegionProperties, type PropertyFilter
 import { formatMoney, formatSize, formatYears as years, formatYield } from '@/lib/format'
 import type { Money } from '@/lib/quantities'
 import type { ParsedQuery, Question, QuestionField } from '@/lib/queryParser'
+import { regionLabel } from '@/lib/regionLabel'
 import { regionName } from '@/lib/vocabulary'
 import type { AssetClass, Currency, PriceType, Property, Tenure } from '@/types/property'
 
@@ -70,13 +71,14 @@ export function describeNoun(f: PropertyFilters, count: number): string {
 
 const WITH_THE = new Set(['UK', 'USA', 'Middle East', 'Rest of the World'])
 
-/** "in Dubai", "in Scotland", "in the UK", or "across all regions". */
+/** "in Dubai", "in Scotland", "in the United Kingdom", or "across all regions". */
 export function describePlace(regionSlug: string | undefined, f: PropertyFilters): string {
   if (f.city) return `in ${f.city}`
   if (f.country) return `in ${f.country}`
   const region = regionName(regionSlug)
   if (!region) return 'across all regions'
-  return WITH_THE.has(region) ? `in the ${region}` : `in ${region}`
+  const label = regionLabel(region)
+  return WITH_THE.has(region) ? `in the ${label}` : `in ${label}`
 }
 
 function range(min: number | undefined, max: number | undefined, fmtMin: (n: number) => string, fmtMax: (n: number) => string) {

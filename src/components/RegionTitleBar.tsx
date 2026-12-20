@@ -1,5 +1,6 @@
 import { REGIONS } from '@/data/regions'
 import { Label } from '@/components/ui/label'
+import { regionLabel } from '@/lib/regionLabel'
 
 interface Props {
   regionName: string
@@ -16,7 +17,7 @@ const selectClass =
 export function RegionTitleBar({ regionName, regionSlug, countries, country, onRegionChange, onCountryChange }: Props) {
   return (
     <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-      <h1 className="font-serif text-4xl leading-tight md:text-[44px]">{regionName}</h1>
+      <h1 className="font-serif text-4xl leading-tight md:text-[44px]">{regionLabel(regionName)}</h1>
       <div className="flex flex-col gap-4 sm:flex-row">
         <div className="flex flex-1 flex-col gap-1.5">
           <Label htmlFor="region-select">Region</Label>
@@ -28,7 +29,7 @@ export function RegionTitleBar({ regionName, regionSlug, countries, country, onR
           >
             {REGIONS.map((r) => (
               <option key={r.slug} value={r.slug}>
-                {r.name}
+                {regionLabel(r.name)}
               </option>
             ))}
           </select>

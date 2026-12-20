@@ -18,7 +18,7 @@ const make = (name: string, over: Partial<Property> = {}): Property => ({ ...all
 
 describe('count questions', () => {
   it('counts across the whole region, ignoring the filters on screen', () => {
-    expect(ask('How many are freehold?', view({ assetClass: 'Offices' })).text).toBe('There are 42 freehold opportunities in the UK, out of 48.')
+    expect(ask('How many are freehold?', view({ assetClass: 'Offices' })).text).toBe('There are 42 freehold opportunities in the United Kingdom, out of 48.')
   })
 
   it('counts only the results on screen when the text says "these"', () => {
@@ -28,20 +28,20 @@ describe('count questions', () => {
   })
 
   it('names the region again when the count is for a country inside it', () => {
-    expect(ask('How many are there in Scotland?', uk).text).toBe('There are 5 opportunities in Scotland, out of 48 in the UK.')
+    expect(ask('How many are there in Scotland?', uk).text).toBe('There are 5 opportunities in Scotland, out of 48 in the United Kingdom.')
   })
 })
 
 describe('average and total questions', () => {
   it('skips nulls and says how many records the average covers', () => {
     expect(ask('What is the average yield?', uk).text).toBe(
-      'The average yield of opportunities in the UK is 7.7%, across 37 of 48 with a stated yield.',
+      'The average yield of opportunities in the United Kingdom is 7.7%, across 37 of 48 with a stated yield.',
     )
   })
 
   it('uses the region named in the question, not the one on screen', () => {
     expect(ask('average yield of offices in the UK', { regionSlug: 'europe' }).text).toBe(
-      'The average yield of offices in the UK is 9.6%, across 10 of 12 with a stated yield.',
+      'The average yield of offices in the United Kingdom is 9.6%, across 10 of 12 with a stated yield.',
     )
   })
 
@@ -53,7 +53,7 @@ describe('average and total questions', () => {
 
   it('totals in local currency when every record shares one', () => {
     expect(ask('total asking value of offices in the UK', uk).text).toBe(
-      'The total asking price of offices in the UK is £234.6m, across 11 of 12 with a stated asking price.',
+      'The total asking price of offices in the United Kingdom is £234.6m, across 11 of 12 with a stated asking price.',
     )
   })
 
@@ -81,19 +81,19 @@ describe('average and total questions', () => {
 describe('ranking questions', () => {
   it('names the top record, its figure and the coverage', () => {
     const a = ask('Which office has the highest yield?', uk)
-    expect(a.text).toBe('Durr HQ has the highest yield of offices in the UK, at 14.0%, among the 10 of 12 with a stated yield.')
+    expect(a.text).toBe('Durr HQ has the highest yield of offices in the United Kingdom, at 14.0%, among the 10 of 12 with a stated yield.')
     expect(a.propertyId).toBe('uk-019')
   })
 
   it('answers the longest lease from WAULT', () => {
     expect(ask('Which has the longest lease?', uk).text).toBe(
-      'Tracerco Measurement Technology Centre has the longest lease (WAULT) of opportunities in the UK, at 25 years, among the 35 of 48 with a stated WAULT.',
+      'Tracerco Measurement Technology Centre has the longest lease (WAULT) of opportunities in the United Kingdom, at 25 years, among the 35 of 48 with a stated WAULT.',
     )
   })
 
   it('answers the lowest yield, which is not a sort option', () => {
     expect(ask('What is the lowest yield?', uk).text).toBe(
-      '88 Jermyn Street has the lowest yield of opportunities in the UK, at 3.3%, among the 37 of 48 with a stated yield.',
+      '88 Jermyn Street has the lowest yield of opportunities in the United Kingdom, at 3.3%, among the 37 of 48 with a stated yield.',
     )
   })
 
@@ -106,7 +106,7 @@ describe('ranking questions', () => {
   it('lists the top N with rows', () => {
     const a = ask('Which three offices have the highest yield?', uk)
     expect(a.text).toBe(
-      'The 3 with the highest yield of offices in the UK are Durr HQ (14.0%), Jellicoe House (11.9%) and Vanbrugh House (11.2%), among the 10 of 12 with a stated yield.',
+      'The 3 with the highest yield of offices in the United Kingdom are Durr HQ (14.0%), Jellicoe House (11.9%) and Vanbrugh House (11.2%), among the 10 of 12 with a stated yield.',
     )
     expect(a.rows?.map((r) => r.name)).toEqual(['Durr HQ', 'Jellicoe House', 'Vanbrugh House'])
   })
@@ -138,7 +138,7 @@ describe('tell me about a property', () => {
 describe('compare', () => {
   it('returns the top three UK offices as table rows', () => {
     const a = ask('Compare the three highest-yielding office assets in the UK.', uk)
-    expect(a.text).toBe('Comparing the top 3 offices in the UK by highest yield.')
+    expect(a.text).toBe('Comparing the top 3 offices in the United Kingdom by highest yield.')
     expect(a.rows?.map((r) => [r.name, r.city, r.yieldPct, r.tenure, r.waultYears])).toEqual([
       ['Durr HQ', 'Warwick', 14, 'Freehold', 2.5],
       ['Jellicoe House', 'Southampton', 11.88, 'Freehold', 2.4],
@@ -148,7 +148,7 @@ describe('compare', () => {
 
   it('says when there is only one record to compare', () => {
     const a = ask('Compare leasehold offices in the UK', uk)
-    expect(a.text).toBe('Only 1 leasehold office in the UK matches, so there is nothing to compare it with.')
+    expect(a.text).toBe('Only 1 leasehold office in the United Kingdom matches, so there is nothing to compare it with.')
     expect(a.rows?.map((r) => r.name)).toEqual(['10 Throgmorton Avenue'])
   })
 

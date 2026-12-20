@@ -71,7 +71,7 @@ describe('the four brief queries', () => {
       filters: { sort: 'yield-desc', assetClass: 'Offices', limit: 3 },
       parts: { sort: 'yield-desc', limit: 3, regionSlug: 'uk', assetClass: 'Offices' },
       understood: [
-        { key: 'region', label: 'Region: UK' },
+        { key: 'region', label: 'Region: United Kingdom' },
         { key: 'assetClass', label: 'Asset Class: Offices' },
         { key: 'sort', label: 'Sort: Highest Yield' },
         { key: 'limit', label: 'Top 3' },

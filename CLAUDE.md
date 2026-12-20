@@ -161,6 +161,10 @@ Style rules:
 - Phone numbers use the international format with no (0): "+971 4 123 4567".
 - Web addresses are lowercase with no "www" and no capitalised names: "knightfrank.com".
 - Use British English spelling (Knight Frank is a UK-headquartered firm).
+- Regions display through `regionLabel` (`src/lib/regionLabel.ts`): the region "UK" is shown as
+  "United Kingdom" everywhere a person reads it (tile, title, Region dropdown, results line,
+  assistant replies and chips, footer). The data value, the `/region/uk` slug, property ids and the
+  parser's synonyms ("UK", "U.K.", "Britain") stay as they are.
 
 ## Screens (core scope)
 1. Login: branded, demo credentials shown in a small note, error and loading states.
@@ -303,7 +307,8 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
     Only the latest reply's chips and buttons can be used; older ones are a record.
   - A response box sits above the bar; it appears with the first question (a pending one counts)
     and the bar moves down with it. Compact: fixed height of 360px (measured so one exchange,
-    including the longest brief query, fits without scrolling), with a header
+    including the longest brief query, fits without scrolling at desktop widths; on phones the thread
+    scrolls inside the box, and on a 390px phone the longest exchange scrolls by about 169px), with a header
     holding "Conversation", the question count, Start Again and a bordered Expand button. The thread
     scrolls inside it, newest message at the bottom, auto-scrolling unless the user has scrolled
     up. Expanded: the assistant covers the cards from under the tabs (where the box starts) to the

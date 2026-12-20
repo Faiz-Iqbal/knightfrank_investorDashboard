@@ -5,6 +5,7 @@ import { FadeInImage } from '@/components/FadeInImage'
 import { ImagePlaceholder } from '@/components/ImagePlaceholder'
 import { getRegionBySlug } from '@/data/regions'
 import { formatYield } from '@/lib/format'
+import { regionLabel } from '@/lib/regionLabel'
 import type { RegionStats } from '@/lib/regionStats'
 import { cn } from '@/lib/utils'
 
@@ -43,7 +44,7 @@ export function RegionTile({ stats, entryIndex }: Props) {
         {image && !imageFailed ? (
           <FadeInImage
             src={image}
-            alt={region}
+            alt={regionLabel(region)}
             decoding="async"
             onError={() => setImageFailed(true)}
             className="absolute inset-0 size-full object-cover group-hover:scale-(--motion-zoom) group-focus-visible:scale-(--motion-zoom)"
@@ -56,7 +57,7 @@ export function RegionTile({ stats, entryIndex }: Props) {
       <div className="flex flex-col gap-3 px-5 pb-[22px] pt-5 transition-colors group-active:bg-surface">
         <div className="flex items-center justify-between gap-3">
           {/* Smaller in narrow tiles so "Rest of the World" stays on one line and every image gets the same height */}
-          <span className="font-serif text-xl leading-7 @min-[290px]:text-[28px] @min-[290px]:leading-8">{region}</span>
+          <span className="font-serif text-xl leading-7 @min-[290px]:text-[28px] @min-[290px]:leading-8">{regionLabel(region)}</span>
           <ArrowRight
             className="size-5 shrink-0 text-primary transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1"
             aria-hidden="true"

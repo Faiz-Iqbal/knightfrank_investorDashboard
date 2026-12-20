@@ -5,6 +5,7 @@ import { ASSET_CLASS_TABS, DEFAULT_FILTERS, type PropertyFilters, type SortKey }
 import { formatMoney } from '@/lib/format'
 import type { Money } from '@/lib/quantities'
 import type { QueryParts } from '@/lib/queryParser'
+import { regionLabel } from '@/lib/regionLabel'
 import { regionName } from '@/lib/vocabulary'
 
 export type UnderstoodKey = ChipKey | 'region' | 'country' | 'city' | 'assetClass' | 'incomeProducing' | 'sort' | 'limit'
@@ -43,7 +44,7 @@ function priceLabel(p: QueryParts): string | undefined {
 export function buildUnderstoodChips(p: QueryParts): UnderstoodChip[] {
   const chips: UnderstoodChip[] = []
   const region = regionName(p.regionSlug)
-  if (region) chips.push({ key: 'region', label: `Region: ${region}` })
+  if (region) chips.push({ key: 'region', label: `Region: ${regionLabel(region)}` })
   if (p.country) chips.push({ key: 'country', label: `Country: ${p.country}` })
   if (p.city) chips.push({ key: 'city', label: `City: ${p.city}` })
   const tab = ASSET_CLASS_TABS.find((t) => t.value === p.assetClass)

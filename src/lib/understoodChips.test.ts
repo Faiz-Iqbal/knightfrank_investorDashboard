@@ -17,7 +17,7 @@ describe('buildUnderstoodChips', () => {
   it('labels every kind of understood part in Title Case', () => {
     const chips = buildUnderstoodChips({ ...full, regionSlug: 'uk', minSize: 1000 })
     expect(chips.map((c) => c.label)).toEqual([
-      'Region: UK',
+      'Region: United Kingdom',
       'Country: Scotland',
       'City: Glasgow',
       'Asset Class: Offices',

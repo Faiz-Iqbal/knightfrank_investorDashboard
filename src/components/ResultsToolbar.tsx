@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { SortKey } from '@/lib/filters'
 import { Label } from '@/components/ui/label'
+import { regionLabel } from '@/lib/regionLabel'
 
 const SORT_LABELS: { key: SortKey; label: string }[] = [
   { key: 'yield-desc', label: 'Highest Yield' },
@@ -33,7 +34,7 @@ export function ResultsToolbar({
   onSortChange,
   filterControl,
 }: Props) {
-  const place = [regionName, country, assetClassLabel].filter(Boolean).join(', ')
+  const place = [regionLabel(regionName), country, assetClassLabel].filter(Boolean).join(', ')
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p aria-live="polite">

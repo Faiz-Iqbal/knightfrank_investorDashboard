@@ -6,7 +6,7 @@ const store = () => useAssistantStore.getState()
 const reply = (over: Partial<AssistantReplyDraft> = {}): AssistantReplyDraft => ({
   text: 'Showing 3 offices in the UK.',
   chips: [
-    { key: 'region', label: 'Region: UK' },
+    { key: 'region', label: 'Region: United Kingdom' },
     { key: 'yield', label: 'Yield: 6% and above' },
   ],
   applied: true,
