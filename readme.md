@@ -1,5 +1,7 @@
 # Knight Frank Global Investment Portal (Prototype)
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/e19d2ae6-8ff3-49c5-865a-8f53df4b4c08/deploy-status)](https://app.netlify.com/projects/knightfrank-global/deploys)
+
 A working prototype of a global real estate investment portal for institutional investors, built for the Knight Frank AI Intern Technical Challenge.
 
 > UK listings are real and come from a Knight Frank brochure (October 2024). All other property data in this prototype is **fictional sample data**. The interface labels which is which.
