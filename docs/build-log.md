@@ -329,3 +329,18 @@ Entry format:
   - **not verified:** real iOS Safari. Headless Chrome focuses buttons on click, so it cannot reproduce the missing focus. Needs a manual test on an iPhone after deploy.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Compact conversation box fits small phones
+- Problem: below 1024px the compact box (360px) is in the page, under the header, filters and tabs. On a 390x844 phone it ended 89px below the screen, and on 390x664 (about an iPhone with Safari's toolbars) 269px below, so a reply started partly off screen.
+- Measured before the fix (390 wide, page at the top): header 77px, greeting bar 44px (to 121), region title 161 to 206, two dropdowns 252 to 381, tabs 405 to 454, assistant caption 478 to 497, bar 505 to 561, box 573 to 933.
+- Fix:
+  - **Scroll to the top when a question starts.** Fires only below 1024px, only when the box is not expanded, only if the assistant is not already within 24px of the top of the screen, and only at the moment the question starts (not when the reply lands, not on Start Again or chip removal). Smooth scroll, instant with reduced motion. Afterwards the bar is 28px from the top and the box runs 96px to 456px, so it fits both screens with room to spare (388px free at 844, 208px at 664).
+  - **Cap the height on small screens.** Below 1024px the box is `min(360px, 100dvh - 8rem)`; from 1024px up it is exactly 360px, so the longest brief example still fits unscrolled. `dvh` follows Safari's toolbars. On a 390x300 screen the box is 172px and stays on screen.
+  - `COMPACT_HEIGHT` moved from `Conversation` into `AssistantPanel` as a class string (Tailwind needs the class to be written out), with the measurement comment.
+  - **CLAUDE.md:** the sentence saying the whole assistant becomes a fixed sheet below 1024px was misleading. It is true only when expanded (`useCoveringLayer` returns the sheet only while open). Corrected, plus the new compact rule. The 2026-12-19 entry above is history and is left as written.
+- Checks:
+  - tests, lint and build pass; no unit test (layout and scroll behaviour in a browser);
+  - headless Chrome, 35 of 35 on the new code (the old code fails 8 of them: overhang, no scroll, no cap): at 390x844 and 390x664 the box is 360px and fully on screen after the question, the thread scrolls inside it, the assistant's height does not change when the reply lands, Start Again and Expand are 44px, a second question while already at the top does not scroll, a question after scrolling away does, the reply never scrolls, the expanded sheet does not scroll; reduced motion scrolls at once; at 1440 and 1024 the box is exactly 360px, nothing scrolls, and Expand then Esc still collapses and refocuses the button;
+  - **not verified:** real Safari. Headless Chrome cannot move its toolbars, and `dvh` does not follow the on-screen keyboard, so with the keyboard open the visible area is smaller than `dvh`. A reply typed with the keyboard's Go key keeps the keyboard up. Not changed here.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

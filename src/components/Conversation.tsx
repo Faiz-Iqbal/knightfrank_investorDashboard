@@ -7,12 +7,6 @@ import type { UnderstoodKey } from '@/lib/understoodChips'
 import { cn } from '@/lib/utils'
 import type { ChatMessage as Message } from '@/types/assistant'
 
-/**
- * Height of the compact box. Measured at 1440 and 2560 wide: typical replies need 230 to 250px, and the
- * longest brief query (four-line question, six chips) needs 358px, so every brief search fits unscrolled.
- */
-export const COMPACT_HEIGHT = 360
-
 interface Props {
   messages: Message[]
   /** The question waiting for its reply during the thinking pause, or null. */

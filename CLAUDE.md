@@ -252,8 +252,12 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
       content is `inert` but stays mounted, so the cards keep updating from the URL.
     - A reply that changed the cards shows a "Show Results" text button while expanded; it
       collapses the box.
-    - Below 1024px the whole assistant (caption, bar and conversation) becomes a fixed sheet
-      under the header, with 44px tap targets.
+    - Expanded, below 1024px, the whole assistant (caption, bar and conversation) becomes a fixed
+      sheet under the header. Compact, it stays in the page. Tap targets are 44px in both.
+    - Compact, below 1024px: the box is 360px but never taller than 100dvh minus 8rem, so it stays
+      on screen. When a question starts, the page scrolls the assistant to the top of the screen,
+      but only below 1024px, only when not expanded, only if it is not already within 24px of the
+      top, and never when the reply lands. Instant scroll with reduced motion.
   - Each reply is one short sentence plus removable "understood" chips and follow-up suggestion
     chips. A compare question returns a side-by-side table inside the thread: one column per
     property, rows Yield, Net Income (with its basis), Asking Price, Size, Tenure and Lease;
