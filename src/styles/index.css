@@ -44,6 +44,19 @@
   --font-serif: var(--font-serif);
 }
 
+/* One short red dash travelling round the assistant bar's border. The rect has pathLength 100, so
+   moving the offset by 100 is exactly one lap at any width. Values come from tokens.css. */
+@keyframes assistant-trace {
+  to { stroke-dashoffset: -100; }
+}
+.assistant-trace rect {
+  fill: none;
+  stroke: var(--assistant-trace-colour);
+  stroke-width: 2px; /* centred on the edge, so the svg's clipping leaves the inner 1px over the border */
+  stroke-dasharray: var(--assistant-trace-dash);
+  animation: assistant-trace var(--assistant-trace-lap) linear infinite;
+}
+
 @layer base {
   /* scrollbar-gutter: the page keeps its width when the expanded assistant hides the scrollbar. */
   html { font-family: var(--font-sans); color: var(--ink); background: var(--white); scrollbar-gutter: stable; }

@@ -279,3 +279,18 @@ Entry format:
     - no console errors.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Tweak 3: moving red line on the AI Assistant bar
+- What was built: a short red dash that travels continuously round the border of the search bar. Only the bar has it, not the conversation box.
+  - **Technique:** an SVG `<rect>` with `stroke-dasharray` and an animated `stroke-dashoffset`. There is no gradient. The rect has `pathLength="100"`, so the dash is 10% of the outline at any width, and moving the offset by 100 is exactly one lap, on the desktop bar and in the sheet below 1024px alike.
+  - **Placement:** the new `AssistantTrace` is an absolutely positioned svg exactly the size of the bar's border box (checked: identical bounds at 1440 and 390). The stroke is 2px centred on the edge and the svg clips it, so only the inner 1px shows, over the existing black border. It sits outside the text and the Ask button, and the focus outline (2px, offset 2px) is drawn outside it. The svg is `aria-hidden` with `pointer-events: none`.
+  - **Tuning in one place:** `--assistant-trace-colour` (`var(--kf-red)`), `--assistant-trace-lap` (7s) and `--assistant-trace-dash` (`10 90`) in `tokens.css`. The `@keyframes` and the `.assistant-trace` rule in `index.css` read only those.
+  - **Reduced motion:** `motion-reduce:hidden`, which leaves the plain 1px black border.
+  - **CLAUDE.md:** one line under Style rules records it as the only animated accent.
+- Checks:
+  - tests, lint and build pass; this is presentation only, so no new unit tests;
+  - headless Chrome passed 23 of 23 checks, at 1440 and at 390 (sheet): exact bounds, red token, no gradient, square, dash 10 of 100, 7s linear infinite, offset moving at about 14.3 per second, a hit on the border not captured, the focus outline still drawn, typing still works, no horizontal scroll, reduced motion shows no svg and a plain black border, a single trace on the page, no console errors;
+  - screenshots were checked by eye.
+- Not checked: Safari (desktop and iOS). Headless Chrome cannot cover its handling of `pathLength` on a `<rect>`. If it misbehaves, the fallback is a `<path>` tracing the same outline.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
