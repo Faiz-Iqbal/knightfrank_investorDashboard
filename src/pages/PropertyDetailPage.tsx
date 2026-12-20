@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { ActionPanel } from '@/components/ActionPanel'
 import { AdvisorDetails } from '@/components/AdvisorDetails'
 import { DataLabels } from '@/components/DataLabels'
+import { FadeInImage } from '@/components/FadeInImage'
 import { ImagePlaceholder } from '@/components/ImagePlaceholder'
 import { KeyMetrics } from '@/components/KeyMetrics'
 import { PageContainer } from '@/components/PageContainer'
@@ -12,11 +13,21 @@ import { Button } from '@/components/ui/button'
 import { textLinkClass } from '@/components/ui/text-link'
 import { backHref } from '@/lib/propertyDetail'
 import { useProperties } from '@/lib/useProperties'
+import { cn } from '@/lib/utils'
 
 const pageClass = 'flex flex-col gap-8 py-10'
 // Investors screen by numbers first: on desktop a wide crop, capped at 280px, keeps the first row of key
 // figures above the fold at 1440 × 900 (measured; 320px left it cut off).
 const heroClass = 'aspect-[16/9] w-full object-cover lg:aspect-[21/9] lg:max-h-[280px]'
+// The page reveals in four steps, each one --motion-stagger after the last (opacity plus a short rise,
+// backwards fill, so nothing is left on the elements afterwards). Written out in full because Tailwind
+// only builds classes it can read in the source.
+const reveal = {
+  title: 'animate-rise-in stagger [--i:0]',
+  figures: 'animate-rise-in stagger [--i:1]',
+  panel: 'animate-rise-in stagger [--i:2]',
+  lower: 'animate-rise-in stagger [--i:3]',
+}
 
 export default function PropertyDetailPage() {
   const { id } = useParams()
@@ -77,15 +88,16 @@ export default function PropertyDetailPage() {
   return (
     <main>
       <PageContainer className={pageClass}>
+        {/* Hover: the underline fades in and the arrow steps 2px back, the way the link goes. */}
         <Link
           to={backHref(searchParams.get('from'), p.region)}
-          className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-primary lg:min-h-0"
+          className="group inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-primary underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current lg:min-h-0"
         >
-          <ArrowLeft className="size-4" aria-hidden="true" />
+          <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
           Back to Results
         </Link>
 
-        <div className="flex flex-col gap-2">
+        <div className={cn('flex flex-col gap-2', reveal.title)}>
           <h1 className="font-serif text-4xl leading-tight md:text-[44px]">{p.name}</h1>
           <p className="text-muted">
             {p.city}, {p.country}
@@ -99,22 +111,27 @@ export default function PropertyDetailPage() {
 
         {/* DOM order is the mobile order (panel after the figures); on desktop the grid moves the panel right. */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div className="flex min-w-0 flex-col gap-8 lg:col-start-1 lg:row-start-1">
+          <div className={cn('flex min-w-0 flex-col gap-8 lg:col-start-1 lg:row-start-1', reveal.figures)}>
             {image ? (
-              <img src={image.src} alt={`${p.name}, ${p.city}`} className={heroClass} />
+              // Ivory shows while the photo loads; block, so the wrapper is exactly the photo's height.
+              <div className="bg-surface">
+                <FadeInImage src={image.src} alt={`${p.name}, ${p.city}`} className={cn('block', heroClass)} />
+              </div>
             ) : (
               <ImagePlaceholder label="Image Not Available" className={heroClass} />
             )}
             <KeyMetrics property={p} />
           </div>
 
+          {/* A transform on the sticky wrapper or anything above it would break sticky, so only the
+              panel itself (inside the wrapper) animates. */}
           <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <div className="lg:sticky lg:top-8">
-              <ActionPanel key={p.id} property={p} />
+              <ActionPanel key={p.id} property={p} className={reveal.panel} />
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-10 lg:col-start-1 lg:row-start-2">
+          <div className={cn('flex min-w-0 flex-col gap-10 lg:col-start-1 lg:row-start-2', reveal.lower)}>
             <PropertyOverview property={p} />
             <AdvisorDetails advisor={p.advisor} />
             <DataLabels property={p} />

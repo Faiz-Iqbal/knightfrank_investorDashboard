@@ -38,7 +38,8 @@ export function CodeInput({ id, value, length, onChange, onPaste, disabled, inva
             <div
               key={i}
               className={cn(
-                'flex h-14 min-w-0 flex-1 items-center justify-center bg-white text-2xl text-ink',
+                // The border colour eases between boxes as the active one moves (the width step stays instant).
+                'flex h-14 min-w-0 flex-1 items-center justify-center bg-white text-2xl text-ink transition-colors',
                 active ? 'border-2 border-primary' : invalid ? 'border border-ink' : 'border border-input',
               )}
             >

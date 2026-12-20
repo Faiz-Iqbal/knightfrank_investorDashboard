@@ -27,9 +27,11 @@ export function FadeInImage({ className, onLoad, onError, ...props }: ComponentP
         setShown(true)
         onError?.(e)
       }}
+      // With reduced motion there is no fade, so nothing is hidden: the photo paints the moment the
+      // browser has it, like a plain <img>, instead of waiting for the load event.
       className={cn(
         'transition-[opacity,scale] duration-(--motion-slow) ease-standard',
-        shown ? 'opacity-100' : 'opacity-0',
+        shown ? 'opacity-100' : 'opacity-0 motion-reduce:opacity-100',
         className,
       )}
     />

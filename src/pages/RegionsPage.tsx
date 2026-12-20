@@ -58,8 +58,8 @@ export default function RegionsPage() {
 
         {status === 'ready' && properties.length > 0 && (
           <div className={gridClass}>
-            {stats.map((s) => (
-              <RegionTile key={s.slug} stats={s} />
+            {stats.map((s, i) => (
+              <RegionTile key={s.slug} stats={s} entryIndex={i} />
             ))}
           </div>
         )}

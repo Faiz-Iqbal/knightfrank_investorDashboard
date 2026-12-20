@@ -493,3 +493,47 @@ Entry format:
   - **not verified:** real iPhone Safari (the sheet slide and backdrop fade on a real device; `::backdrop` reads the motion tokens only in Safari 17.4 and later, and older versions show the backdrop at once, which is harmless).
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Polish pass 4 of 4: gateway, login and detail page motion
+- Goal: the last three screens get the same calm motion as the dashboard. No layout changes; the assistant is untouched. Only the existing motion tokens and `--animate-*` utilities; no raw durations, no `transition-all`, no `will-change`.
+- Built:
+  - **Region tiles** (`RegionTile`, `RegionsPage`):
+    - the photo zooms to `--motion-zoom` (1.03) inside its frame and the arrow moves 4px right, on hover and on keyboard focus;
+    - pressed: the text area turns ivory;
+    - the photo is a `FadeInImage` over ivory, and the `onError` fallback to the "Region Image" placeholder is unchanged;
+    - the tiles rise in with the 40ms stagger on every visit, with the cards' once-only pattern (the class comes off on the tile's own `animationend`, with the target guard);
+    - the skeleton stays static.
+    - **Decision:** the brief said `has-[:focus-visible]`, but the tile *is* the link, and `:has()` only looks at descendants, so it would never match. It uses `group-focus-visible` instead (the card uses `has-` because its focusable link is inside it). A tap never counts as focus-visible, so touch still never zooms.
+  - **Login** (`AuthLayout`, `FormError`, `CodeInput`):
+    - the cover photo fades in (`FadeInImage`);
+    - the form area sits in a wrapper keyed by the path, so going from Login to Verify mounts a fresh wrapper that fades in (opacity only). The photo, logo, tagline and vision line are the same elements and do not move. The wrapper is a flex column, so the page's own `self-center` lays it out exactly as before. The form also fades in on the first visit to `/login`;
+    - the error banner fades in; its `role="alert"` region never unmounts, so announcements are unchanged;
+    - the code boxes get `transition-colors`, so the active border eases to black (the 1px to 2px width step stays instant).
+  - **Property detail** (`PropertyDetailPage`, `ActionPanel`):
+    - Back to Results: the underline fades in on hover and the arrow moves 2px left;
+    - the hero is a `FadeInImage` over ivory, with no zoom;
+    - the page reveals in 4 steps of 40ms: title block, hero and key figures, action panel, lower sections (rise-in, backwards fill). The steps are static `[--i:n]` classes. `ActionPanel` takes a `className`, so the animation sits on the panel itself (the `aside`), inside the sticky wrapper, never on the wrapper or above it;
+    - the skeleton stays static.
+  - **`FadeInImage` with reduced motion:** the photo is never hidden while it loads, so it paints the moment the browser has it, like a plain `<img>`. Found by the checks: a photo that finished downloading in the same frame it was mounted stayed invisible until its load event, one frame later.
+  - **CLAUDE.md:** one sentence added to the card entrance rule (tiles, the four-step reveal, and never animating the sticky wrapper).
+- Checks:
+  - tests (382), lint (0 warnings, no suppressions) and build pass; no new unit tests (styles only);
+  - **layout:** the pre-change build was built into the scratchpad and served next to the new one. Key elements were measured after every entrance had ended, at 1440, 1024, 768, 390 and 360: header, title, every tile's photo, text and arrow, the login and verify form, logo, footer and cover, and the detail page's back link, title, hero, figures, panel, sticky wrapper, lower sections and footer. Identical to 0.1px (20 of 20 pages);
+  - headless Chrome over CDP against `vite preview`, commit 4 checks **144 of 150** (the 6 failures are the existing layout shifts listed below):
+    - gateway at 4x CPU, cold cache: 8 tiles rise in once each at 0 to 280ms (`rise-in`, 250ms, backwards, opacity and transform only). Each tile starts hidden and lowered on its first frame. Afterwards the class and `--i` are off, and no tile or ancestor up to `html` has a transform, translate, `will-change` or opacity below 1. All 8 photos start transparent, fade in over ivory and end at opacity 1, with no scale at rest;
+    - warm cache (reload): the tiles rise in again and every photo ends at opacity 1. After an in-app Back, the photos are already complete when React mounts them, so they show at their own opacity 1 with no fade and rise in with their tile;
+    - once-only: two re-sorts of the tile elements replay nothing. A bubbling `animationend` sent from a photo during a slowed entrance leaves it running, and the tile's own end then drops the class. With photos held back 2s, the entrance ends on time and the photos fade in later with no replay. A failed photo falls back to the placeholder;
+    - hover: black border, photo 1.03 (`--motion-slow`), arrow 4px (`--motion-fast`). Pressed: text area ivory, then back to rest. Keyboard focus: the 2px black outline, photo 1.03, arrow 4px. Touch at 390: no zoom and no arrow move;
+    - login: the form area runs one `fade-in` (200ms, opacity only) and nothing else animates. The cover starts transparent and fades in over ivory. Two wrong passwords give two banner fades in the same alert region, still referenced by `aria-describedby`;
+    - Login to Verify: the main element, logo, footer and cover are the same elements with no animation or transition on them; the only new animation is the new wrapper's fade (plus the existing Signing In spinner in the outgoing form). The active code box's border colour transitions over 150ms to black, 2px. A wrong code fades its banner in. Reloading at `/login/verify` returns to `/login`;
+    - detail at 4x CPU: 4 steps at 0, 40, 80 and 120ms (`rise-in`, 250ms, backwards) and no other animation. On its first frame the title and panel start hidden and lowered. The sticky wrapper and every ancestor up to `html` never animated or transitioned. Afterwards nothing is left on the sections, the panel or its ancestors. The hero fades in over ivory and does not zoom on hover. Back to Results: underline transparent, then the text colour on hover, arrow -2px;
+    - **sticky panel:** scrolled in 20px steps at 1440x900 and 1024x768, normal and reduced motion. The panel's top is 32px at every step once it reaches the top, with no step off the expected position (25 and 34 stuck steps). At these window sizes the page ends before the panel's grid area does, so it stays stuck to the bottom of the page;
+    - every animation on these pages touches only opacity and transform; transitions touch only opacity, scale, translate and colours; nothing is left running;
+    - reduced motion, cold and warm cache: on their first frame every tile, form area, banner, title, section and panel is at full opacity and untransformed, and every photo is at opacity 1, downloaded or not. Nothing runs and every transition is 0s;
+    - widths 1440, 1024, 768, 390 and 360: no horizontal overflow; header height unchanged (67px, and 77px at 390 and 360); no console errors. 22 screenshots;
+  - **layout shift at 4x CPU, first load:** gateway 0.00 at every width, cold and warm. Login 0.00, except 0.01 at 1024 from the tagline rewrapping when the serif font arrives. Verify arriving 0.00 on desktop and 0.01 at 390 and 360, where the taller verify form moves the footer. Detail 0.04 at 1440, 0.02 at 1024 and 0.00 below, where the short loading skeleton lets the footer show and the content then pushes it off screen. **All of these measure the same or worse on the pre-change build** (login at 1024 was 0.06 before, now 0.01, because the form is still invisible while the font swaps). Left for a later fix: making the detail skeleton as tall as the page would change the skeleton's layout;
+  - **long animation frames at 4x CPU:** 1 to 3 per cold first load (50 to 115ms, from the first script run and render, similar on the old build); none for the warm gateway or for Login to Verify;
+  - assistant 24 of 24 (tabs end 293, box 317 to 677, bar 689 to 745, caption 777 at 1440x900 and 1024x768; the 2000ms pause; the simulated keyboard figures unchanged); commit 1 and 2 subset 46 of 46; commit 3 505 of 505;
+  - **not verified:** real iPhone Safari (the tile press colour on touch, the fades on a real device) and how the 4-step reveal feels to a person.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

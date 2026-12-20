@@ -5,6 +5,7 @@ import { ContactAdvisorModal } from '@/components/ContactAdvisorModal'
 import { MemorandumModal } from '@/components/MemorandumModal'
 import { Modal } from '@/components/Modal'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import type { Property } from '@/types/property'
 
 type ModalName = 'memorandum' | 'access' | 'contact'
@@ -13,7 +14,7 @@ type ModalName = 'memorandum' | 'access' | 'contact'
 const actionClass = 'h-auto min-h-12 w-full px-4 py-3 text-center'
 
 // The page gives this a key per property, so the access request (memory only) starts again per record.
-export function ActionPanel({ property: p }: { property: Property }) {
+export function ActionPanel({ property: p, className }: { property: Property; className?: string }) {
   const [openModal, setOpenModal] = useState<ModalName | null>(null)
   const [accessRequested, setAccessRequested] = useState(false)
   // True when the memorandum handed over to the access request, so the page stays dimmed between them.
@@ -50,7 +51,7 @@ export function ActionPanel({ property: p }: { property: Property }) {
   )
 
   return (
-    <aside aria-labelledby="next-steps" className="flex flex-col gap-4 border border-border bg-white p-6">
+    <aside aria-labelledby="next-steps" className={cn('flex flex-col gap-4 border border-border bg-white p-6', className)}>
       <h2 id="next-steps" className="text-lg font-bold">
         Next Steps
       </h2>

@@ -105,7 +105,9 @@ Style rules:
   whenever they mount: first load, region, tab, filter, sort, assistant search, Show More and Back.
   A card that stays in the results stays mounted (keyed by property id) and never replays; its
   animation class comes off when its own entrance ends, because moving an element (sorting) would
-  restart a CSS animation.
+  restart a CSS animation. Region tiles use the same once-only entrance on every visit. The property
+  page reveals in four stagger steps (title, hero and figures, action panel, lower sections); never
+  animate the sticky panel's wrapper or anything above it, because a transform there breaks sticky.
 - Icons: lucide-react only, stroke 1.5 set once by `LucideProvider` in `main.tsx`. Sizes: 16px
   inline, 20px lead icons (header, assistant sparkle, region arrow), 32px emblem.
 
