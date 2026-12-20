@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState, type FocusEvent, type FormEvent, ty
 import { AssistantGlow } from '@/components/AssistantGlow'
 import { TryAskingMenu } from '@/components/TryAskingMenu'
 import { Button } from '@/components/ui/button'
+import { DESKTOP_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
 
 interface Props {
   disabled: boolean
@@ -10,11 +11,14 @@ interface Props {
   hasThread: boolean
   /** A reply is pending. The input stays usable, so focus is kept and the next question can be typed. */
   thinking: boolean
+  /** Down over the cards when compact; up over the conversation when the bar is pinned at the bottom. */
+  menuPlacement: 'up' | 'down'
   /** Returns false when the question was not taken; the typed text is then kept. */
   onAsk: (text: string) => boolean
 }
 
-export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
+export function AssistantBar({ disabled, hasThread, thinking, menuPlacement, onAsk }: Props) {
+  const wide = useMediaQuery(DESKTOP_QUERY)
   const uid = useId()
   const inputId = `${uid}-input`
   const noteId = `${uid}-note`
@@ -25,6 +29,9 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
   // While thinking the menu stays closed, so Esc and aria-expanded follow what is actually shown.
   const showMenu = menuOpen && !disabled && !thinking
+  // On a phone the long follow-up hint would be cut off, so it is shortened.
+  const followUp = wide ? 'Ask a follow-up, for example “Only freehold”' : 'Ask a follow-up'
+  const placeholder = hasThread ? followUp : 'Ask anything about these investments…'
 
   // A click anywhere outside the bar and its menu closes the menu. Listening only while open.
   useEffect(() => {
@@ -73,17 +80,7 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      {/* relative z-10: the caption stays above the glow, so the glow never tints the text. */}
-      <div className="relative z-10 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <label htmlFor={inputId} className="text-[13px] font-semibold">
-          AI Assistant
-        </label>
-        {/* Also the reason the Ask button is unavailable while thinking: both point here. */}
-        <span id={noteId} className="text-[13px] text-muted">
-          {thinking ? 'Thinking. You can ask again in a moment.' : 'Simulated. Ask in plain English.'}
-        </span>
-      </div>
+    <div className="flex flex-col gap-3">
       <div ref={boxRef} className="relative" onKeyDown={onKeyDown} onBlur={onBlur}>
         {/* The glow comes first and the form is relative (positioned), so the form and its focus
             outline paint over the glow. Without relative the glow would paint over the outline. */}
@@ -104,7 +101,7 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
             aria-controls={menuId}
             disabled={disabled}
             value={value}
-            placeholder={hasThread ? 'Ask a follow-up, for example “Only freehold”' : 'Ask anything about these investments…'}
+            placeholder={placeholder}
             onChange={(e) => {
               setValue(e.target.value)
               setMenuOpen(e.target.value === '' && !thinking)
@@ -125,7 +122,18 @@ export function AssistantBar({ disabled, hasThread, thinking, onAsk }: Props) {
             Ask
           </Button>
         </form>
-        {showMenu && <TryAskingMenu id={menuId} onPick={pick} />}
+        {showMenu && <TryAskingMenu id={menuId} placement={menuPlacement} onPick={pick} />}
+      </div>
+      {/* Under the bar, chat-app style. relative z-10: the caption stays above the glow, so the glow
+          never tints the text. */}
+      <div className="relative z-10 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <label htmlFor={inputId} className="text-[13px] font-semibold">
+          AI Assistant
+        </label>
+        {/* Also the reason the Ask button is unavailable while thinking: both point here. */}
+        <span id={noteId} className="text-[13px] text-muted">
+          {thinking ? 'Thinking. You can ask again in a moment.' : 'Simulated. Ask in plain English.'}
+        </span>
       </div>
     </div>
   )

@@ -18,15 +18,16 @@ interface Props {
 
 // Height of the compact box. Measured at 1440 and 2560 wide: typical replies need 230 to 250px, and the
 // longest brief query (four-line question, six chips) needs 358px, so every brief search fits unscrolled.
-// Below 1024px the cap keeps it on screen: once the assistant is scrolled to the top, the box starts 96px
-// down, so 8rem leaves 32px under it on a short or toolbar-shrunk screen. dvh follows Safari's toolbars.
+// Below 1024px the cap keeps the box and the bar under it on screen: once the assistant is scrolled to the
+// top, the bar and caption need about 95px below the box, so 8rem leaves a margin on a short or
+// toolbar-shrunk screen. dvh follows Safari's toolbars.
 const COMPACT_BOX = 'h-[360px] max-lg:h-[min(360px,calc(100dvh-8rem))]'
 // Already this close to the top of the screen: do not scroll.
 const NEAR_TOP_PX = 24
 
-// The search bar, then the conversation once there is something in it. Expanded, the conversation
-// covers the cards on desktop; below 1024px the whole assistant becomes a sheet under the header.
-// Compact, it stays in the page on every screen size.
+// Chat-app order: the conversation (once there is something in it), then the bar, then its caption.
+// Expanded, the whole assistant covers the cards down to the bottom of the screen, with the bar pinned
+// at the bottom: on desktop from where the box starts, below 1024px as a sheet under the header.
 export function AssistantPanel({ disabled, onAsk, onRemoveChip, onStartAgain }: Props) {
   const messages = useAssistantStore((s) => s.messages)
   const pending = useAssistantStore((s) => s.pending)
@@ -38,14 +39,11 @@ export function AssistantPanel({ disabled, onAsk, onRemoveChip, onStartAgain }: 
   const open = expanded && hasThread
   const wide = useMediaQuery(DESKTOP_QUERY)
   const panelRef = useRef<HTMLDivElement>(null)
-  const slotRef = useRef<HTMLDivElement>(null)
-  const layout = useCoveringLayer(open, wide, { panel: panelRef, slot: slotRef })
-  const sheet = layout?.mode === 'sheet' ? layout : null
-  const layer = layout?.mode === 'desktop' ? layout : null
+  const layout = useCoveringLayer(open, wide, panelRef)
 
-  // On a phone the compact box sits low in the page, so a new question would answer off screen. When a
-  // question starts, bring the assistant to the top of the screen. Not on desktop, not when expanded (the
-  // sheet is already at the top), not when it is already near the top, and not again when the reply lands.
+  // On a phone the assistant sits low in the page, and the first question pushes the bar below the screen.
+  // When a question starts, bring the assistant to the top of the screen. Not on desktop, not when expanded
+  // (the sheet is already at the top), not when it is already near the top, and not again when the reply lands.
   const wasPending = useRef(false)
   useEffect(() => {
     const started = pending !== null && !wasPending.current
@@ -71,17 +69,20 @@ export function AssistantPanel({ disabled, onAsk, onRemoveChip, onStartAgain }: 
   }, [open, setExpanded])
 
   return (
-    // While the sheet is fixed, this box keeps its height in the page so nothing underneath moves.
-    <div ref={panelRef} style={sheet ? { height: sheet.reserve } : undefined}>
+    // While the assistant covers the cards, this box keeps its compact height in the page so nothing moves.
+    <div ref={panelRef} className="relative" style={layout ? { height: layout.reserve } : undefined}>
       <section
         aria-label="AI Assistant"
-        className={cn('flex flex-col gap-3', sheet && 'fixed inset-x-0 bottom-0 z-40 bg-white px-6 py-4 md:px-20')}
-        style={sheet ? { top: sheet.top } : undefined}
+        className={cn(
+          'flex flex-col gap-3',
+          layout?.mode === 'desktop' && 'absolute inset-x-0 z-10 bg-white pb-6',
+          layout?.mode === 'sheet' && 'fixed inset-x-0 z-40 bg-white px-6 py-4 md:px-20',
+        )}
+        style={layout ? { top: layout.top, height: layout.height } : undefined}
       >
-        <AssistantBar disabled={disabled} hasThread={hasThread} thinking={pending !== null} onAsk={onAsk} />
         {hasThread && (
-          // On desktop the slot keeps the compact height in the page while the conversation covers the cards.
-          <div ref={slotRef} className={cn('relative', sheet ? 'min-h-0 flex-1' : COMPACT_BOX)}>
+          // relative z-10, like the caption: the box paints over the bar's glow, so the glow never tints it.
+          <div className={cn('relative z-10', layout ? 'min-h-0 flex-1' : COMPACT_BOX)}>
             <Conversation
               messages={messages}
               pending={pending}
@@ -92,11 +93,17 @@ export function AssistantPanel({ disabled, onAsk, onRemoveChip, onStartAgain }: 
               onStartAgain={onStartAgain}
               onToggleExpanded={() => setExpanded(!open)}
               onShowResults={() => setExpanded(false)}
-              className={layer ? 'absolute inset-x-0 top-0 z-10' : 'h-full'}
-              style={layer ? { height: layer.height } : undefined}
+              className="h-full"
             />
           </div>
         )}
+        <AssistantBar
+          disabled={disabled}
+          hasThread={hasThread}
+          thinking={pending !== null}
+          menuPlacement={open ? 'up' : 'down'}
+          onAsk={onAsk}
+        />
       </section>
     </div>
   )

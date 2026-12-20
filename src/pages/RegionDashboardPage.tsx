@@ -85,7 +85,9 @@ export default function RegionDashboardPage() {
 
   return (
     <main>
-      <PageContainer className={pageClass}>
+      {/* No scroll anchoring: when the conversation box appears above the bar on a scrolled page, the
+          browser would otherwise scroll by its height to hold the bar still, pushing the box off screen. */}
+      <PageContainer className={`${pageClass} [overflow-anchor:none]`}>
       {/* Only the mobile sheet covers the title and tabs; on desktop they stay usable. */}
       <div className="flex flex-col gap-6" inert={covering && !wide}>
         <RegionTitleBar

@@ -1,22 +1,28 @@
 import { Search } from 'lucide-react'
 import { EXAMPLE_QUERIES } from '@/lib/assistantReply'
+import { cn } from '@/lib/utils'
 
 // What each brief query does, so the user knows before clicking that one opens another region.
 const TAGS = ['Search', 'Opens the Middle East', 'Compare', 'Search']
 
 interface Props {
   id: string
+  /** Set by the panel from its expanded state: up when the bar is pinned at the bottom of the screen. */
+  placement: 'up' | 'down'
   onPick: (query: string) => void
 }
 
-export function TryAskingMenu({ id, onPick }: Props) {
+export function TryAskingMenu({ id, placement, onPick }: Props) {
   return (
     // Pressing the menu must not take focus from the input. iOS Safari does not focus a tapped button, so
     // the input would blur with no related target, the bar would close this menu, and the click would never land.
     <div
       id={id}
       onMouseDown={(e) => e.preventDefault()}
-      className="absolute inset-x-0 top-full z-20 mt-1 border border-primary bg-white"
+      className={cn(
+        'absolute inset-x-0 z-20 border border-primary bg-white',
+        placement === 'up' ? 'bottom-full mb-1' : 'top-full mt-1',
+      )}
     >
       <p className="px-5 pt-3 pb-2 text-[12px] text-muted">Try Asking</p>
       <ul aria-label="Try Asking">

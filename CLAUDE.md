@@ -115,8 +115,9 @@ Style rules:
 3. Region dashboard (listings), top to bottom: white header with the red logo and the black
    greeting bar; region title with Region and Country dropdowns (the UK country dropdown lists
    England and Scotland); asset class TABS with counts (All Assets, Industrial Logistics & Data
-   Centres, Retail, Offices, Hotels, Mixed Use, Other); the AI search bar with a small
-   "AI Assistant" caption saying it is simulated (see screen 5); left filter rail; results line
+   Centres, Retail, Offices, Hotels, Mixed Use, Other); the AI assistant (the conversation box once
+   a question is asked, then the search bar, then a small "AI Assistant" caption saying it is
+   simulated; see screen 5); left filter rail; results line
    with the opportunity count (for example "3 Opportunities in UK, Offices") and a Sort dropdown;
    3-column card grid (2 on tablet, 1 on mobile; filters become a sheet on mobile); "Showing 12
    of 48" with a Show More button that adds 12 each time. Keep it simple: no featured strip, map
@@ -144,8 +145,9 @@ Build order: 1 docs, 2 filter engine and data (netIncomeUSD), 3 dashboard shell 
 compare come after.
 
 Design reference: the Claude Design canvas "Knight Frank region landing", boards "Region
-Dashboard", "Assistant 1: Suggestions On Focus", "Chat 1: Compact Response Box" and "Chat 2:
-Expanded To Bottom Of Screen". The Option A, B, C and Assistant 2 and 3 boards are superseded.
+Dashboard", "Assistant Layout: Compact Desktop", "Expanded Desktop", "Try Asking Opens Upward",
+"Phone Compact" and "Phone Expanded". The Option A, B, C, Assistant 1, 2 and 3, and Chat 1 and 2
+boards are superseded.
 Use the brand tokens in this file, not the mockup's placeholder fonts. Placeholder text such as
 "[Investor Name]" becomes a demo investor name.
 
@@ -218,10 +220,11 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
   did understand, and offers 3 example queries. It must never fail silently or return a random
   result.
 - UI: a full-width AI search bar on the dashboard only (not the gateway), with a small
-  "AI Assistant" caption saying it is simulated.
+  "AI Assistant" caption below it saying it is simulated. Chat-app order: conversation, bar, caption.
   - Focusing the empty bar opens a "Try Asking" dropdown listing the four example queries below,
     each tagged with what it does, plus a note that the assistant is simulated and not a live
-    language model.
+    language model. Compact, it opens downward over the cards; expanded (bar pinned at the
+    bottom), it opens upward over the conversation. The direction follows the expanded state.
   - Submitting a search or compare filters the dashboard immediately through the URL (the same
     filter object the filter rail uses). Results always appear as cards on the dashboard, never
     inside the chat. A question (ranking, average, total, count or lookup) is answered in the
@@ -239,12 +242,17 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
     term), shown in years with the label "Average lease length remaining".
   - Messages are square bubbles: the user's in black on the right, replies on ivory on the left.
     Only the latest reply's chips and buttons can be used; older ones are a record.
-  - A response box sits under the bar. Compact: fixed height of 360px (measured so one exchange,
+  - A response box sits above the bar; it appears with the first question (a pending one counts)
+    and the bar moves down with it. Compact: fixed height of 360px (measured so one exchange,
     including the longest brief query, fits without scrolling), with a header
-    holding "Conversation", the question count, Start Again and an Expand button. The thread
+    holding "Conversation", the question count, Start Again and a bordered Expand button. The thread
     scrolls inside it, newest message at the bottom, auto-scrolling unless the user has scrolled
-    up. Expanded: the box covers the cards from the bar to the bottom of the screen; Collapse
-    and Esc close it. The page itself never grows.
+    up. Expanded: the assistant covers the cards from under the tabs (where the box starts) to the
+    bottom of the screen; the conversation fills it and the bar and caption are pinned at the
+    bottom. The header, greeting bar, title and tabs stay visible. Collapse and Esc close it. The
+    page itself never grows.
+    - The dashboard sets `overflow-anchor: none`, so when the box appears on a scrolled page the
+      browser does not scroll to hold the bar still and push the box off screen.
     - The Expand button has `aria-expanded` and reads Collapse when open. Collapsing (button,
       Esc or Show Results) returns focus to it. If the Try Asking dropdown is open, Esc closes
       only the dropdown.
@@ -252,10 +260,13 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
       content is `inert` but stays mounted, so the cards keep updating from the URL.
     - A reply that changed the cards shows a "Show Results" text button while expanded; it
       collapses the box.
-    - Expanded, below 1024px, the whole assistant (caption, bar and conversation) becomes a fixed
-      sheet under the header. Compact, it stays in the page. Tap targets are 44px in both.
-    - Compact, below 1024px: the box is 360px but never taller than 100dvh minus 8rem, so it stays
-      on screen. When a question starts, the page scrolls the assistant to the top of the screen,
+    - Expanded, below 1024px, the whole assistant (conversation, bar and caption) becomes a fixed
+      sheet under the header, with the bar and caption pinned at the bottom. Compact, it stays in
+      the page. Tap targets are 44px in both; below 1024px the Expand button is icon only (44px),
+      with its label kept for screen readers.
+    - Compact, below 1024px: the box is 360px but never taller than 100dvh minus 8rem, so the box
+      and the bar and caption under it stay on screen. When a question starts, the page scrolls the
+      assistant to the top of the screen,
       but only below 1024px, only when not expanded, only if it is not already within 24px of the
       top, and never when the reply lands. Instant scroll with reduced motion.
   - Each reply is one short sentence plus removable "understood" chips and follow-up suggestion

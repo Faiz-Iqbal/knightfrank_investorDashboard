@@ -1,39 +1,43 @@
 import { useLayoutEffect, useState, type RefObject } from 'react'
 
 /**
- * desktop: the conversation covers the cards, from its own slot down to the bottom of the window.
- * sheet: below 1024px the whole assistant becomes a fixed sheet under the header; `reserve` keeps
- * its old height in the page so nothing underneath moves.
+ * Where the expanded assistant goes. In both modes the whole assistant (conversation, bar, caption)
+ * leaves the page flow and `reserve` keeps its compact height in the page, so nothing underneath moves.
+ * desktop: absolute inside the panel, `top` px below its top, down to the bottom of the window.
+ * sheet: below 1024px, fixed under the header, `top` px from the top of the window, down to the bottom.
  */
-export type CoveringLayout = { mode: 'desktop'; height: number } | { mode: 'sheet'; top: number; reserve: number }
-
-interface Refs {
-  /** The assistant's outer box, in the page flow. */
-  panel: RefObject<HTMLDivElement | null>
-  /** The box the conversation sits in. */
-  slot: RefObject<HTMLDivElement | null>
-}
+export type CoveringLayout = { mode: 'desktop' | 'sheet'; top: number; height: number; reserve: number }
 
 /**
- * Measures where the expanded conversation goes, and locks page scroll while it is open. Locking
+ * Measures where the expanded assistant goes, and locks page scroll while it is open. Locking
  * keeps the layer exactly at the bottom of the window and leaves scrollY untouched, so collapsing
  * returns the page exactly as it was.
  */
-export function useCoveringLayer(open: boolean, wide: boolean, refs: Refs): CoveringLayout | null {
+export function useCoveringLayer(
+  open: boolean,
+  wide: boolean,
+  panel: RefObject<HTMLDivElement | null>,
+): CoveringLayout | null {
   const [layout, setLayout] = useState<CoveringLayout | null>(null)
-  const { panel, slot } = refs
 
   // A layout effect runs before the browser paints, so the layer never flashes in the wrong place.
   useLayoutEffect(() => {
     if (!open) return
     const measure = () => {
+      const el = panel.current
+      if (!el) return
+      // While open the panel's height is the reserve itself, so this stays the compact height.
+      const reserve = el.offsetHeight
       if (wide) {
-        // Rounded down, so a half-pixel top never pushes the layer past the bottom of the window.
-        const top = slot.current?.getBoundingClientRect().top ?? 0
-        setLayout({ mode: 'desktop', height: Math.max(0, Math.floor(window.innerHeight - top)) })
+        // Starts where the compact box starts, but never above the screen, so Collapse stays in view.
+        // Rounded down, so a half-pixel never pushes the bar past the bottom of the window.
+        const panelTop = el.getBoundingClientRect().top
+        const start = Math.max(0, panelTop)
+        setLayout({ mode: 'desktop', top: start - panelTop, height: Math.floor(window.innerHeight - start), reserve })
       } else {
         const headerBottom = document.getElementById('site-header')?.getBoundingClientRect().bottom ?? 0
-        setLayout({ mode: 'sheet', top: Math.max(0, Math.round(headerBottom)), reserve: panel.current?.offsetHeight ?? 0 })
+        const top = Math.max(0, Math.round(headerBottom))
+        setLayout({ mode: 'sheet', top, height: window.innerHeight - top, reserve })
       }
     }
     measure()
@@ -49,7 +53,7 @@ export function useCoveringLayer(open: boolean, wide: boolean, refs: Refs): Cove
       html.style.overflow = previous
       setLayout(null)
     }
-  }, [open, wide, panel, slot])
+  }, [open, wide, panel])
 
   // On the render that closes it, the old layout is still in state: never return it.
   return open ? layout : null

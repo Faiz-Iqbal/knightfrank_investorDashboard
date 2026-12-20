@@ -344,3 +344,21 @@ Entry format:
   - **not verified:** real Safari. Headless Chrome cannot move its toolbars, and `dvh` does not follow the on-screen keyboard, so with the keyboard open the visible area is smaller than `dvh`. A reply typed with the keyboard's Go key keeps the keyboard up. Not changed here.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Chat layout for the assistant
+- Goal: the new boards "Assistant Layout: Compact Desktop", "Expanded Desktop", "Try Asking Opens Upward", "Phone Compact" and "Phone Expanded". Chat-app order: conversation box, then the bar, then the caption.
+- Built:
+  - **Order.** `AssistantPanel` renders the conversation first and the bar under it; the "AI Assistant" caption moved below the form in `AssistantBar`. Before the first question there is no box, only the bar and caption. The box and bar keep their place in the JSX in both states, so React keeps them mounted (typed text, focus, thread scroll and the Expand button survive).
+  - **Expanded.** `useCoveringLayer` now places the whole assistant, not just the conversation: on desktop it is absolute from where the box starts (under the tabs, never above the screen) to the bottom of the window, so the bar and caption sit at the bottom; below 1024px it is the fixed sheet under the header as before. In both, the wrapper keeps its compact height in the page, so nothing underneath moves. Scroll lock, inert cards, Esc, Collapse, focus return and Show Results (expanded only, by decision) are unchanged.
+  - **Try Asking direction** follows the expanded state: down over the cards when compact, up over the conversation when the bar is pinned at the bottom. Not measured, so it is predictable.
+  - **Expand button** is the bordered secondary button from the boards; below 1024px icon only in a 44px square, with the label kept for screen readers. The header padding was cut so the header is no taller than before and the 360px box still fits the longest brief example (5px to spare, was 2px).
+  - **Scroll anchoring off** (`overflow-anchor: none` on the dashboard). Without it, asking on a scrolled page made Chrome scroll by the box's height to hold the bar still, pushing the new box above the screen.
+  - **Phone scroll rule kept.** The first question pushes the bar below the screen on a phone, so the scroll-to-top rule is still needed; it now brings the box to the top with the bar and caption under it. Phone follow-up placeholder shortened to "Ask a follow-up".
+  - CLAUDE.md updated: dashboard order, design boards, the UI rules for the new order, pinned bar, dropdown direction, icon-only Expand and anchoring.
+- Checks:
+  - tests, lint and build pass; layout only, so no new unit tests;
+  - headless Chrome, 79 of 79 at 1440x900, 1024x768, 390x844 and 390x664: no box before a question; caption under the bar; box appears at once with Thinking and the URL changes only after 2s; box 360px with the bar 12px under it; no scroll on desktop, including from scrollY 200 (no anchoring jump); compact menu opens down and Esc closes only it; expanded layer starts where the box started and ends at the bottom of the window, bar and caption pinned, scroll locked, cards inert and tabs not, menu opens up inside the layer, first Esc closes only the menu, a search while expanded updates the cards, Esc and Show Results collapse and refocus Expand; on phones the first question brings the box to the top with bar and caption on screen, no scroll on the second question or when the reply lands, Expand is 44x44 and named, the sheet runs to the bottom with the bar last and the menu opening up; no console errors;
+  - measured at 1440x900: tabs end at 293, box 317 to 677, bar 689 to 745, caption ends 777. At 1024x768 the same, so the whole stack is on screen;
+  - **not verified:** real iPhone Safari. The phone sheet does not yet follow the on-screen keyboard (next commit).
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]
