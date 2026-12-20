@@ -10,12 +10,17 @@ const PAGE_SIZE = 12
 interface Props {
   properties: Property[]
   clearHref: string
+  /** The region and query string these results belong to. When it changes, Show More starts again at 12. */
+  resultsKey: string
 }
 
-// The page gives this component a `key` built from the region and query string, so the visible
-// count starts again at 12 whenever either changes.
-export function PropertyResults({ properties, clearHref }: Props) {
-  const [visible, setVisible] = useState(PAGE_SIZE)
+export function PropertyResults({ properties, clearHref, resultsKey }: Props) {
+  // The Show More count is stored with the results it belongs to. Under a different region or query
+  // it no longer applies, so the count is back to one page. This is worked out while rendering,
+  // so the component (and the cards in it) stays mounted: a card still in the results is not redrawn
+  // from scratch and does not play its entrance again.
+  const [more, setMore] = useState({ key: resultsKey, visible: PAGE_SIZE })
+  const visible = more.key === resultsKey ? more.visible : PAGE_SIZE
 
   if (properties.length === 0) {
     return (
@@ -31,13 +36,13 @@ export function PropertyResults({ properties, clearHref }: Props) {
   const shown = Math.min(visible, properties.length)
   return (
     <div className="flex flex-col gap-8">
-      <PropertyGrid properties={properties.slice(0, shown)} />
+      <PropertyGrid properties={properties.slice(0, shown)} batchSize={PAGE_SIZE} />
       <div className="flex flex-col items-center gap-4 pb-4">
         <p className="text-sm text-muted">
           Showing {shown} of {properties.length}
         </p>
         {shown < properties.length && (
-          <Button variant="secondary" onClick={() => setVisible(shown + PAGE_SIZE)}>
+          <Button variant="secondary" onClick={() => setMore({ key: resultsKey, visible: shown + PAGE_SIZE })}>
             Show More
           </Button>
         )}

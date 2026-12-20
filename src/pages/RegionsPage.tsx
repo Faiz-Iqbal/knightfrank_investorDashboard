@@ -35,7 +35,8 @@ export default function RegionsPage() {
         {status === 'loading' && (
           <div className={gridClass} role="status" aria-label="Loading regions">
             {REGIONS.map((r) => (
-              <div key={r.slug} className="h-[300px] animate-pulse bg-surface fit:h-auto" />
+              // Static, like every skeleton: no looping animation anywhere but the assistant glow.
+              <div key={r.slug} className="h-[300px] bg-surface fit:h-auto" />
             ))}
           </div>
         )}

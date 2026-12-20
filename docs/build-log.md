@@ -421,3 +421,47 @@ Entry format:
   - **not verified:** real iPhone hover behaviour and VoiceOver reading of the tabs.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Polish pass 2 of 4: card hover, image fade and card entrance
+- Goal: cards respond to hover and keyboard focus, photos fade in over ivory instead of popping in, and cards rise in with a short stagger.
+- Decisions along the way:
+  - The plan's "arrival only" stagger (no replay on tab, filter or Back) was dropped by the client after two lint warnings showed it needed a memory of earlier renders. Cards now rise in **every time they mount**. Nothing remembers earlier renders.
+  - First found by the checks: the results were keyed by the whole query string, so every filter change remounted (and replayed) every card. Now nothing remounts.
+  - Second found by the checks: sorting moves existing card elements, and a browser restarts a CSS animation when its element moves. Each card now plays its entrance once and then drops the animation class.
+- Built:
+  - **`FadeInImage`** (new): starts transparent and fades in on load (`--motion-slow`); its parent shows ivory meanwhile. A cached image is caught in a ref callback before the first paint, and a broken image is shown rather than left invisible. It also carries the zoom transition, so cards only set the zoomed value.
+  - **Card:**
+    - hover and keyboard focus (`has-focus-visible`, so a tap does not count) darken the border and zoom the photo to `--motion-zoom` (1.03) inside an `overflow-hidden` frame;
+    - the name's underline fades in on hover;
+    - entrance `animate-rise-in` (opacity plus a 6px rise, 250ms), delayed by `--i × --motion-stagger`;
+    - `onAnimationEnd` drops the class only when `event.target === event.currentTarget`, so an animation inside the card cannot end it early.
+  - **`staggerIndex(index, cap)`** in `src/lib/motion.ts` (`index % 12`), with 3 tests: each Show More batch counts from 0, so the 12 new cards start at once instead of waiting behind the ones on screen.
+  - **`PropertyResults`:** no longer keyed by the query. The Show More count is stored together with the region and query it belongs to, and read during render (back to 12 when they differ). The component and its cards stay mounted, keyed by property id.
+  - **Gateway skeleton:** no longer pulses (the only loop left is the assistant glow, plus the thinking dots, which are frozen).
+  - **CLAUDE.md:** the card entrance rule.
+- Checks:
+  - tests (382: 3 new, 12 for the dropped rule removed), lint (0 warnings) and build pass;
+  - headless Chrome at 4x CPU, 45 of 45:
+    - first load: 12 cards rise in at 0, 40 … 440ms, animating only opacity and transform; afterwards no transform, opacity 1 and no `will-change`, and the class is off every card;
+    - Show More: the first 12 cards are the same nodes and do not replay (12 of 12); the 12 new cards stagger from 0;
+    - Offices tab: 8 of 8 kept cards do not replay, and 4 new cards animate; Show More resets to 12;
+    - min-yield filter: 10 of 10 kept cards do not replay;
+    - sort: 4 of 4 kept cards do not replay, and the new ones animate;
+    - region change and in-app Back animate;
+    - Back from a property page is restored from the back-forward cache exactly as it was left (no replay; the browser's behaviour);
+    - hover gives a black border and 1.03 zoom inside the frame, and the name underline shows; keyboard focus does the same; touch does neither;
+    - photos end at opacity 1 over ivory; cached photos show 5ms after the cards appear (they are lazy, so even cached ones wait for layout);
+    - reduced motion: every card is shown at once, nothing runs, the 0ms entrance still ends so the class comes off, and there is no zoom;
+    - no horizontal overflow at 1440, 1024, 768, 390 and 360; no console errors;
+  - once-only entrance, 12 of 12:
+    - a bubbling `animationend` sent from a card's photo during its entrance leaves the entrance running;
+    - with photos held back 2s, the entrance still ends on time and the photos fade in later without the card animating again;
+    - five sorts in a row replay nothing (4 of 4, 0 kept, 6 of 6, 7 of 7, 5 of 5);
+    - a tab frozen during the entrance drops the class as soon as it is visible again, then sorts without replay (4 of 4);
+  - commit 1 checks 64 of 64; assistant 9 of 9 (positions and the 2000ms pause unchanged);
+  - **layout shift (CLS):** 0.00 for Show More, tab, filter and sort. First load measures 0.001, the same as the build before this slice (0.0014 / 0.0005 / 0.0005 over 3 runs). It comes from the tab list and header shifting as content loads, before any card animates. Pre-existing, left for later;
+  - **long animation frames at 4x CPU:** 1 to 3 per first load (52 to 77ms), none during Show More;
+  - **known limit:** if a card's own `animationend` never reaches React, the class stays and that card would replay if a later sort moved it (simulated: 3 of 4). A hidden or frozen tab does not cause this, because the events arrive when the tab is visible again. Harmless: one extra 250ms rise;
+  - **not verified:** real iPhone, and how the 40ms stagger feels (the last of 12 cards finishes at 690ms; to tune it, change `--motion-stagger` in `tokens.css`).
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

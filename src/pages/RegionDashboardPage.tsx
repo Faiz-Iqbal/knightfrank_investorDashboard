@@ -165,10 +165,12 @@ export default function RegionDashboardPage() {
                 }
               />
               <ChipRow chips={chips} onRemove={(key) => setFilters(removeChip(filters, key))} />
+              {/* No key: the results stay mounted across filter changes, so cards still in the results
+                  keep their place and do not animate again. resultsKey resets Show More instead. */}
               <PropertyResults
-                key={`${slug}?${searchParams.toString()}`}
                 properties={results}
                 clearHref={`/region/${slug}`}
+                resultsKey={`${slug}?${searchParams.toString()}`}
               />
             </>
           )}

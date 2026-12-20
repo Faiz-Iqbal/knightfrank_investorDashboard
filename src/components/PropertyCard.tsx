@@ -1,7 +1,10 @@
+import { useState, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router'
+import { FadeInImage } from '@/components/FadeInImage'
 import { ImagePlaceholder } from '@/components/ImagePlaceholder'
 import { formatMoney, formatSize, formatYield } from '@/lib/format'
 import { propertyHref } from '@/lib/propertyDetail'
+import { cn } from '@/lib/utils'
 import type { Property } from '@/types/property'
 
 const NOT_STATED = 'Not stated'
@@ -34,17 +37,51 @@ function Metric({ label, value, note }: { label: string; value: string; note?: s
   )
 }
 
-export function PropertyCard({ property: p }: { property: Property }) {
+interface Props {
+  property: Property
+  /** Step in the entrance stagger: the card waits this many --motion-stagger steps before rising in. */
+  entryIndex: number
+}
+
+export function PropertyCard({ property: p, entryIndex }: Props) {
   const image = p.images[0]
   const { pathname, search } = useLocation()
   // Opens in a new tab, which has no router state, so the dashboard address travels in the URL.
   const href = propertyHref(p.id, pathname + search)
+  // The entrance plays once, when the card mounts. Afterwards the animation class comes off: a browser
+  // restarts a CSS animation whenever its element is moved, and sorting moves cards that stay in the list.
+  const [entered, setEntered] = useState(false)
   return (
-    <article className="flex flex-col border border-border bg-white transition-colors hover:border-black">
-      {/* A second way to click, not a second link to announce: the name link below is the real one. */}
-      <Link to={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+    // Hover (devices that can hover) and keyboard focus inside the card both darken the border and
+    // zoom the photo slightly; has-focus-visible ignores a tap, so touch never zooms.
+    <article
+      className={cn(
+        'group flex flex-col border border-border bg-white transition-colors hover:border-black has-focus-visible:border-black',
+        !entered && 'animate-rise-in stagger',
+      )}
+      style={entered ? undefined : ({ '--i': entryIndex } as CSSProperties)}
+      // Only the card's own entrance: an animation inside the card bubbles up here too and must not end it early.
+      onAnimationEnd={(e) => {
+        if (e.target === e.currentTarget) setEntered(true)
+      }}
+    >
+      {/* A second way to click, not a second link to announce: the name link below is the real one.
+          overflow-hidden keeps the zoom inside the frame; ivory shows while the photo loads. */}
+      <Link
+        to={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="block overflow-hidden bg-surface"
+      >
         {image ? (
-          <img src={image.src} alt={image.alt} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+          <FadeInImage
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            className="aspect-[16/10] w-full object-cover group-hover:scale-(--motion-zoom) group-has-focus-visible:scale-(--motion-zoom)"
+          />
         ) : (
           <ImagePlaceholder label="Image Not Available" className="aspect-[16/10] w-full" />
         )}
@@ -52,7 +89,12 @@ export function PropertyCard({ property: p }: { property: Property }) {
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-bold leading-snug">
-            <Link to={href} target="_blank" rel="noopener noreferrer" className="hover:underline hover:underline-offset-4">
+            <Link
+              to={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current"
+            >
               {p.name}
               <span className="sr-only"> (opens in a new tab)</span>
             </Link>

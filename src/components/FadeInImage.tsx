@@ -1,0 +1,37 @@
+import { useCallback, useState, type ComponentProps } from 'react'
+import { cn } from '@/lib/utils'
+
+// An image that fades in once loaded. Give its parent the ivory surface, so the space shows calm
+// ivory while it loads. The space itself must already be reserved (aspect ratio or absolute position),
+// so nothing moves when it arrives. Also carries the hover zoom transition (scale), so cards and
+// tiles only add the zoomed value.
+export function FadeInImage({ className, onLoad, onError, ...props }: ComponentProps<'img'>) {
+  const [shown, setShown] = useState(false)
+
+  // A cached image can finish before React attaches onLoad, so check once it is in the page.
+  // This runs before the first paint, so a cached image never flashes or fades.
+  const checkLoaded = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete) setShown(true)
+  }, [])
+
+  return (
+    <img
+      ref={checkLoaded}
+      {...props}
+      onLoad={(e) => {
+        setShown(true)
+        onLoad?.(e)
+      }}
+      // A broken image is shown too (the browser's own placeholder), never left invisible.
+      onError={(e) => {
+        setShown(true)
+        onError?.(e)
+      }}
+      className={cn(
+        'transition-[opacity,scale] duration-(--motion-slow) ease-standard',
+        shown ? 'opacity-100' : 'opacity-0',
+        className,
+      )}
+    />
+  )
+}

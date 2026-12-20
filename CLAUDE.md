@@ -99,6 +99,11 @@ Style rules:
   (Tailwind's `hover:` applies only on devices that can hover); pressed is one step darker. Things
   animate in; closing is instant. Under reduced motion the tokens become zero, so all motion is
   instant. The assistant glow is the only loop.
+- Property cards rise in with a stagger (`--motion-stagger`, counted from 0 within each page of 12)
+  whenever they mount: first load, region, tab, filter, sort, assistant search, Show More and Back.
+  A card that stays in the results stays mounted (keyed by property id) and never replays; its
+  animation class comes off when its own entrance ends, because moving an element (sorting) would
+  restart a CSS animation.
 - Icons: lucide-react only, stroke 1.5 set once by `LucideProvider` in `main.tsx`. Sizes: 16px
   inline, 20px lead icons (header, assistant sparkle, region arrow), 32px emblem.
 
