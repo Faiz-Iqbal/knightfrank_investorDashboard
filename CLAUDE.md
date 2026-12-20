@@ -11,6 +11,24 @@ sample data. The footer and the property detail page must label each record by i
 This is a prototype, not a production system. Prioritise intelligently, do not
 over-engineer, and cut scope before quality.
 
+## Current status (checked against the code, 2026-12-20)
+
+Built:
+- Login and `/login/verify` (simulated authenticator code), protected routes, persisted session.
+- Region gateway with 8 photo tiles, counts and yield ranges computed from the data.
+- Region dashboard: Region and Country dropdowns, asset class tabs with counts, filter rail and
+  mobile sheet, removable chips, Sort, Show More, URL-driven state.
+- Property cards (open the detail page in a new tab).
+- Property detail with the sticky action panel and three simulated modals (memorandum, NDA, contact).
+- Rule-based assistant: query parser, answer engine, 2000ms thinking pause, understood chips,
+  zero-result recovery, compare table, compact and expanded chat layout, keyboard-following phone sheet.
+- Polish pass: motion tokens, control states, icon audit, card, tile, menu, sheet and modal motion.
+
+Not built: favourites (the header item is a disabled placeholder), compare as a page, recently
+viewed, recommended for you, map view, follow-up suggestion chips in assistant replies, admin
+back-office. Data: only the UK has real records and photos (48); the other 30 are fictional with
+no property photos (placeholder shown), 3 to 8 per region.
+
 ## Stack
 - React + Vite + TypeScript (strict mode)
 - Tailwind CSS + shadcn/ui, lucide-react for icons
@@ -93,23 +111,32 @@ Style rules:
 - Photography does the visual work. Cards lead with metrics, not marketing text.
 - One primary button per view. Everything else is secondary or text-only.
 - One exception to the no-shadow rule: a faint red glow on the AI Assistant bar only (tokens in tokens.css). Nowhere else.
-- Motion: calm and short. Durations, easings, slide distance, stagger step and zoom live once in
-  tokens.css (`--motion-*`) and reach components through the Tailwind theme; never a raw duration
-  or easing in a component. Animate only opacity, transform and colours. Hover is purely additive
-  (Tailwind's `hover:` applies only on devices that can hover); pressed is one step darker. Things
-  animate in; closing is instant. Menus slide in from the side they open towards, the filter sheet
-  from the right, and modals rise in over a fading backdrop; when one modal hands over to another the
-  backdrop stays as it is. Under reduced motion the tokens become zero, so all motion is
-  instant. The assistant glow is the only loop.
-- Property cards rise in with a stagger (`--motion-stagger`, counted from 0 within each page of 12)
+- Icons: lucide-react only, stroke 1.5 set once by `LucideProvider` in `main.tsx`; never a per-icon
+  `strokeWidth`. Sizes: 16px inline, 20px lead icons (header, assistant sparkle, region arrow),
+  32px page emblem.
+- Tap targets: 44px minimum on phones and tablets (below 1024px), including the Sort select and
+  the Filters button.
+
+### Motion and states
+
+- Calm and short. Durations, easings, slide distance, stagger step and zoom live once in
+  `tokens.css` as `--motion-*` variables, mapped into the Tailwind theme. Components never hold a
+  raw duration or easing. Reduced motion sets them to 0 in that one place, so all motion is instant.
+- Animate only opacity, transform and colour, never layout.
+- Things animate in; closing is instant. Menus slide in from the side they open towards, the filter
+  sheet from the right, modals rise in over a fading backdrop (when one modal hands over to another
+  the backdrop stays as it is). The assistant glow is the only loop.
+- Cards rise in with a stagger (`--motion-stagger`, counted from 0 within each page of 12)
   whenever they mount: first load, region, tab, filter, sort, assistant search, Show More and Back.
-  A card that stays in the results stays mounted (keyed by property id) and never replays; its
-  animation class comes off when its own entrance ends, because moving an element (sorting) would
-  restart a CSS animation. Region tiles use the same once-only entrance on every visit. The property
-  page reveals in four stagger steps (title, hero and figures, action panel, lower sections); never
-  animate the sticky panel's wrapper or anything above it, because a transform there breaks sticky.
-- Icons: lucide-react only, stroke 1.5 set once by `LucideProvider` in `main.tsx`. Sizes: 16px
-  inline, 20px lead icons (header, assistant sparkle, region arrow), 32px emblem.
+  A card that stays in the results stays mounted (keyed by property id) and never replays. The
+  entrance plays once per element and the element drops its own animation class on its own
+  `animationend` (guarded by `event.target === event.currentTarget`), because moving an element
+  (sorting) restarts a CSS animation. Region tiles do the same on every visit. The property page
+  reveals in four stagger steps (title, hero and figures, action panel, lower sections).
+- Never animate or transform the sticky wrapper or anything above it (a transform there breaks
+  sticky); animate the panel inside it.
+- Hover is additive only (Tailwind's `hover:` applies only on devices that can hover; touch has no
+  hover). Pressed is one step darker, by colour only.
 
 ## Copy and formatting rules (from the brand guide)
 - Headings and labels use Title Case, never UPPERCASE (no `text-transform: uppercase`).
@@ -327,6 +354,20 @@ I am new to React and must be able to explain every part of this code in a live 
   model used, approximate time. This feeds the submission (hours, tools, where AI was used).
 - If something fails twice, stop and explain the root cause rather than trying a third patch.
 - If a requirement is ambiguous, ask one short question instead of guessing.
+
+### Working rules for Claude Code
+
+- Create and edit files only with Edit/Write, including scratch scripts. No shell heredocs, `cat`,
+  `sed`, `awk`, `python` or `node -e` that write files.
+- No installs.
+- Stage files by name only (never `git add -A` or `git add .`). Plain `git commit -m`, commit
+  locally, never push, never amend.
+- Do not search outside the project folder and the session scratchpad (no `find /`).
+- If a check fails twice, stop and explain the root cause.
+- Lint must be clean, with no suppression comments. One component per file, no `any`.
+- Add a `docs/build-log.md` entry with time "[fill in]" after each slice.
+- Finish each slice with a plain-language explanation and "one thing I should be ready to explain
+  in the live Q&A", and say which model, effort and mode to use next.
 
 ## Deployment (Netlify, static site)
 - The app deploys as a static Vite site on Netlify from the repo root. Build command

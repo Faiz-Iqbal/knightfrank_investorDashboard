@@ -537,3 +537,8 @@ Entry format:
   - **not verified:** real iPhone Safari (the tile press colour on touch, the fades on a real device) and how the 4-step reveal feels to a person.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Docs: tidy CLAUDE.md after the polish pass
+- Built: documentation only, no code, tests, data or styles changed. The motion rules from the four polish commits are now one headed block ("Motion and states"); Icons and Tap targets are their own short bullets; a "Current status" section lists what is built and not built (checked against the code); a "Working rules for Claude Code" subsection sits under "How to work with me". Stale items were listed in the report, not fixed.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
