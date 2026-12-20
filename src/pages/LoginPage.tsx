@@ -1,6 +1,7 @@
 import { Loader2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
+import { FormError } from '@/components/FormError'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -79,10 +80,13 @@ export default function LoginPage() {
           />
         </div>
 
-        {/* Always in the page so screen readers announce text when it appears */}
-        <div id="login-feedback" role="status" aria-live="polite" className="text-sm">
-          {error && <p className="border border-border bg-surface px-3 py-2 text-ink">{error}</p>}
-          {notice && <p className="text-muted">{notice}</p>}
+        {/* Both regions are always in the page, so screen readers announce text when it appears:
+            the error as an alert, the password-reset notice politely. */}
+        <div>
+          <FormError id="login-feedback" message={error} />
+          <div role="status" aria-live="polite" className="text-sm">
+            {notice && <p className="text-muted">{notice}</p>}
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-4">

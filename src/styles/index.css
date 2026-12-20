@@ -24,6 +24,8 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-surface: var(--surface);
+  --color-error-surface: var(--error-surface);
+  --color-error-ink: var(--error-ink);
 
   /* shadcn semantic names, pointed at brand tokens */
   --color-background: var(--white);

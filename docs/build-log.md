@@ -257,3 +257,25 @@ Entry format:
 - Noted, not changed: at 390 x 844 the compact conversation box already reaches below the fold, so on a phone the bubble and the reply start partly off screen until the user scrolls or expands. This was already the case before this tweak.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-20: Tweak 2: tinted error banners on login
+- What was built: the wrong-credentials and wrong-code messages on `/login` and `/login/verify` now share one `FormError` component.
+  - **Look.** A very pale red tint, dark red text, a lucide `AlertCircle` icon (decorative, `aria-hidden`), a thin 1px `--kf-red` border, square corners and no shadow. Before, they were ivory with ink text.
+  - **Tokens.** `--error-surface: #fcf0f3` and `--error-ink: #9b0025` in `tokens.css`, mapped in the Tailwind theme as `error-surface` and `error-ink`. No colours are hard-coded.
+  - **Contrast (WCAG 2.x):**
+    - dark red text on the tint: 7.81:1 (AA needs 4.5:1, and it also passes AAA);
+    - the red border on the tint: 4.88:1 (non-text elements need 3:1).
+  - **Announcement.** The error now lives in an always-present `role="alert"` region. Before, it sat in a polite `role="status"` region. The inputs' `aria-describedby` still points at it. On `/login` the Forgot Password notice keeps its own polite status region.
+  - **CLAUDE.md:** one narrow exception, for form error messages only (tint, dark red text, thin red border, icon). The "no bright error colours" line points to it. No other colour rule changed.
+- Checks:
+  - tests, lint and build pass; this is pure presentation with no new logic, so no new unit tests;
+  - headless Chrome passed 21 of 21 checks:
+    - both pages: the alert region is present before an error;
+    - the banner appears on a wrong password and on a wrong code;
+    - computed tint, text colour, 1px red border, 0 radius, no shadow;
+    - the icon is decorative and dark red;
+    - `aria-describedby` still points at the alert, and the reset notice stays polite;
+    - no horizontal scroll at 390;
+    - no console errors.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

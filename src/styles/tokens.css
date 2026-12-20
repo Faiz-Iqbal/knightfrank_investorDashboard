@@ -19,6 +19,11 @@
   --border-strong: #cfc8bd; /* input and select borders */
   --surface: #f5f2ed; /* ivory panels */
 
+  /* Form errors only (login and verify banners), not for any other surface or state.
+     Text on tint 7.81:1; the --kf-red border on tint 4.88:1. */
+  --error-surface: #fcf0f3; /* very pale tint of Knight Frank red */
+  --error-ink: #9b0025; /* dark red text and icon */
+
   /* Fonts: swap the real Suisse Int'l and Romain Headline in here only. */
   --font-sans: 'Inter Variable', Arial, Helvetica, sans-serif;
   --font-serif: 'Playfair Display', 'Times New Roman', Times, serif;

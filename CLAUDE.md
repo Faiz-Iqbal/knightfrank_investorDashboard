@@ -56,7 +56,10 @@ How colour is used:
   - advisor / staff names (always red)
   - rare emphasis such as a "Confidential" tag
 - Never put red text on black (poor contrast). Red text on white is fine.
-- No gradients. No bright success or error colours; use muted tones.
+- One narrow exception, form error messages only (the login and verify banners): a very pale red
+  tint (`--error-surface`) with dark red text (`--error-ink`), a thin red border and an alert icon.
+  Not for any other surface, button or state.
+- No gradients. No bright success or error colours; use muted tones (form errors: see the exception above).
 
 Typography:
 - Official fonts: Suisse Int'l (sans, primary for digital) and Romain Headline (serif, for

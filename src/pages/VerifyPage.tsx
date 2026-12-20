@@ -3,6 +3,7 @@ import { useState, type ClipboardEvent, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { CodeInput } from '@/components/CodeInput'
+import { FormError } from '@/components/FormError'
 import { Label } from '@/components/ui/label'
 import { DEMO_INVESTOR } from '@/data/demo-investor'
 import { digitsOnly } from '@/lib/demoAuth'
@@ -71,10 +72,8 @@ export default function VerifyPage() {
           />
         </div>
 
-        {/* Always in the page so screen readers announce text when it appears */}
-        <div id="verify-feedback" role="status" aria-live="polite" className="text-sm">
-          {error && <p className="border border-border bg-surface px-3 py-2 text-ink">{error}</p>}
-        </div>
+        {/* Always in the page, so screen readers announce the error as an alert when it appears */}
+        <FormError id="verify-feedback" message={error} />
 
         <div className="flex items-center justify-between gap-4">
           <Button type="submit" disabled={loading}>
