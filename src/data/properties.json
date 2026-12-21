@@ -1560,6 +1560,890 @@
     "sourceNotes": []
   },
   {
+    "id": "as-005",
+    "name": "Yodo Riverside Shopping Centre",
+    "region": "Asia",
+    "country": "Japan",
+    "area": null,
+    "city": "Osaka",
+    "coordinates": {
+      "lat": 34.6937,
+      "lng": 135.5023
+    },
+    "assetClass": "Retail",
+    "subType": "Shopping Centre",
+    "sizeSqm": 22000,
+    "sizeNote": null,
+    "netIncome": 820000000,
+    "netIncomeUSD": 5494000,
+    "incomeBasis": null,
+    "yieldPct": 4.1,
+    "askingPrice": 20000000000,
+    "currency": "JPY",
+    "askingPriceUSD": 134000000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 97,
+    "waultYears": 5.2,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A multi-level shopping centre in central Osaka let to fashion, food and services tenants.",
+    "highlights": [
+      "Direct access to a major rail interchange",
+      "Long-standing tenant base with staggered expiries"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-retail-complex-01.jpg",
+        "alt": "Shopping centre exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Hiroshi Aoki",
+      "title": "Partner, Capital Markets",
+      "phone": "+81 3 5555 0142",
+      "email": "hiroshi.aoki@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "as-006",
+    "name": "Garden City Commons",
+    "region": "Asia",
+    "country": "India",
+    "area": null,
+    "city": "Bengaluru",
+    "coordinates": {
+      "lat": 12.9716,
+      "lng": 77.5946
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Office and Retail",
+    "sizeSqm": 38000,
+    "sizeNote": null,
+    "netIncome": 560000000,
+    "netIncomeUSD": 6720000,
+    "incomeBasis": null,
+    "yieldPct": 8,
+    "askingPrice": 7000000000,
+    "currency": "INR",
+    "askingPriceUSD": 84000000,
+    "priceType": "asking",
+    "tenure": "Leasehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": 62,
+    "occupancyPct": 91,
+    "waultYears": 6.1,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A leasehold office and retail complex in an established technology corridor of Bengaluru.",
+    "highlights": [
+      "Office floors let to technology occupiers",
+      "Ground-floor retail serving the surrounding workforce"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-mixed-use-01.jpg",
+        "alt": "Mixed-use building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Mei Lin Tan",
+      "title": "Partner, Capital Markets",
+      "phone": "+65 6555 0141",
+      "email": "mei.lin.tan@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "as-007",
+    "name": "Doi Valley Senior Living",
+    "region": "Asia",
+    "country": "Thailand",
+    "area": null,
+    "city": "Chiang Mai",
+    "coordinates": {
+      "lat": 18.7883,
+      "lng": 98.9853
+    },
+    "assetClass": "Other",
+    "subType": "Senior Living",
+    "sizeSqm": 9500,
+    "sizeNote": null,
+    "netIncome": 64000000,
+    "netIncomeUSD": 1792000,
+    "incomeBasis": null,
+    "yieldPct": 7.5,
+    "askingPrice": 853000000,
+    "currency": "THB",
+    "askingPriceUSD": 23884000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 88,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A purpose-built senior living community on the edge of Chiang Mai with on-site care facilities.",
+    "highlights": [
+      "Operated under a long-term management agreement",
+      "Landscaped grounds with communal amenities"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-residential-01.jpg",
+        "alt": "Residential building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Hiroshi Aoki",
+      "title": "Partner, Capital Markets",
+      "phone": "+81 3 5555 0142",
+      "email": "hiroshi.aoki@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "au-004",
+    "name": "Swan Reach Business Hotel",
+    "region": "Australia",
+    "country": "Australia",
+    "area": null,
+    "city": "Perth",
+    "coordinates": {
+      "lat": -31.9505,
+      "lng": 115.8605
+    },
+    "assetClass": "Hotels",
+    "subType": "Business Hotel",
+    "sizeSqm": 14200,
+    "sizeNote": null,
+    "netIncome": 11900000,
+    "netIncomeUSD": 7735000,
+    "incomeBasis": null,
+    "yieldPct": 6.8,
+    "askingPrice": 175000000,
+    "currency": "AUD",
+    "askingPriceUSD": 113750000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 78,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A 280-room business hotel in the Perth central business district with conference facilities.",
+    "highlights": [
+      "Corporate and conference demand from the resources sector",
+      "Recently refurbished guest rooms"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-hotel-05.jpg",
+        "alt": "Hotel building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Olivia Hart",
+      "title": "Partner, Capital Markets",
+      "phone": "+61 2 5550 0187",
+      "email": "olivia.hart@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "au-005",
+    "name": "Parkland Square Mixed Use Centre",
+    "region": "Australia",
+    "country": "Australia",
+    "area": null,
+    "city": "Adelaide",
+    "coordinates": {
+      "lat": -34.9285,
+      "lng": 138.6007
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Office and Retail",
+    "sizeSqm": 24000,
+    "sizeNote": null,
+    "netIncome": 14700000,
+    "netIncomeUSD": 9555000,
+    "incomeBasis": null,
+    "yieldPct": 6.3,
+    "askingPrice": 233000000,
+    "currency": "AUD",
+    "askingPriceUSD": 151450000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 94,
+    "waultYears": 5.6,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A city-centre block combining office floors with a ground-level retail arcade.",
+    "highlights": [
+      "Diversified tenant mix across office and retail",
+      "Adjacent to public parkland and tram services"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-mixed-use-02.jpg",
+        "alt": "Mixed-use building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Daniel Pryce",
+      "title": "Partner, Capital Markets",
+      "phone": "+61 3 5550 0143",
+      "email": "daniel.pryce@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "au-006",
+    "name": "Lakeshore Student Residences",
+    "region": "Australia",
+    "country": "Australia",
+    "area": null,
+    "city": "Canberra",
+    "coordinates": {
+      "lat": -35.2809,
+      "lng": 149.13
+    },
+    "assetClass": "Other",
+    "subType": "Student Housing",
+    "sizeSqm": 11800,
+    "sizeNote": null,
+    "netIncome": 9100000,
+    "netIncomeUSD": 5915000,
+    "incomeBasis": null,
+    "yieldPct": 5.6,
+    "askingPrice": 163000000,
+    "currency": "AUD",
+    "askingPriceUSD": 105950000,
+    "priceType": "asking",
+    "tenure": "Leasehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": 78,
+    "occupancyPct": 96,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A leasehold purpose-built student residence close to a major university campus.",
+    "highlights": [
+      "Walking distance to the main campus",
+      "Studio and cluster-flat accommodation"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-residential-01.jpg",
+        "alt": "Residential building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Olivia Hart",
+      "title": "Partner, Capital Markets",
+      "phone": "+61 2 5550 0187",
+      "email": "olivia.hart@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "af-004",
+    "name": "Oakhurst Bay Hotel",
+    "region": "Africa",
+    "country": "South Africa",
+    "area": null,
+    "city": "Cape Town",
+    "coordinates": {
+      "lat": -33.9249,
+      "lng": 18.4241
+    },
+    "assetClass": "Hotels",
+    "subType": "Resort Hotel",
+    "sizeSqm": 16500,
+    "sizeNote": null,
+    "netIncome": 58000000,
+    "netIncomeUSD": 3132000,
+    "incomeBasis": null,
+    "yieldPct": 8.6,
+    "askingPrice": 674000000,
+    "currency": "ZAR",
+    "askingPriceUSD": 36396000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 72,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A 220-room coastal hotel on the Cape Town seaboard serving leisure and conference guests.",
+    "highlights": [
+      "Strong international leisure demand in the summer season",
+      "Sea-facing rooms and conference space"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-hotel-03.jpg",
+        "alt": "Hotel building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Thabo Mokoena",
+      "title": "Partner, Capital Markets",
+      "phone": "+27 11 555 0119",
+      "email": "thabo.mokoena@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "af-005",
+    "name": "Coral Bay Mixed-Use Centre",
+    "region": "Africa",
+    "country": "Kenya",
+    "area": null,
+    "city": "Mombasa",
+    "coordinates": {
+      "lat": -4.0435,
+      "lng": 39.6682
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Retail and Residential",
+    "sizeSqm": 17000,
+    "sizeNote": null,
+    "netIncome": 300000000,
+    "netIncomeUSD": 2310000,
+    "incomeBasis": null,
+    "yieldPct": 9.5,
+    "askingPrice": 3160000000,
+    "currency": "KES",
+    "askingPriceUSD": 24332000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 89,
+    "waultYears": 4.3,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A coastal mixed-use scheme combining a neighbourhood shopping centre with residential apartments.",
+    "highlights": [
+      "Supermarket anchor with local and regional tenants",
+      "Apartments let on short-term leases"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-mixed-use-01.jpg",
+        "alt": "Mixed-use building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Amina Diallo",
+      "title": "Partner, Capital Markets",
+      "phone": "+212 522 555 011",
+      "email": "amina.diallo@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "af-006",
+    "name": "Orchard Court Serviced Apartments",
+    "region": "Africa",
+    "country": "Morocco",
+    "area": null,
+    "city": "Marrakech",
+    "coordinates": {
+      "lat": 31.6295,
+      "lng": -7.9811
+    },
+    "assetClass": "Other",
+    "subType": "Serviced Apartments",
+    "sizeSqm": 7800,
+    "sizeNote": null,
+    "netIncome": 15000000,
+    "netIncomeUSD": 1500000,
+    "incomeBasis": null,
+    "yieldPct": 7.9,
+    "askingPrice": 190000000,
+    "currency": "MAD",
+    "askingPriceUSD": 19000000,
+    "priceType": "asking",
+    "tenure": "Leasehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": 45,
+    "occupancyPct": 74,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A leasehold serviced apartment complex around a central courtyard, serving tourists and extended-stay guests.",
+    "highlights": [
+      "Operated by an independent management company",
+      "Pool and communal gardens"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-residential-01.jpg",
+        "alt": "Residential building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Thabo Mokoena",
+      "title": "Partner, Capital Markets",
+      "phone": "+27 11 555 0119",
+      "email": "thabo.mokoena@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "me-005",
+    "name": "Creek Walk Shopping Centre",
+    "region": "Middle East",
+    "country": "United Arab Emirates",
+    "area": null,
+    "city": "Sharjah",
+    "coordinates": {
+      "lat": 25.3463,
+      "lng": 55.4209
+    },
+    "assetClass": "Retail",
+    "subType": "Shopping Centre",
+    "sizeSqm": 26000,
+    "sizeNote": null,
+    "netIncome": 23500000,
+    "netIncomeUSD": 6399050,
+    "incomeBasis": null,
+    "yieldPct": 7.6,
+    "askingPrice": 309000000,
+    "currency": "AED",
+    "askingPriceUSD": 84140700,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 93,
+    "waultYears": 3.8,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A family-oriented shopping centre in Sharjah anchored by a hypermarket and a multiplex cinema.",
+    "highlights": [
+      "Hypermarket and entertainment anchors",
+      "Catchment of dense residential districts"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-retail-mall-01.jpg",
+        "alt": "Shopping centre exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Layla Haddad",
+      "title": "Partner, Capital Markets",
+      "phone": "+971 2 555 0147",
+      "email": "layla.haddad@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "me-006",
+    "name": "Seafront Court Mixed Use",
+    "region": "Middle East",
+    "country": "Saudi Arabia",
+    "area": null,
+    "city": "Jeddah",
+    "coordinates": {
+      "lat": 21.4858,
+      "lng": 39.1925
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Office and Retail",
+    "sizeSqm": 31000,
+    "sizeNote": null,
+    "netIncome": 20000000,
+    "netIncomeUSD": 5332000,
+    "incomeBasis": null,
+    "yieldPct": 7.2,
+    "askingPrice": 278000000,
+    "currency": "SAR",
+    "askingPriceUSD": 74114800,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 90,
+    "waultYears": 4.6,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A seafront office and retail development in Jeddah with a podium of shops and upper-floor offices.",
+    "highlights": [
+      "Office floors let to professional services firms",
+      "Podium retail with covered parking"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-mixed-use-02.jpg",
+        "alt": "Mixed-use building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Omar Al Farsi",
+      "title": "Partner, Capital Markets",
+      "phone": "+971 4 555 0123",
+      "email": "omar.al.farsi@example.com"
+    },
+    "confidential": true,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "me-007",
+    "name": "Gulf Bay Medical Centre",
+    "region": "Middle East",
+    "country": "Saudi Arabia",
+    "area": null,
+    "city": "Dammam",
+    "coordinates": {
+      "lat": 26.4207,
+      "lng": 50.0888
+    },
+    "assetClass": "Other",
+    "subType": "Medical Centre",
+    "sizeSqm": 12500,
+    "sizeNote": null,
+    "netIncome": 11000000,
+    "netIncomeUSD": 2932600,
+    "incomeBasis": null,
+    "yieldPct": 8.1,
+    "askingPrice": 136000000,
+    "currency": "SAR",
+    "askingPriceUSD": 36257600,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 98,
+    "waultYears": 8.9,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A multi-storey outpatient medical centre in Dammam let to a healthcare operator on a long lease.",
+    "highlights": [
+      "Single healthcare operator on a long lease",
+      "Purpose-built clinical floors with imaging suites"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-office-building-01.jpg",
+        "alt": "Office building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Layla Haddad",
+      "title": "Partner, Capital Markets",
+      "phone": "+971 2 555 0147",
+      "email": "layla.haddad@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "me-008",
+    "name": "Dubai Creek Residential",
+    "region": "Middle East",
+    "country": "United Arab Emirates",
+    "area": null,
+    "city": "Dubai",
+    "coordinates": {
+      "lat": 25.265,
+      "lng": 55.322
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Residential and Commercial",
+    "sizeSqm": 24000,
+    "sizeNote": null,
+    "netIncome": 15500000,
+    "netIncomeUSD": 4220650,
+    "incomeBasis": null,
+    "yieldPct": 6.6,
+    "askingPrice": 235000000,
+    "currency": "AED",
+    "askingPriceUSD": 63990500,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 92,
+    "waultYears": 1.5,
+    "tenants": null,
+    "vacant": false,
+    "summary": "Eighteen-storey mixed-use building in Deira with apartments, shops and offices, completed in 2004.",
+    "highlights": [
+      "Mainly large apartments on annual leases",
+      "Close to the Al Rigga and Baniyas Road corridor"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/dubai-creek-residential.jpg",
+        "alt": "Mixed-use building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Omar Al Farsi",
+      "title": "Partner, Capital Markets",
+      "phone": "+971 4 555 0123",
+      "email": "omar.al.farsi@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "rw-004",
+    "name": "Fraser Point Shopping Centre",
+    "region": "Rest of the World",
+    "country": "Canada",
+    "area": null,
+    "city": "Vancouver",
+    "coordinates": {
+      "lat": 49.2827,
+      "lng": -123.1207
+    },
+    "assetClass": "Retail",
+    "subType": "Neighbourhood Shopping Centre",
+    "sizeSqm": 18500,
+    "sizeNote": null,
+    "netIncome": 8300000,
+    "netIncomeUSD": 6059000,
+    "incomeBasis": null,
+    "yieldPct": 5.6,
+    "askingPrice": 148000000,
+    "currency": "CAD",
+    "askingPriceUSD": 108040000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 95,
+    "waultYears": 5.9,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A grocery-anchored neighbourhood shopping centre in the Vancouver metropolitan area.",
+    "highlights": [
+      "Grocery anchor with a long remaining lease term",
+      "Established residential catchment"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-retail-megastore-02.jpg",
+        "alt": "Retail building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Rafael Duarte",
+      "title": "Partner, Capital Markets",
+      "phone": "+55 11 5550 0152",
+      "email": "rafael.duarte@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "rw-005",
+    "name": "Bayside Plaza Mixed Use",
+    "region": "Rest of the World",
+    "country": "Brazil",
+    "area": null,
+    "city": "Rio de Janeiro",
+    "coordinates": {
+      "lat": -22.9068,
+      "lng": -43.1729
+    },
+    "assetClass": "Mixed Use",
+    "subType": "Office and Retail",
+    "sizeSqm": 28000,
+    "sizeNote": null,
+    "netIncome": 36000000,
+    "netIncomeUSD": 6480000,
+    "incomeBasis": null,
+    "yieldPct": 8.8,
+    "askingPrice": 409000000,
+    "currency": "BRL",
+    "askingPriceUSD": 73620000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 90,
+    "waultYears": 4.7,
+    "tenants": null,
+    "vacant": false,
+    "summary": "An office and retail complex in a central Rio de Janeiro district, close to metro services.",
+    "highlights": [
+      "Mix of corporate office and street-level retail tenants",
+      "Short walk from a metro station"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-mixed-use-01.jpg",
+        "alt": "Mixed-use building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Sophie Tremblay",
+      "title": "Partner, Capital Markets",
+      "phone": "+1 416 555 0168",
+      "email": "sophie.tremblay@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "rw-006",
+    "name": "Sierra Verde Self Storage",
+    "region": "Rest of the World",
+    "country": "Mexico",
+    "area": null,
+    "city": "Monterrey",
+    "coordinates": {
+      "lat": 25.6866,
+      "lng": -100.3161
+    },
+    "assetClass": "Other",
+    "subType": "Self Storage",
+    "sizeSqm": 14000,
+    "sizeNote": null,
+    "netIncome": 25000000,
+    "netIncomeUSD": 1375000,
+    "incomeBasis": null,
+    "yieldPct": 8.3,
+    "askingPrice": 301000000,
+    "currency": "MXN",
+    "askingPriceUSD": 16555000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 82,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A modern self-storage facility on a main arterial road in the Monterrey metropolitan area.",
+    "highlights": [
+      "Climate-controlled and standard units",
+      "Ample scope to increase occupancy"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-industrial-01.jpg",
+        "alt": "Industrial building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Rafael Duarte",
+      "title": "Partner, Capital Markets",
+      "phone": "+55 11 5550 0152",
+      "email": "rafael.duarte@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
+    "id": "us-006",
+    "name": "Foothill Meadow Senior Living",
+    "region": "USA",
+    "country": "United States",
+    "area": null,
+    "city": "Denver",
+    "coordinates": {
+      "lat": 39.7392,
+      "lng": -104.9903
+    },
+    "assetClass": "Other",
+    "subType": "Senior Living",
+    "sizeSqm": 11000,
+    "sizeNote": null,
+    "netIncome": 4400000,
+    "netIncomeUSD": 4400000,
+    "incomeBasis": null,
+    "yieldPct": 6.6,
+    "askingPrice": 66700000,
+    "currency": "USD",
+    "askingPriceUSD": 66700000,
+    "priceType": "asking",
+    "tenure": "Freehold",
+    "tenureNote": null,
+    "leaseYearsRemaining": null,
+    "occupancyPct": 90,
+    "waultYears": null,
+    "tenants": null,
+    "vacant": false,
+    "summary": "A senior living community on the western side of Denver offering independent and assisted living.",
+    "highlights": [
+      "Independent and assisted living units",
+      "Operated by a regional care provider"
+    ],
+    "images": [
+      {
+        "src": "/images/properties/stock-residential-01.jpg",
+        "alt": "Residential building exterior"
+      }
+    ],
+    "advisor": {
+      "name": "Marcus Ellery",
+      "title": "Partner, Capital Markets",
+      "phone": "+1 212 555 0136",
+      "email": "marcus.ellery@example.com"
+    },
+    "confidential": false,
+    "isSampleData": true,
+    "source": null,
+    "sourceNotes": []
+  },
+  {
     "id": "uk-001",
     "name": "7 Old Park Lane",
     "region": "UK",

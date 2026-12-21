@@ -59,7 +59,7 @@ describe('average and total questions', () => {
 
   it('uses USD when the records are in different currencies', () => {
     expect(ask('What is the average asking price?').text).toBe(
-      'The average asking price of opportunities across all regions is $76.02m, across 77 of 78 with a stated asking price.',
+      'The average asking price of opportunities across all regions is $75.21m, across 94 of 95 with a stated asking price.',
     )
   })
 

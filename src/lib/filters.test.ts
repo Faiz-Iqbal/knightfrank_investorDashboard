@@ -101,8 +101,12 @@ describe('each filter on its own', () => {
 describe('city, income-producing and limit', () => {
   it('filters by city, ignoring case', () => {
     const middleEast = getRegionProperties(all, 'middle-east')
-    expect(names(applyFilters(middleEast, f({ city: 'dubai' })))).toEqual(['Palm Crescent Beach Hotel', 'Downtown Grand Hotel'])
-    expect(applyFilters(middleEast, f({ city: 'Dubai' }))).toHaveLength(2)
+    expect(names(applyFilters(middleEast, f({ city: 'dubai' })))).toEqual([
+      'Dubai Creek Residential',
+      'Palm Crescent Beach Hotel',
+      'Downtown Grand Hotel',
+    ])
+    expect(applyFilters(middleEast, f({ city: 'Dubai' }))).toHaveLength(3)
   })
 
   it('keeps only records with a stated income above zero when income-producing', () => {

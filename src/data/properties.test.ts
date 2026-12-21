@@ -16,15 +16,34 @@ const photos = Object.keys(import.meta.glob('/public/images/properties/*.jpg')).
 )
 
 describe('whole dataset', () => {
-  it('has 78 properties with unique ids', () => {
-    expect(properties).toHaveLength(78)
-    expect(new Set(properties.map((p) => p.id)).size).toBe(78)
+  it('has 95 properties with unique ids', () => {
+    expect(properties).toHaveLength(95)
+    expect(new Set(properties.map((p) => p.id)).size).toBe(95)
   })
 
   it('has the agreed number of properties per region', () => {
-    const expected = { Asia: 4, Australia: 3, Europe: 8, UK: 48, USA: 5, Africa: 3, 'Middle East': 4, 'Rest of the World': 3 }
+    const expected = { Asia: 7, Australia: 6, Europe: 8, UK: 48, USA: 6, Africa: 6, 'Middle East': 8, 'Rest of the World': 6 }
     for (const { name } of REGIONS) {
       expect(properties.filter((p) => p.region === name)).toHaveLength(expected[name])
+    }
+  })
+
+  // Every count is above zero, so no region has an empty asset-class tab.
+  it('has the agreed number of each asset class in every region', () => {
+    // In ASSET_CLASSES order: Industrial, Retail, Offices, Hotels, Mixed Use, Other.
+    const expected = {
+      Asia: [2, 1, 1, 1, 1, 1],
+      Australia: [1, 1, 1, 1, 1, 1],
+      Europe: [3, 1, 1, 1, 1, 1],
+      UK: [4, 11, 12, 7, 3, 11],
+      USA: [1, 1, 1, 1, 1, 1],
+      Africa: [1, 1, 1, 1, 1, 1],
+      'Middle East': [1, 1, 1, 2, 2, 1],
+      'Rest of the World': [1, 1, 1, 1, 1, 1],
+    }
+    for (const { name } of REGIONS) {
+      const counts = ASSET_CLASSES.map((c) => properties.filter((p) => p.region === name && p.assetClass === c).length)
+      expect(counts, name).toEqual(expected[name])
     }
   })
 
@@ -91,22 +110,24 @@ describe('fictional records (every region except the UK)', () => {
     }
   })
 
-  it('each have one stock photo that exists in public/images/properties', () => {
+  // Records may share a photo, so only presence and existence are checked, not uniqueness.
+  it('each have one photo that exists in public/images/properties', () => {
     for (const p of fictional) {
       expect(p.images, p.name).toHaveLength(1)
       const [image] = p.images
-      expect(image.src, p.name).toMatch(/^\/images\/properties\/stock-[a-z0-9-]+\.jpg$/)
+      expect(image.src, p.name).toMatch(/^\/images\/properties\/[a-z0-9-]+\.jpg$/)
       expect(photos, p.name).toContain(image.src)
       expect(image.alt, p.name).toBeTruthy()
     }
   })
 
-  it('never share a photo', () => {
-    const sources = fictional.map((p) => p.images[0].src)
-    expect(new Set(sources).size).toBe(fictional.length)
-  })
-
   it('use a photo that fits the asset class', () => {
+    // Records with no fitting stock photo, each pinned to the file agreed for it.
+    const exceptions: Record<string, string> = {
+      'Dubai Creek Residential': 'dubai-creek-residential.jpg',
+      'Gulf Bay Medical Centre': 'stock-office-building-01.jpg',
+      'Sierra Verde Self Storage': 'stock-industrial-01.jpg',
+    }
     const prefixes: Record<string, string[]> = {
       [IND]: ['logistics', 'distribution', 'industrial', 'data-centre', 'server'],
       Offices: ['office', 'commercial'],
@@ -116,6 +137,10 @@ describe('fictional records (every region except the UK)', () => {
       Other: ['residential'],
     }
     for (const p of fictional) {
+      if (p.name in exceptions) {
+        expect(p.images[0].src, p.name).toBe(`/images/properties/${exceptions[p.name]}`)
+        continue
+      }
       const file = p.images[0].src.replace('/images/properties/stock-', '')
       expect(
         prefixes[p.assetClass].some((prefix) => file.startsWith(prefix)),

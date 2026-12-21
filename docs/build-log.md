@@ -609,3 +609,10 @@ Entry format:
 - Contrast (no disabled state on either control): Remove text 5.42:1 on white, 4.85:1 on ivory, pressed ink on stone 12.88:1; its red border 5.42, 4.85 and 4.01:1. Red text on stone would be 4.01:1, hence the ink. Saved heart 5.42:1 on white, 4.85 on ivory, 4.01 on stone. The heart button's own stone border is 1.66:1 on white (unchanged; the icon identifies the control).
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-21: Every region has every asset class (17 sample records)
+- Built: 17 fictional records appended to the generator's `rows` (95 records in all, 47 fictional), so no region has an empty asset-class tab. Existing ids and content are unchanged. 16 reuse existing stock photos, chosen by file name and record name without viewing them; Dubai Creek Residential has its own photo, resized from a copy with sips (1600x913, 275 KB). Stock photos may now be shared between records, though not within one region. `docs/image-credits.md` is not updated yet.
+- Tests changed: totals and per-region counts (78 to 95); a new per-region by per-class count table; "no shared photo" replaced by "one photo that exists"; three named exceptions to the photo-fits-class rule; the Dubai city filter now finds three; the average asking price across all regions is $75.21m, 94 of 95 (was $76.02m, 77 of 78).
+- Checks: 433 tests, lint (0 warnings) and build pass; all 78 earlier records are identical by id. Headless Chrome on the production build at 1440 and 390: six non-empty tabs in all 8 regions, no broken photos, all 17 new property pages load their photo, CLS 0.000 on every dashboard at 4x CPU, the four example queries reply as before, no console errors. On the gateway only Asia's yield range moved (4.2 to 7.9% became 4.1 to 8.0%).
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
