@@ -616,3 +616,9 @@ Entry format:
 - Checks: 433 tests, lint (0 warnings) and build pass; all 78 earlier records are identical by id. Headless Chrome on the production build at 1440 and 390: six non-empty tabs in all 8 regions, no broken photos, all 17 new property pages load their photo, CLS 0.000 on every dashboard at 4x CPU, the four example queries reply as before, no console errors. On the gateway only Asia's yield range moved (4.2 to 7.9% became 4.1 to 8.0%).
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-21: Readme placeholders and feature status
+- Built: `readme.md` now has the live URL and the demo login (checked against `src/data/demo-investor.ts`). The feature table says what is built and what is not, headings are in Title Case, and two lines no longer mention a Compare page, recently viewed or compare state. The three "[to complete]" lines are left for the author.
+- Checks: documentation only; no code changed.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
