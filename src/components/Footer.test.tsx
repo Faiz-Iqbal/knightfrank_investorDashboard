@@ -7,7 +7,7 @@ describe('Footer', () => {
     const html = renderToStaticMarkup(<Footer />)
     expect(html).toContain('All other properties are fictional sample data.')
     expect(html).toContain(
-      'All prices are shown in US dollars at fixed indicative exchange rates; each property page also shows the local currency.',
+      'Asking prices and net income are shown in US dollars at fixed indicative exchange rates; each property page also shows the local currency.',
     )
   })
 })
