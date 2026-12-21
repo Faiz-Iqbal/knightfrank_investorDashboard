@@ -15,6 +15,9 @@ const PAGE_SIZE = 12
 const SKELETON_MAX = 6
 // 44px below 1024px for touch, like the other text buttons.
 const textButtonClass = 'min-h-11 self-start lg:min-h-0'
+// Remove: red text and a thin red border (an allowed use of red). Red on the stone pressed colour is
+// only 4.0:1, so pressed turns the text ink. h-auto keeps the card the same height.
+const removeClass = `${textButtonClass} h-auto px-3 border-kf-red text-kf-red active:text-ink`
 
 export default function FavouritesPage() {
   usePageTitle('Favourites | Knight Frank Global Investment Portal')
@@ -99,7 +102,7 @@ export default function FavouritesPage() {
             properties={saved}
             batchSize={PAGE_SIZE}
             cardFooter={(p: Property) => (
-              <Button variant="text" className={textButtonClass} onClick={() => removeOne(p.id)}>
+              <Button variant="secondary" className={removeClass} onClick={() => removeOne(p.id)}>
                 Remove<span className="sr-only"> {p.name} From Favourites</span>
               </Button>
             )}

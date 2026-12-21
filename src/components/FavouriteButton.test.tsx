@@ -11,12 +11,12 @@ describe('FavouriteButton', () => {
   it('is a toggle button that is not pressed, with an outline heart, when not saved', () => {
     expect(off).toMatch(/^<button type="button" aria-pressed="false"/)
     expect(off).toContain('fill-transparent')
-    expect(off).not.toContain('fill-current')
+    expect(off).not.toContain('fill-kf-red')
   })
 
   it('is pressed, with a filled heart, when saved', () => {
     expect(on).toMatch(/^<button type="button" aria-pressed="true"/)
-    expect(on).toContain('fill-current')
+    expect(on).toContain('fill-kf-red')
     expect(on).not.toContain('fill-transparent')
   })
 
@@ -35,13 +35,17 @@ describe('FavouriteButton', () => {
     expect(svg).toContain('aria-hidden="true"')
   })
 
-  it('changes only the fill, with the shared colour transition', () => {
+  it('changes only the icon colour, with the shared colour transition', () => {
     const svg = (html: string) => html.match(/<svg[^>]*>/)?.[0] ?? ''
     expect(svg(off)).toContain('transition-colors')
-    expect(svg(off).replace('fill-transparent', '')).toBe(svg(on).replace('fill-current', ''))
+    expect(svg(off).replace('fill-transparent', '')).toBe(svg(on).replace('fill-kf-red text-kf-red', ''))
   })
 
-  it('uses black only, never the brand red', () => {
-    expect(off + on).not.toContain('kf-red')
+  it('is red only on the saved heart: fill and stroke, never the button itself', () => {
+    const button = (html: string) => html.match(/<button[^>]*>/)?.[0] ?? ''
+    expect(off).not.toContain('kf-red')
+    expect(on).toContain('text-kf-red')
+    expect(button(on)).not.toContain('kf-red')
+    expect(button(on).replace('aria-pressed="true"', 'aria-pressed="false"')).toBe(button(off))
   })
 })

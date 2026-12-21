@@ -37,8 +37,9 @@ look like items and do nothing); only Log Out works.
 
 Favourites: saved property ids live in localStorage (key `favourites`, version 1, newest first);
 there is no server and no account, so they belong to the browser and Log Out keeps them. The
-heart is black (outline, filled when saved), never red; its name is fixed ("Save To Favourites")
-and `aria-pressed` carries the state. Saved ids no longer in the data are skipped and pruned.
+heart is a black outline, filled red (fill and stroke) when saved; its name is fixed ("Save To
+Favourites") and `aria-pressed` carries the state. Saved ids no longer in the data are skipped and
+pruned.
 
 Images: region tile photos are WebP in `public/images/regions`; UK property photos are `.jpg` in
 `public/images/properties`; the 30 fictional records use stock photos named `stock-*.jpg` (1600px
@@ -96,6 +97,9 @@ How colour is used:
   - rare emphasis such as a "Confidential" tag
   - the Log Out item in the account menu (red text on white or ivory, never on black). Its pressed
     state turns the text ink, because red on the stone pressed background is only 4.0:1
+  - the saved state of the favourites heart and the Remove button on the Favourites page (red text
+    and a thin red border on white or ivory, never on black). Remove's pressed state turns the text
+    ink, for the same contrast reason as Log Out
   - the sparkle icon on the AI Assistant bar and the animated sparkle in the assistant's Thinking
     bubble (on ivory, never on black)
 - Never put red text on black (poor contrast). Red text on white is fine.
@@ -209,15 +213,15 @@ Style rules:
    - Hearts live on the property page only, never on the cards.
 4. Property detail: hero image, key metrics strip, summary, highlights, advisor (name in red),
    sticky action panel (Download Investment Memorandum, Request Access / Sign NDA, Speak to
-   Knight Frank) with simple mock modals. The favourite heart (44px, black) sits beside the title.
-   Opened from Favourites, the back link reads "Back to Favourites" (`backLink` trusts only
-   `/region/...` paths and exactly `/favourites`).
+   Knight Frank) with simple mock modals. The favourite heart (44px; black outline, red when
+   saved) sits beside the title. Opened from Favourites, the back link reads "Back to Favourites"
+   (`backLink` trusts only `/region/...` paths and exactly `/favourites`).
 5. AI assistant: a full-width AI search bar on the dashboard only, not on the gateway. There is
    no floating button and no slide-over panel. Details are in the "AI assistant" section below.
 6. Favourites (`/favourites`, protected): "Favourites" heading, "N Saved Opportunities across all
    regions" with a Clear All text button (no confirmation), the shared card grid with every saved
-   card (no Show More), newest first, and a Remove text button in each card's footer on this page
-   only (focus then moves to the heading). Loading, empty ("No Favourites Yet" with Browse Regions)
+   card (no Show More), newest first, and a Remove button (red text, thin red border) in each
+   card's footer on this page only (focus then moves to the heading). Loading, empty ("No Favourites Yet" with Browse Regions)
    and error states. The header Favourites link shows the count (0 included) and is the current
    page here.
 

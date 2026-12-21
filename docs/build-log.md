@@ -602,3 +602,10 @@ Entry format:
 - Not verified: a real iPhone, and how the fill change feels to a person.
 - Tools / model: Claude Code, Claude Opus 5.5
 - Approximate time: [fill in]
+
+## 2026-12-21: Red Remove button and red saved heart
+- Built: the Remove button on the Favourites page has red text and a 1px red border on white (ivory on hover; pressed turns the text ink on stone and keeps the red border), with 8 to 12px side padding and the same height as before. The saved heart is filled and stroked in `--kf-red`; the unsaved outline, the button's border, hover and pressed colours, the name and `aria-pressed` are unchanged. CLAUDE.md lists the two new uses of red.
+- Checks: 433 tests, lint (0 warnings) and build pass. Headless Chrome on the production build at 1440, 768 and 390, 70 of 70: computed colours at rest, hover, pressed and keyboard focus; header, card and page heights identical to the previous commit; no console errors.
+- Contrast (no disabled state on either control): Remove text 5.42:1 on white, 4.85:1 on ivory, pressed ink on stone 12.88:1; its red border 5.42, 4.85 and 4.01:1. Red text on stone would be 4.01:1, hence the ink. Saved heart 5.42:1 on white, 4.85 on ivory, 4.01 on stone. The heart button's own stone border is 1.66:1 on white (unchanged; the icon identifies the control).
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
