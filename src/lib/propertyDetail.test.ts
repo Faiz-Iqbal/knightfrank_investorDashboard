@@ -44,35 +44,47 @@ const property = (over: Partial<Property> = {}): Property => ({
 const byKey = (p: Property) => Object.fromEntries(keyMetrics(p).map((m) => [m.key, m]))
 
 describe('keyMetrics', () => {
-  it('formats every stated figure in local currency with the USD equivalent', () => {
+  it('leads with USD and shows the local figure under it', () => {
     const m = byKey(property())
     expect(m.yield).toMatchObject({ value: '14.0%', notes: [] })
-    expect(m.income).toMatchObject({ value: '£421k', notes: ['Passing rent'] })
-    expect(m.price).toMatchObject({ label: 'Asking Price', value: '£2.83m', notes: ['≈ $3.56m'] })
+    expect(m.income).toMatchObject({ value: 'USD 530k', notes: ['Passing rent', 'Local income: £421k'] })
+    expect(m.price).toMatchObject({ label: 'Asking Price', value: 'USD 3.56m', notes: ['Local price: £2.83m'] })
     expect(m.size).toMatchObject({ value: '2,765 sqm', notes: [] })
     expect(m.tenure).toMatchObject({ value: 'Freehold', notes: [] })
   })
 
   it('shows "Not stated" for every null figure, never zero', () => {
-    const m = byKey(property({ yieldPct: null, netIncome: null, askingPrice: null, askingPriceUSD: null, sizeSqm: null }))
+    const m = byKey(property({ yieldPct: null, netIncome: null, netIncomeUSD: null, askingPrice: null, askingPriceUSD: null, sizeSqm: null }))
     for (const key of ['yield', 'income', 'price', 'size']) {
       expect(m[key].value).toBe(NOT_STATED)
       expect(m[key].notes).toEqual([])
     }
   })
 
-  it('shows "On Application" with no USD note when no price is given', () => {
+  it('shows "On Application" with no local line when no price is given', () => {
     const m = byKey(property({ priceType: 'on-application', askingPrice: null, askingPriceUSD: null }))
     expect(m.price).toMatchObject({ value: 'On Application', notes: [] })
   })
 
   it('notes a guide price', () => {
-    expect(byKey(property({ priceType: 'guide' })).price.notes).toEqual(['Guide price', '≈ $3.56m'])
+    expect(byKey(property({ priceType: 'guide' })).price.notes).toEqual(['Guide price', 'Local price: £2.83m'])
   })
 
-  it('leaves out the USD equivalent for a USD price', () => {
-    const m = byKey(property({ currency: 'USD', askingPrice: 5_000_000, askingPriceUSD: 5_000_000 }))
-    expect(m.price).toMatchObject({ value: '$5m', notes: [] })
+  it('names the code in the local line for a currency with no symbol of its own', () => {
+    const m = byKey(property({ currency: 'AED', askingPrice: 445_000_000, askingPriceUSD: 121_173_500 }))
+    expect(m.price).toMatchObject({ value: 'USD 121.17m', notes: ['Local price: AED 445m'] })
+  })
+
+  it('adds no local line to a USD record', () => {
+    const m = byKey(property({ currency: 'USD', askingPrice: 5_000_000, askingPriceUSD: 5_000_000, netIncome: 400_000, netIncomeUSD: 400_000 }))
+    expect(m.price).toMatchObject({ value: 'USD 5m', notes: [] })
+    expect(m.income).toMatchObject({ value: 'USD 400k', notes: ['Passing rent'] })
+  })
+
+  it('shows "Not stated", not the local figure, if the USD figure is missing', () => {
+    const m = byKey(property({ askingPriceUSD: null, netIncomeUSD: null }))
+    expect(m.price).toMatchObject({ value: NOT_STATED, notes: [] })
+    expect(m.income).toMatchObject({ value: NOT_STATED, notes: [] })
   })
 
   it('uses the size note when there is no floor area, and as a note when there is one', () => {
@@ -86,7 +98,7 @@ describe('keyMetrics', () => {
   })
 
   it('drops the income basis when there is no income', () => {
-    expect(byKey(property({ netIncome: null })).income.notes).toEqual([])
+    expect(byKey(property({ netIncome: null, netIncomeUSD: null })).income.notes).toEqual([])
   })
 })
 

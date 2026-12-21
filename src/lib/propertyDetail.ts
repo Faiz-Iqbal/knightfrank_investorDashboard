@@ -2,7 +2,7 @@
 // never given in the brochure, so it shows "Not stated" and never zero.
 import { REGIONS } from '@/data/regions'
 import { NOT_STATED } from '@/lib/compareTable'
-import { formatMoney, formatSize, formatYears, formatYield } from '@/lib/format'
+import { formatMoney, formatSize, formatUSD, formatYears, formatYield } from '@/lib/format'
 import type { Property, Region } from '@/types/property'
 
 export type MetricKey = 'yield' | 'income' | 'price' | 'size' | 'tenure' | 'lease' | 'occupancy' | 'wault'
@@ -15,14 +15,25 @@ export interface MetricCell {
   notes: string[]
 }
 
+// The headline is USD; the figure as marketed sits under it. USD records need no second line.
+function localLine(p: Property, label: string, amount: number | null): string[] {
+  return p.currency === 'USD' || amount === null ? [] : [`${label}: ${formatMoney(amount, p.currency)}`]
+}
+
 function priceCell(p: Property): MetricCell {
   const cell: MetricCell = { key: 'price', label: 'Asking Price', value: NOT_STATED, notes: [] }
   if (p.priceType === 'on-application') return { ...cell, value: 'On Application' }
-  if (p.askingPrice === null) return cell
-  const notes: string[] = []
-  if (p.priceType === 'guide') notes.push('Guide price')
-  if (p.currency !== 'USD' && p.askingPriceUSD !== null) notes.push(`≈ ${formatMoney(p.askingPriceUSD, 'USD')}`)
-  return { ...cell, value: formatMoney(p.askingPrice, p.currency), notes }
+  if (p.askingPriceUSD === null) return cell
+  const guide = p.priceType === 'guide' ? ['Guide price'] : []
+  return { ...cell, value: formatUSD(p.askingPriceUSD), notes: [...guide, ...localLine(p, 'Local price', p.askingPrice)] }
+}
+
+function incomeCell(p: Property): MetricCell {
+  const cell: MetricCell = { key: 'income', label: 'Net Income', value: NOT_STATED, notes: [] }
+  if (p.netIncomeUSD === null) return cell
+  // The basis only explains a figure that exists.
+  const basis = p.incomeBasis ? [p.incomeBasis] : []
+  return { ...cell, value: formatUSD(p.netIncomeUSD), notes: [...basis, ...localLine(p, 'Local income', p.netIncome)] }
 }
 
 function sizeCell(p: Property): MetricCell {
@@ -35,13 +46,7 @@ function sizeCell(p: Property): MetricCell {
 export function keyMetrics(p: Property): MetricCell[] {
   return [
     { key: 'yield', label: 'Yield', value: p.yieldPct === null ? NOT_STATED : formatYield(p.yieldPct), notes: [] },
-    {
-      key: 'income',
-      label: 'Net Income',
-      value: p.netIncome === null ? NOT_STATED : formatMoney(p.netIncome, p.currency),
-      // The basis only explains a figure that exists.
-      notes: p.netIncome !== null && p.incomeBasis ? [p.incomeBasis] : [],
-    },
+    incomeCell(p),
     priceCell(p),
     sizeCell(p),
     { key: 'tenure', label: 'Tenure', value: p.tenure, notes: p.tenureNote ? [p.tenureNote] : [] },

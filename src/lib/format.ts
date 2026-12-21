@@ -20,7 +20,16 @@ function currencyPrefix(currency: string): string {
 
 /** Compact money: 114000000 EUR is "€114m", 2825000 GBP is "£2.83m", 500000000 AED is "AED 500m". */
 export function formatMoney(value: number, currency: string): string {
-  const prefix = currencyPrefix(currency)
+  return compact(value, currencyPrefix(currency))
+}
+
+/** For the converted figures: "USD 13.6m". A code, not "$", which investors read as several dollars. */
+export function formatUSD(value: number): string {
+  return compact(value, 'USD ')
+}
+
+// The one place the rounding lives, so local and USD figures can never round differently.
+function compact(value: number, prefix: string): string {
   const sign = value < 0 ? '-' : ''
   const abs = Math.abs(value)
   // Round on integers (two decimals) so 2.825 becomes 2.83, not 2.82 as floating point would give.

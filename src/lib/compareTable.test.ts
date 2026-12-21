@@ -9,11 +9,10 @@ const row = (over: Partial<AnswerRow> = {}): AnswerRow => ({
   city: 'London',
   country: 'England',
   yieldPct: 14,
-  netIncome: 421000,
+  netIncomeUSD: 530000,
   incomeBasis: 'Passing rent',
-  askingPrice: 2825000,
+  askingPriceUSD: 3560000,
   priceType: 'asking',
-  currency: 'GBP',
   sizeSqm: 2765,
   tenure: 'Freehold',
   waultYears: 2.5,
@@ -25,27 +24,27 @@ describe('compareCell', () => {
   it('formats every stated figure', () => {
     const r = row()
     expect(compareCell(r, 'yield')).toEqual({ value: '14.0%' })
-    expect(compareCell(r, 'income')).toEqual({ value: '£421k', note: 'Passing rent' })
-    expect(compareCell(r, 'price')).toEqual({ value: '£2.83m' })
+    expect(compareCell(r, 'income')).toEqual({ value: 'USD 530k', note: 'Passing rent' })
+    expect(compareCell(r, 'price')).toEqual({ value: 'USD 3.56m' })
     expect(compareCell(r, 'size')).toEqual({ value: '2,765 sqm' })
     expect(compareCell(r, 'tenure')).toEqual({ value: 'Freehold' })
     expect(compareCell(r, 'lease')).toEqual({ value: '2.5 years' })
   })
 
   it('shows "Not stated" for every null figure, never zero', () => {
-    const r = row({ yieldPct: null, netIncome: null, askingPrice: null, sizeSqm: null, waultYears: null })
+    const r = row({ yieldPct: null, netIncomeUSD: null, askingPriceUSD: null, sizeSqm: null, waultYears: null })
     for (const m of ['yield', 'income', 'price', 'size', 'lease'] as const) {
       expect(compareCell(r, m)).toEqual({ value: NOT_STATED })
     }
   })
 
   it('drops the income basis when there is no income to describe', () => {
-    expect(compareCell(row({ netIncome: null }), 'income').note).toBeUndefined()
+    expect(compareCell(row({ netIncomeUSD: null }), 'income').note).toBeUndefined()
   })
 
   it('labels a guide price and shows On Application when no price is given', () => {
-    expect(compareCell(row({ priceType: 'guide' }), 'price')).toEqual({ value: '£2.83m', note: 'Guide price' })
-    expect(compareCell(row({ priceType: 'on-application', askingPrice: null }), 'price')).toEqual({ value: 'On Application' })
+    expect(compareCell(row({ priceType: 'guide' }), 'price')).toEqual({ value: 'USD 3.56m', note: 'Guide price' })
+    expect(compareCell(row({ priceType: 'on-application', askingPriceUSD: null }), 'price')).toEqual({ value: 'On Application' })
   })
 
   it('a zero lease stays zero, because zero is a stated figure', () => {

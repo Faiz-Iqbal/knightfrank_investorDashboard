@@ -262,11 +262,16 @@ describe it in the tech note.
 - Advisors are fictional on every record, including real UK listings, and must be labelled so.
 - Asset classes: Industrial, Logistics & Data Centres; Retail; Offices; Hotels; Mixed Use; Other.
   "All" is a UI filter, not a data value. Only one asset class can be filtered at a time.
-- Display prices and income in local currency. Filter and sort price on `askingPriceUSD` and net
-  income on `netIncomeUSD` so cross-currency comparisons are consistent. `netIncomeUSD` is
-  generated in the data generator with the same exchange rates as `askingPriceUSD`, and is null
-  when `netIncome` is null. Format with `Intl.NumberFormat`.
-- Yield is net initial yield in percent, e.g. 6.6. Net income is annual, local currency.
+- Display prices and net income in USD with a "USD" prefix ("USD 13.6m", `formatUSD`): cards,
+  Favourites, the compare table and the assistant's answers. The property page leads with USD and
+  shows the local figure as a muted line under it ("Local price: AED 445m", "Local income: £421k";
+  nothing extra for USD records). Amounts a user types are echoed as typed. A null USD figure shows
+  "Not stated", never the local one.
+- Filter and sort price on `askingPriceUSD` and net income on `netIncomeUSD` so cross-currency
+  comparisons are consistent. `netIncomeUSD` is generated in the data generator with the same
+  exchange rates as `askingPriceUSD`, and is null when `netIncome` is null. Format with
+  `Intl.NumberFormat`.
+- Yield is net initial yield in percent, e.g. 6.6. Net income is annual, stored in local currency.
 - Confidential properties show the same figures as the cards with a Confidential tag; the access flow is a simulated NDA request that confirms 'Access requested' and does not hide anything.
 
 ## Navigation and state

@@ -640,3 +640,9 @@ Entry format:
 - Checks: documentation only; no code changed.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-21: Prices and net income in USD
+- Built: cards, Favourites, the compare table and the assistant's answers show price and net income in USD (`formatUSD`, sharing `formatMoney`'s rounding). The property page leads with USD, with "Local price" and "Local income" lines for non-USD records. One footer sentence says so, and the footer paragraph now wraps beside the tagline so the region gateway keeps its photo height. Parser, filters, URL and rail unchanged. CLAUDE.md updated.
+- Checks: 443 tests, lint (0 warnings) and build pass. Headless Chrome on the production build at 1440 and 390: all 95 cards and 95 property pages match the data, no figure wraps or spills, compare table and three assistant answers read USD, no console errors. The gateway fits one screen at 1440, 1280 and 1024.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

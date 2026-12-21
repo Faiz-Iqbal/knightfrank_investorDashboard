@@ -2,12 +2,12 @@
 // every figure is computed from real records and can be tested. Null means "not stated": it is
 // skipped, never counted as zero, and the sentence says how many records a figure covers.
 import { DEFAULT_FILTERS, applyFilters, getRegionProperties, type PropertyFilters, type SortKey } from '@/lib/filters'
-import { formatMoney, formatSize, formatYears as years, formatYield } from '@/lib/format'
+import { formatMoney, formatSize, formatUSD, formatYears as years, formatYield } from '@/lib/format'
 import type { Money } from '@/lib/quantities'
 import type { ParsedQuery, Question, QuestionField } from '@/lib/queryParser'
 import { regionLabel } from '@/lib/regionLabel'
 import { regionName } from '@/lib/vocabulary'
-import type { AssetClass, Currency, PriceType, Property, Tenure } from '@/types/property'
+import type { AssetClass, PriceType, Property, Tenure } from '@/types/property'
 
 export interface AnswerContext {
   /** The region on screen. */
@@ -23,11 +23,10 @@ export interface AnswerRow {
   city: string
   country: string
   yieldPct: number | null
-  netIncome: number | null
+  netIncomeUSD: number | null
   incomeBasis: string | null
-  askingPrice: number | null
+  askingPriceUSD: number | null
   priceType: PriceType
-  currency: Currency
   sizeSqm: number | null
   tenure: Tenure
   /** Weighted average unexpired lease term, the table's lease length. */
@@ -126,32 +125,29 @@ export function hasFilters(f: PropertyFilters): boolean {
   )
 }
 
-// The figures a question can ask about. Money ranks on USD so currencies compare fairly.
+// The figures a question can ask about. Money is read in USD so currencies compare and add up fairly.
 interface FieldInfo {
   label: string
   value: (p: Property) => number | null
-  usd?: (p: Property) => number | null
-  format: (n: number, currency: Currency) => string
+  format: (n: number) => string
   superlative: { desc: string; asc: string }
 }
 
 const FIELDS: Record<QuestionField, FieldInfo> = {
-  yield: { label: 'yield', value: (p) => p.yieldPct, format: (n) => formatYield(n), superlative: { desc: 'highest yield', asc: 'lowest yield' } },
+  yield: { label: 'yield', value: (p) => p.yieldPct, format: formatYield, superlative: { desc: 'highest yield', asc: 'lowest yield' } },
   price: {
     label: 'asking price',
-    value: (p) => p.askingPrice,
-    usd: (p) => p.askingPriceUSD,
-    format: (n, c) => formatMoney(n, c),
+    value: (p) => p.askingPriceUSD,
+    format: formatUSD,
     superlative: { desc: 'highest asking price', asc: 'lowest asking price' },
   },
   income: {
     label: 'net income',
-    value: (p) => p.netIncome,
-    usd: (p) => p.netIncomeUSD,
-    format: (n, c) => formatMoney(n, c),
+    value: (p) => p.netIncomeUSD,
+    format: formatUSD,
     superlative: { desc: 'highest net income', asc: 'lowest net income' },
   },
-  size: { label: 'size', value: (p) => p.sizeSqm, format: (n) => formatSize(n), superlative: { desc: 'largest size', asc: 'smallest size' } },
+  size: { label: 'size', value: (p) => p.sizeSqm, format: formatSize, superlative: { desc: 'largest size', asc: 'smallest size' } },
   wault: {
     label: 'WAULT',
     value: (p) => p.waultYears,
@@ -176,11 +172,10 @@ export function toRow(p: Property): AnswerRow {
     city: p.city,
     country: p.country,
     yieldPct: p.yieldPct,
-    netIncome: p.netIncome,
+    netIncomeUSD: p.netIncomeUSD,
     incomeBasis: p.incomeBasis,
-    askingPrice: p.askingPrice,
+    askingPriceUSD: p.askingPriceUSD,
     priceType: p.priceType,
-    currency: p.currency,
     sizeSqm: p.sizeSqm,
     tenure: p.tenure,
     waultYears: p.waultYears,
@@ -233,12 +228,12 @@ function figureAnswer(q: Exclude<Question, { kind: 'count' } | { kind: 'about' }
   const coverage = k < n ? `, across ${k} of ${n} with a stated ${info.label}` : ''
 
   if (q.kind === 'ranking') {
-    const rankValue = (p: Property) => (info.usd ? info.usd(p) : info.value(p)) as number
+    const rankValue = (p: Property) => info.value(p) as number
     const ranked = [...stated].sort((a, b) => {
       const d = q.direction === 'desc' ? rankValue(b) - rankValue(a) : rankValue(a) - rankValue(b)
       return d !== 0 ? d : a.name.localeCompare(b.name, 'en')
     })
-    const shown = (p: Property) => info.format(info.value(p) as number, p.currency)
+    const shown = (p: Property) => info.format(rankValue(p))
     const superlative = info.superlative[q.direction]
     const note = k < n ? `, among the ${k} of ${n} with a stated ${info.label}` : ''
     if (q.count === 1) {
@@ -254,13 +249,8 @@ function figureAnswer(q: Exclude<Question, { kind: 'count' } | { kind: 'about' }
     return { text: `The ${top.length} with the ${superlative} of ${subject} are ${list}${note}.`, rows: top.map(toRow) }
   }
 
-  // Average or total. Money stays in local currency when every record shares one, else USD.
-  const currencies = new Set(stated.map((p) => p.currency))
-  const local = !info.usd || currencies.size === 1
-  const values = stated.map((p) => (local ? info.value(p) : (info.usd as (p: Property) => number | null)(p)) as number)
-  const currency: Currency = local ? stated[0].currency : 'USD'
-  const sum = values.reduce((a, b) => a + b, 0)
-  const figure = info.format(q.kind === 'average' ? sum / k : sum, currency)
+  const sum = stated.reduce((total, p) => total + (info.value(p) as number), 0)
+  const figure = info.format(q.kind === 'average' ? sum / k : sum)
   return { text: `The ${q.kind} ${info.label} of ${subject} is ${figure}${coverage}.` }
 }
 
@@ -297,12 +287,13 @@ function aboutAnswer(properties: Property[], name: string, ids: string[]): Answe
   // A confidential record shows a limited view until access is requested, as on the detail page.
   if (p.confidential) return { text: `${p.name} is a confidential ${what}. Request access to see its figures.`, propertyId: p.id }
   const yieldText = p.yieldPct !== null ? `yielding ${formatYield(p.yieldPct)}` : 'yield not stated'
-  const money = (n: number) => formatMoney(n, p.currency)
   const priceText =
-    p.priceType === 'on-application' || p.askingPrice === null
+    p.priceType === 'on-application' || p.askingPriceUSD === null
       ? 'price on application'
-      : `${p.priceType === 'guide' ? 'guide price' : 'asking'} ${money(p.askingPrice)}`
+      : `${p.priceType === 'guide' ? 'guide price' : 'asking'} ${formatUSD(p.askingPriceUSD)}`
   const incomeText =
-    p.netIncome !== null ? `net income ${money(p.netIncome)}${p.incomeBasis ? ` (${p.incomeBasis.toLowerCase()})` : ''}` : 'net income not stated'
+    p.netIncomeUSD !== null
+      ? `net income ${formatUSD(p.netIncomeUSD)}${p.incomeBasis ? ` (${p.incomeBasis.toLowerCase()})` : ''}`
+      : 'net income not stated'
   return { text: `${p.name} is ${withArticle(what)}: ${yieldText}, ${priceText}, ${incomeText}, ${p.tenure.toLowerCase()}.`, propertyId: p.id }
 }

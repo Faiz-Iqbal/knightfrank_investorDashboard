@@ -2,7 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { FadeInImage } from '@/components/FadeInImage'
 import { ImagePlaceholder } from '@/components/ImagePlaceholder'
-import { formatMoney, formatSize, formatYield } from '@/lib/format'
+import { formatSize, formatUSD, formatYield } from '@/lib/format'
 import { propertyHref } from '@/lib/propertyDetail'
 import { cn } from '@/lib/utils'
 import type { Property } from '@/types/property'
@@ -11,7 +11,7 @@ const NOT_STATED = 'Not stated'
 
 function priceText(p: Property): string {
   if (p.priceType === 'on-application') return 'On Application'
-  return p.askingPrice === null ? NOT_STATED : formatMoney(p.askingPrice, p.currency)
+  return p.askingPriceUSD === null ? NOT_STATED : formatUSD(p.askingPriceUSD)
 }
 
 function sizeText(p: Property): string {
@@ -119,8 +119,8 @@ export function PropertyCard({ property: p, entryIndex, footer }: Props) {
           </div>
           <Metric
             label="Net Income"
-            value={p.netIncome === null ? NOT_STATED : formatMoney(p.netIncome, p.currency)}
-            note={p.netIncome === null ? null : p.incomeBasis}
+            value={p.netIncomeUSD === null ? NOT_STATED : formatUSD(p.netIncomeUSD)}
+            note={p.netIncomeUSD === null ? null : p.incomeBasis}
           />
           <Metric label={p.priceType === 'guide' ? 'Guide Price' : 'Asking Price'} value={priceText(p)} />
           <Metric label="Size" value={sizeText(p)} />

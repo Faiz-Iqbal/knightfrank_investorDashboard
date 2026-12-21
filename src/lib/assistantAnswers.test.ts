@@ -51,24 +51,24 @@ describe('average and total questions', () => {
     )
   })
 
-  it('totals in local currency when every record shares one', () => {
+  it('totals in USD even when every record shares a local currency', () => {
     expect(ask('total asking value of offices in the UK', uk).text).toBe(
-      'The total asking price of offices in the United Kingdom is £234.6m, across 11 of 12 with a stated asking price.',
+      'The total asking price of offices in the United Kingdom is USD 297.94m, across 11 of 12 with a stated asking price.',
     )
   })
 
-  it('uses USD when the records are in different currencies', () => {
+  it('averages across currencies in USD', () => {
     expect(ask('What is the average asking price?').text).toBe(
-      'The average asking price of opportunities across all regions is $75.21m, across 94 of 95 with a stated asking price.',
+      'The average asking price of opportunities across all regions is USD 75.21m, across 94 of 95 with a stated asking price.',
     )
   })
 
   it('never treats a null as zero', () => {
     const list = [make('A', { yieldPct: 5 }), make('B', { yieldPct: null }), make('C', { yieldPct: 7 })]
     expect(ask('average yield', {}, list).text).toBe('The average yield of opportunities across all regions is 6.0%, across 2 of 3 with a stated yield.')
-    const income = [make('A', { netIncome: 1_000_000 }), make('B', { netIncome: null })]
+    const income = [make('A', { netIncomeUSD: 1_000_000 }), make('B', { netIncomeUSD: null })]
     expect(ask('total net income', {}, income).text).toBe(
-      'The total net income of opportunities across all regions is £1m, across 1 of 2 with a stated net income.',
+      'The total net income of opportunities across all regions is USD 1m, across 1 of 2 with a stated net income.',
     )
   })
 
@@ -120,7 +120,7 @@ describe('ranking questions', () => {
 describe('tell me about a property', () => {
   it('describes one property in a sentence, with income basis and tenure', () => {
     const a = ask('Tell me about Durr HQ')
-    expect(a.text).toBe('Durr HQ is an office in Warwick, England: yielding 14.0%, asking £2.83m, net income £421k (passing rent), freehold.')
+    expect(a.text).toBe('Durr HQ is an office in Warwick, England: yielding 14.0%, asking USD 3.59m, net income USD 535k (passing rent), freehold.')
     expect(a.propertyId).toBe('uk-019')
   })
 

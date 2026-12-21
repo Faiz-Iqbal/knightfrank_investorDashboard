@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMoney, formatSize, formatYield } from './format'
+import { formatMoney, formatSize, formatUSD, formatYield } from './format'
 
 describe('formatYield', () => {
   it('shows one decimal place with a percent sign', () => {
@@ -37,6 +37,20 @@ describe('formatMoney', () => {
     expect(formatMoney(632_664, 'GBP')).toBe('£633k')
     expect(formatMoney(477_930, 'GBP')).toBe('£478k')
     expect(formatMoney(421_000, 'GBP')).toBe('£421k')
+  })
+})
+
+describe('formatUSD', () => {
+  it('writes the code, not a symbol, with the same compacting as local money', () => {
+    expect(formatUSD(1_200_000_000)).toBe('USD 1.2bn')
+    expect(formatUSD(13_600_000)).toBe('USD 13.6m')
+    expect(formatUSD(2_825_000)).toBe('USD 2.83m')
+    expect(formatUSD(632_664)).toBe('USD 633k')
+    expect(formatUSD(950)).toBe('USD 950')
+  })
+
+  it('rounds up into the next unit', () => {
+    expect(formatUSD(999_500)).toBe('USD 1m')
   })
 })
 
