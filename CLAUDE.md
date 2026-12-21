@@ -285,7 +285,7 @@ describe it in the tech note.
   Favourites page has no filters or sort.
 - Routes: `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`.
   Every page sets its tab title with `usePageTitle` (`src/lib/usePageTitle.ts`), as
-  "<Page> | Knight Frank": the region label on the dashboard, the property name on the property
+  "`<Page>` | Knight Frank": the region label on the dashboard, the property name on the property
   page ("Property" until it is known).
 - The persistent top bar appears on all authenticated pages. Changing a selector must
   never lose the other active filters unless they no longer apply.
