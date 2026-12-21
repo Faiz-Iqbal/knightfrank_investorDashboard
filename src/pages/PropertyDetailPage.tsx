@@ -5,15 +5,17 @@ import { ActionPanel } from '@/components/ActionPanel'
 import { AdvisorDetails } from '@/components/AdvisorDetails'
 import { DataLabels } from '@/components/DataLabels'
 import { FadeInImage } from '@/components/FadeInImage'
+import { FavouriteButton } from '@/components/FavouriteButton'
 import { ImagePlaceholder } from '@/components/ImagePlaceholder'
 import { KeyMetrics } from '@/components/KeyMetrics'
 import { PageContainer } from '@/components/PageContainer'
 import { PropertyOverview } from '@/components/PropertyOverview'
 import { Button } from '@/components/ui/button'
 import { textLinkClass } from '@/components/ui/text-link'
-import { backHref } from '@/lib/propertyDetail'
+import { backLink } from '@/lib/propertyDetail'
 import { useProperties } from '@/lib/useProperties'
 import { cn } from '@/lib/utils'
+import { useFavouritesStore } from '@/store/favouritesStore'
 
 const pageClass = 'flex flex-col gap-8 py-10'
 // Investors screen by numbers first: on desktop a wide crop, capped at 280px, keeps the first row of key
@@ -34,6 +36,9 @@ export default function PropertyDetailPage() {
   const [searchParams] = useSearchParams()
   const { status, properties } = useProperties()
   const property = properties.find((p) => p.id === id)
+  // Hooks run before the early returns below, so these read the store for whichever id is in the URL.
+  const saved = useFavouritesStore((s) => id !== undefined && s.ids.includes(id))
+  const toggleFavourite = useFavouritesStore((s) => s.toggle)
 
   // BrowserRouter keeps the old scroll position on navigation, so start each property at the top.
   useEffect(() => {
@@ -84,21 +89,26 @@ export default function PropertyDetailPage() {
 
   const p = property
   const image = p.images[0]
+  const back = backLink(searchParams.get('from'), p.region)
 
   return (
     <main>
       <PageContainer className={pageClass}>
         {/* Hover: the underline fades in and the arrow steps 2px back, the way the link goes. */}
         <Link
-          to={backHref(searchParams.get('from'), p.region)}
+          to={back.href}
           className="group inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-primary underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current lg:min-h-0"
         >
           <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-          Back to Results
+          {back.label}
         </Link>
 
         <div className={cn('flex flex-col gap-2', reveal.title)}>
-          <h1 className="font-serif text-4xl leading-tight md:text-[44px]">{p.name}</h1>
+          {/* min-w-0 lets a long name wrap beside the heart instead of pushing it off the row. */}
+          <div className="flex items-start justify-between gap-4">
+            <h1 className="min-w-0 wrap-break-word font-serif text-4xl leading-tight md:text-[44px]">{p.name}</h1>
+            <FavouriteButton saved={saved} onToggle={() => toggleFavourite(p.id)} />
+          </div>
           <p className="text-muted">
             {p.city}, {p.country}
           </p>

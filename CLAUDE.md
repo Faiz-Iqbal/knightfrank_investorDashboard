@@ -11,7 +11,7 @@ sample data. The footer and the property detail page must label each record by i
 This is a prototype, not a production system. Prioritise intelligently, do not
 over-engineer, and cut scope before quality.
 
-## Current status (checked against the code, 2026-12-20)
+## Current status (checked against the code, 2026-12-21)
 
 Built:
 - Login and `/login/verify` (simulated authenticator code), protected routes, persisted session.
@@ -23,17 +23,22 @@ Built:
 - Rule-based assistant: query parser, answer engine, 2000ms thinking pause, understood chips,
   zero-result recovery, compare table, compact and expanded chat layout, keyboard-following phone sheet.
 - Polish pass: motion tokens, control states, icon audit, card, tile, menu, sheet and modal motion.
+- Favourites (proof of concept, browser only): a heart on the property page, the header link with
+  the saved count, and a `/favourites` page listing saved properties from every region (Remove per
+  card, Clear All), shared between tabs and kept across refreshes.
 
-Not built: favourites (the header item is a disabled placeholder), compare as a page, recently
-viewed, recommended for you, map view, follow-up suggestion chips in assistant replies, admin
-back-office. Data: only the UK has real records and photos (48); the other 30 are fictional, 3 to 8
-per region, with stock photos chosen by asset class (one each, no repeats).
+Not built: compare as a page, recently viewed, recommended for you, map view, follow-up suggestion
+chips in assistant replies, admin back-office. Data: only the UK has real records and photos (48);
+the other 30 are fictional, 3 to 8 per region, with stock photos chosen by asset class (one each,
+no repeats).
 
 Account menu: Profile, Settings and Dark Mode are non-functional prototype placeholders (they
 look like items and do nothing); only Log Out works.
 
-Favourites: the header Favourites item is a disabled placeholder. The feature is planned after the
-small fixes and the data and images work.
+Favourites: saved property ids live in localStorage (key `favourites`, version 1, newest first);
+there is no server and no account, so they belong to the browser and Log Out keeps them. The
+heart is black (outline, filled when saved), never red; its name is fixed ("Save To Favourites")
+and `aria-pressed` carries the state. Saved ids no longer in the data are skipped and pruned.
 
 Images: region tile photos are WebP in `public/images/regions`; UK property photos are `.jpg` in
 `public/images/properties`; the 30 fictional records use stock photos named `stock-*.jpg` (1600px
@@ -46,8 +51,10 @@ Every image needs a row in `docs/image-credits.md`; the stock photo credits are 
 - React + Vite + TypeScript (strict mode)
 - Tailwind CSS + shadcn/ui, lucide-react for icons
 - React Router (client-side routing)
-- Zustand for app state. Today only the session is persisted to localStorage; the assistant store
-  is in memory only. Favourites, compare and recently viewed stores do not exist yet (planned).
+- Zustand for app state. The session and favourites stores are persisted to localStorage (keys
+  `session` and `favourites`); the favourites store also listens for the browser `storage` event
+  and rehydrates, so every open tab stays in sync. The assistant store is in memory only. Compare
+  and recently viewed stores do not exist yet (planned).
 - Static JSON dataset at `src/data/properties.json`, filtered client-side
 - No backend and no paid APIs. The AI assistant is a rule-based natural-language parser that runs in the browser
 - Hosting: Netlify (static). `public/_redirects` contains `/* /index.html 200`
@@ -199,12 +206,20 @@ Style rules:
      Asking Price and Minimum Net Income are entered in USD millions (boxes labelled "USD m"),
      because they filter on `askingPriceUSD` and `netIncomeUSD`.
    - Sort options: Highest Yield (default), Price Low to High, Price High to Low, Net Income, Size.
-   - Favourite hearts stay off the cards until the favourites feature exists.
+   - Hearts live on the property page only, never on the cards.
 4. Property detail: hero image, key metrics strip, summary, highlights, advisor (name in red),
    sticky action panel (Download Investment Memorandum, Request Access / Sign NDA, Speak to
-   Knight Frank) with simple mock modals.
+   Knight Frank) with simple mock modals. The favourite heart (44px, black) sits beside the title.
+   Opened from Favourites, the back link reads "Back to Favourites" (`backLink` trusts only
+   `/region/...` paths and exactly `/favourites`).
 5. AI assistant: a full-width AI search bar on the dashboard only, not on the gateway. There is
    no floating button and no slide-over panel. Details are in the "AI assistant" section below.
+6. Favourites (`/favourites`, protected): "Favourites" heading, "N Saved Opportunities across all
+   regions" with a Clear All text button (no confirmation), the shared card grid with every saved
+   card (no Show More), newest first, and a Remove text button in each card's footer on this page
+   only (focus then moves to the heading). Loading, empty ("No Favourites Yet" with Browse Regions)
+   and error states. The header Favourites link shows the count (0 included) and is the current
+   page here.
 
 Build order (steps 1 to 6 are finished, and the property detail page is built too): 1 docs,
 2 filter engine and data (netIncomeUSD), 3 dashboard shell and cards, 4 filter rail and chips,
@@ -217,8 +232,9 @@ boards are superseded.
 Use the brand tokens in this file, not the mockup's placeholder fonts. Placeholder text such as
 "[Investor Name]" becomes a demo investor name.
 
-Stretch (future work, in this order): favourites, compare (as a page), recently viewed,
-recommended for you, map view. Admin back-office is NOT built; describe it in the tech note.
+Stretch (future work, in this order): favourites (done, browser-only proof of concept), compare
+(as a page), recently viewed, recommended for you, map view. Admin back-office is NOT built;
+describe it in the tech note.
 
 ## Data and domain rules
 - Types live in `src/types/`. Property fields: id, name, region, country, area, city, coordinates,
@@ -259,7 +275,11 @@ recommended for you, map view. Admin back-office is NOT built; describe it in th
   `incomeProducing` (stated net income above zero) and `limit` (top N after sorting) come from the
   assistant, not the rail; they show as page chips, Apply keeps them and Clear All removes them.
 - Zustand holds only things that are not in the URL: session, favourites, compare list,
-  recently viewed, and the assistant thread and its expanded state (in memory only).
+  recently viewed, and the assistant thread and its expanded state (in memory only). Favourites
+  are the investor's own list, not the state of a view, so they are not in the URL; the
+  Favourites page has no filters or sort.
+- Routes: `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`.
+  The Favourites page sets its tab title with `usePageTitle` (`src/lib/usePageTitle.ts`).
 - The persistent top bar appears on all authenticated pages. Changing a selector must
   never lose the other active filters unless they no longer apply.
 

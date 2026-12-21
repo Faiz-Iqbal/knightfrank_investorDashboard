@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { Property } from '@/types/property'
+import type { Property, Region } from '@/types/property'
 import { NOT_STATED } from './compareTable'
-import { backHref, dataLabel, keyMetrics, leaseMetrics, propertyHref, tenantList } from './propertyDetail'
+import { backLink, dataLabel, keyMetrics, leaseMetrics, propertyHref, tenantList } from './propertyDetail'
 
 const property = (over: Partial<Property> = {}): Property => ({
   id: 'uk-099',
@@ -151,13 +151,18 @@ describe('propertyHref', () => {
   })
 })
 
-describe('backHref', () => {
+describe('backLink', () => {
+  const backHref = (from: string | null, region: Region) => backLink(from, region).href
+
   it('returns a valid dashboard address unchanged, filters included', () => {
-    expect(backHref('/region/uk?class=offices', 'UK')).toBe('/region/uk?class=offices')
+    expect(backLink('/region/uk?class=offices', 'UK')).toEqual({
+      href: '/region/uk?class=offices',
+      label: 'Back to Results',
+    })
   })
 
   it('falls back to the property region when from is missing', () => {
-    expect(backHref(null, 'Middle East')).toBe('/region/middle-east')
+    expect(backLink(null, 'Middle East')).toEqual({ href: '/region/middle-east', label: 'Back to Results' })
   })
 
   it('falls back when from is empty', () => {
@@ -176,5 +181,15 @@ describe('backHref', () => {
   it('falls back when from contains a protocol', () => {
     expect(backHref('https://evil.example/region/uk', 'UK')).toBe('/region/uk')
     expect(backHref('/region/uk?next=https://evil.example', 'UK')).toBe('/region/uk')
+  })
+
+  it('goes back to the Favourites page when the property was opened from there', () => {
+    expect(backLink('/favourites', 'Asia')).toEqual({ href: '/favourites', label: 'Back to Favourites' })
+  })
+
+  it('trusts only the exact Favourites path', () => {
+    for (const from of ['/favourites?x=1', '/favouritesX', '/favourites/', '//favourites', 'https://evil.example/favourites']) {
+      expect(backLink(from, 'UK')).toEqual({ href: '/region/uk', label: 'Back to Results' })
+    }
   })
 })

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Property } from '@/types/property'
 import { PropertyCard } from '@/components/PropertyCard'
 import { staggerIndex } from '@/lib/motion'
@@ -10,15 +11,17 @@ interface Props {
   properties: Property[]
   /** Cards arrive in batches of this size (a page of results); each batch staggers from 0. */
   batchSize: number
+  /** Optional extra row at the foot of each card, such as Remove on the Favourites page. */
+  cardFooter?: (property: Property) => ReactNode
 }
 
 // Keyed by property id, so a card that stays in the results stays mounted and does not animate again.
 // Only cards that newly mount play their entrance.
-export function PropertyGrid({ properties, batchSize }: Props) {
+export function PropertyGrid({ properties, batchSize, cardFooter }: Props) {
   return (
     <div className={GRID_CLASS}>
       {properties.map((p, i) => (
-        <PropertyCard key={p.id} property={p} entryIndex={staggerIndex(i, batchSize)} />
+        <PropertyCard key={p.id} property={p} entryIndex={staggerIndex(i, batchSize)} footer={cardFooter?.(p)} />
       ))}
     </div>
   )

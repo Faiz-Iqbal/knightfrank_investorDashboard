@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { FadeInImage } from '@/components/FadeInImage'
 import { ImagePlaceholder } from '@/components/ImagePlaceholder'
@@ -41,9 +41,11 @@ interface Props {
   property: Property
   /** Step in the entrance stagger: the card waits this many --motion-stagger steps before rising in. */
   entryIndex: number
+  /** Optional row at the foot of the card (the Favourites page puts Remove here). Not inside a link. */
+  footer?: ReactNode
 }
 
-export function PropertyCard({ property: p, entryIndex }: Props) {
+export function PropertyCard({ property: p, entryIndex, footer }: Props) {
   const image = p.images[0]
   const { pathname, search } = useLocation()
   // Opens in a new tab, which has no router state, so the dashboard address travels in the URL.
@@ -125,6 +127,7 @@ export function PropertyCard({ property: p, entryIndex }: Props) {
         </dl>
 
         <p className="mt-auto border-t border-border pt-2.5 text-sm text-muted">{tenureText(p)}</p>
+        {footer}
       </div>
     </article>
   )

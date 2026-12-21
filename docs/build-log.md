@@ -570,3 +570,35 @@ Entry format:
 - Checks: 392 tests, lint (0 warnings) and build pass. Headless Chrome on the production build at 1440 and 390, cache off: every fictional card in all 7 non-UK regions shows a loaded photo (no placeholder), all 30 detail heroes load, no 4xx or 5xx responses, no console errors, CLS 0.00 on every dashboard at 4x CPU throttling. Bytes per region page 0.6 to 1.9 MB (Europe, 8 cards, the most).
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-21: Favourites (proof of concept, browser only)
+- Built, in two commits.
+  - Commit 1, store: `src/lib/favourites.ts` (pure rules: add puts the id first, remove, toggle, `sanitiseIds` for whatever comes out of storage, `savedProperties` keeps the saved order and skips ids no longer in the data). `src/store/favouritesStore.ts` is a Zustand store persisted to localStorage under `favourites`, version 1, ids only, cleaned on the way in. Nothing stored (or storage cleared) means an empty list. The store module listens for the browser `storage` event and rehydrates, so every tab stays in sync; rehydrating never writes, so tabs cannot ping-pong. Separate from the session store, so Log Out keeps favourites.
+  - Commit 2, UI: `FavouriteButton`, a 44px square toggle with a black lucide heart (outline, filled when saved; only the fill changes, through the shared colour transition). Its name and title are fixed ("Save To Favourites") and `aria-pressed` carries the state. It takes `saved` and `onToggle` as props, and the property page reads the store and passes them down. The heart sits beside the title on the property page, inside the existing title reveal; the sticky wrapper is untouched.
+  - `/favourites` route (protected) and `FavouritesPage`: a heading, "N Saved Opportunities across all regions", a Clear All text button (no confirmation), every saved card newest first with a Remove text button in the card footer (focus then moves to the heading), loading, empty and error states, and pruning of stale ids once the data has loaded. `usePageTitle` sets the tab title.
+  - The header Favourites placeholder is now a link with the count (0 included; ", N saved" for screen readers) and `aria-current` on the page. `PropertyCard` has an optional `footer`, and `PropertyGrid` an optional `cardFooter`.
+  - `backHref` became `backLink`, which also trusts exactly `/favourites` and then reads "Back to Favourites".
+- Problem met: two component tests failed twice. On the server, zustand v5 always renders the store's starting state (`getInitialState`), and the bound hook only holds a copy of the store's functions, so neither `setState` nor mocking the copy reached the render. Fix (agreed): the heart takes its state as props, and the non-zero header count is checked in the browser instead.
+- Checks: 433 tests (41 new), lint (0 warnings) and build pass. Headless Chrome over CDP against `vite preview`, with the pre-change build served next to it (a scratchpad worktree). 145 of 145 checks passed:
+  - **flow, 67 of 67:**
+    - header count 0, then 1 after saving one, 3 after saving three, 2 after removing one (with ", N saved" for screen readers);
+    - heart fill transparent, then black; the name never changes;
+    - the Favourites page shows 3 regions newest first, has the right tab title and current link, and no hearts on the cards;
+    - a card opened from Favourites says "Back to Favourites";
+    - Remove (mouse and Enter) opens no tab and does not navigate; the photo and name still open the property in a new tab; the card figures were never a link;
+    - keyboard: Tab to the heart with a visible 2px outline, Enter and Space toggle it;
+    - two tabs: a save in A appears in B's count and cards without a reload, and a remove and a Clear All in B update A;
+    - refresh keeps the list; Clear All shows the empty state and Browse Regions works; stale ids are skipped and pruned;
+    - the fill transition is 0.15s, and 0s with reduced motion; Log Out keeps favourites; no console errors;
+  - **layout, 56 of 56:**
+    - header height unchanged with 0 and 12 saved: 67px at 1440, 1024 and 768, 77px at 390 and 360; the count stays on one line;
+    - long titles (the longest real name, and a synthetic one with a long unbroken word) at 1440, 768, 390 and 360: the heart stays 44×44 beside the title, the title does not overflow, no horizontal scroll, the title reveal and the hero position are the same as before;
+    - Remove and Clear All are 44px tall below 1024px; no overflow on /favourites at five widths;
+    - CLS at 4x CPU, cold cache: /favourites 0.00 (empty and 3 saved, 1440 and 390);
+  - **assistant, 22 of 22:** the four example queries give the same URLs, replies, cards and compare tables as the old build; replies at 2033 to 2046ms; box 360px; Expand and Esc with focus back on the button.
+- Measured but not changed:
+  - property page CLS is the same before and after: 0.04 at 1440, 0.08 at 1024, 0.19 at 390. These are higher than the numbers logged earlier (0.02 at 1024, 0.00 below), but identical on both builds in this run, so the heart adds nothing. The cause is the short detail skeleton (left for a later fix).
+  - From 640 to 1023px every header control is 34px tall (Regions and Account too), below the 44px tap-target rule; this was already the case before this change.
+- Not verified: a real iPhone, and how the fill change feels to a person.
+- Tools / model: Claude Code, Claude Opus 5.5
+- Approximate time: [fill in]

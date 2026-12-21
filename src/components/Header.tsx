@@ -5,6 +5,7 @@ import { IconLabel } from '@/components/IconLabel'
 import { Logo } from '@/components/Logo'
 import { PageContainer } from '@/components/PageContainer'
 import { cn } from '@/lib/utils'
+import { useFavouritesStore } from '@/store/favouritesStore'
 import { useSessionStore } from '@/store/sessionStore'
 
 // Every header control: icon and label together, icon only under 640px with a 44px touch target.
@@ -24,7 +25,10 @@ const placeholders = [
 
 export function Header() {
   const logOut = useSessionStore((s) => s.logOut)
-  const onRegions = useLocation().pathname.startsWith('/region')
+  const { pathname } = useLocation()
+  const onRegions = pathname.startsWith('/region')
+  const onFavourites = pathname === '/favourites'
+  const savedCount = useFavouritesStore((s) => s.ids.length)
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const accountRef = useRef<HTMLButtonElement>(null)
@@ -66,10 +70,19 @@ export function Header() {
           <IconLabel icon={Globe} label="Regions" collapse />
         </Link>
 
-        {/* Not built in this phase: shown so the layout matches the design */}
-        <span aria-disabled="true" title="Favourites" className={cn(navControl, 'text-muted')}>
+        {/* The count is shown even at 0, so the item keeps its width; screen readers hear "Favourites, 3 saved". */}
+        <Link
+          to="/favourites"
+          aria-current={onFavourites ? 'page' : undefined}
+          title="Favourites"
+          className={cn(navControl, onFavourites ? 'border-primary font-semibold' : navHover)}
+        >
           <IconLabel icon={Heart} label="Favourites" collapse />
-        </span>
+          <span aria-hidden="true" className="whitespace-nowrap tabular-nums">
+            {savedCount}
+          </span>
+          <span className="sr-only">, {savedCount} saved</span>
+        </Link>
 
         <div ref={menuRef} className="relative">
           <button

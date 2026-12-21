@@ -101,11 +101,20 @@ function regionHref(region: Region): string {
   return slug ? `/region/${slug}` : '/regions'
 }
 
+export const FAVOURITES_PATH = '/favourites'
+
+export interface BackLink {
+  href: string
+  label: 'Back to Results' | 'Back to Favourites'
+}
+
 /**
- * Where "Back to Results" goes. `from` is in the URL, so anyone can edit it: only an in-app dashboard
- * path is trusted, which means a crafted link can never send the investor to another site.
+ * Where the back link goes and what it says. `from` is in the URL, so anyone can edit it: only an
+ * in-app dashboard path or exactly the Favourites page is trusted, which means a crafted link can
+ * never send the investor to another site.
  */
-export function backHref(from: string | null, region: Region): string {
+export function backLink(from: string | null, region: Region): BackLink {
+  if (from === FAVOURITES_PATH) return { href: FAVOURITES_PATH, label: 'Back to Favourites' }
   const safe = from !== null && from.startsWith('/region/') && !from.startsWith('//') && !from.includes('://')
-  return safe ? from : regionHref(region)
+  return { href: safe ? from : regionHref(region), label: 'Back to Results' }
 }
