@@ -634,3 +634,9 @@ Entry format:
 - Checks: documentation only; no code changed.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-21: Readme Build Log corrections
+- Built: corrected where sample data is labelled, how the stock photos were chosen and matched, and where the browser checks ran, and added a pointer to the photograph credits.
+- Checks: documentation only; no code changed.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]
