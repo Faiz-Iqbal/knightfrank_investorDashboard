@@ -628,3 +628,9 @@ Entry format:
 - Checks: 435 tests (2 new), lint (0 warnings) and build pass. Headless Chrome at 1440 on the production build: titles correct on every route, all 8 regions, the not-found cases, Back and Forward and a blocked data file; no console errors on the normal pass.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-21: Readme Build Log section
+- Built: the three "[to complete]" lines in `readme.md` now hold the author's text on hours, AI tools and where AI was used. The bracketed "[confirm ...]" items are left for the author.
+- Checks: documentation only; no code changed.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

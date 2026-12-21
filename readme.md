@@ -134,6 +134,21 @@ Black as the structural colour on warm neutral greys (Knight Frank green is deli
 
 ## Build Log
 
-- **Hours spent:** [to complete]
-- **AI tools used:** [to complete]
-- **Where AI was used:** [to complete]
+- **Hours spent:** Approximately 31 hours to date, over six days (16 to 21 December 2026). This is an estimate. The final total is confirmed at submission.
+  - Planning and early build: about 3 hours on 16 December, then a full day on 17 December.
+  - Build and polish: about 1.5 hours on 18 December, then 19 and 20 December.
+  - Data, favourites and documentation: 21 December.
+
+  The commit history records when work was committed, not hours worked.
+- **AI tools used:**
+  - Claude (chat), [confirm models used]: planning, design decisions, writing and reviewing prompts, reviewing plans and diffs, writing the sample data, and drafting documentation.
+  - Claude Code in Visual Studio Code, [confirm models used]: all code edits, unit tests and git commits, working from written prompts in short plan-then-build slices.
+  - Headless Chrome (scripted checks): photo loading, layout shift, page titles and example queries on the live build.
+  - Vitest and oxlint for tests and linting. Netlify for hosting.
+- **Where AI was used:**
+  - Planning and review: the scope, the build order and each slice's plan were drafted with Claude and reviewed by me before any code was written.
+  - Code: Claude Code wrote the React, TypeScript and Tailwind code, the filter engine, the rule-based query parser and the tests. I reviewed each plan and report, and I tested the result in the browser and on a phone.
+  - Data: the 48 UK records are real Knight Frank brochure data from October 2024 [confirm how this was extracted]. The 47 other records are fictional sample data written with Claude, including the advisors, and are labelled as sample data on every card and property page.
+  - The assistant: it is a rule-based parser, not a language model. AI helped write it, but nothing in the running app calls an AI service.
+  - Decisions that were mine: the brand rules and colours, the scope and what not to build, the photos and their credits, the demo credentials, and the final checks.
+  - Where AI was not used: the brand guide, the photo selection, and the decision to stop adding features before submission.
