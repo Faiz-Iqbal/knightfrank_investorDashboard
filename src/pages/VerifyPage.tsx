@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { textLinkClass } from '@/components/ui/text-link'
 import { DEMO_INVESTOR } from '@/data/demo-investor'
 import { digitsOnly } from '@/lib/demoAuth'
+import { usePageTitle } from '@/lib/usePageTitle'
 import { cn } from '@/lib/utils'
 import { useSessionStore } from '@/store/sessionStore'
 
@@ -18,6 +19,7 @@ interface LocationState {
 const CODE_LENGTH = 6
 
 export default function VerifyPage() {
+  usePageTitle('Two-Step Verification')
   const { isAuthenticated, passwordPassed, submitCode, backToPassword } = useSessionStore()
   const navigate = useNavigate()
   const routeState = useLocation().state as LocationState | null

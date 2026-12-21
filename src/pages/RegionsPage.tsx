@@ -4,6 +4,7 @@ import { RegionTile } from '@/components/RegionTile'
 import { Button } from '@/components/ui/button'
 import { REGIONS } from '@/data/regions'
 import { computeRegionStats } from '@/lib/regionStats'
+import { usePageTitle } from '@/lib/usePageTitle'
 import { useProperties } from '@/lib/useProperties'
 
 // On a desktop-sized window the grid becomes two equal rows that fill the leftover height (min 200px each).
@@ -11,6 +12,7 @@ const gridClass =
   'grid grid-cols-1 gap-6 min-[560px]:grid-cols-2 min-[1000px]:grid-cols-4 fit:flex-1 fit:grid-rows-[repeat(2,minmax(200px,1fr))]'
 
 export default function RegionsPage() {
+  usePageTitle('Regions')
   const { status, properties } = useProperties()
   const stats = useMemo(() => computeRegionStats(properties), [properties])
 

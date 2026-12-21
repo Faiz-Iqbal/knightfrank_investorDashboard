@@ -13,6 +13,7 @@ import { PropertyOverview } from '@/components/PropertyOverview'
 import { Button } from '@/components/ui/button'
 import { textLinkClass } from '@/components/ui/text-link'
 import { backLink } from '@/lib/propertyDetail'
+import { usePageTitle } from '@/lib/usePageTitle'
 import { useProperties } from '@/lib/useProperties'
 import { cn } from '@/lib/utils'
 import { useFavouritesStore } from '@/store/favouritesStore'
@@ -36,6 +37,8 @@ export default function PropertyDetailPage() {
   const [searchParams] = useSearchParams()
   const { status, properties } = useProperties()
   const property = properties.find((p) => p.id === id)
+  // Plain "Property" until there is a name: while loading, on error and for an unknown id.
+  usePageTitle(property?.name ?? 'Property')
   // Hooks run before the early returns below, so these read the store for whichever id is in the URL.
   const saved = useFavouritesStore((s) => id !== undefined && s.ids.includes(id))
   const toggleFavourite = useFavouritesStore((s) => s.toggle)

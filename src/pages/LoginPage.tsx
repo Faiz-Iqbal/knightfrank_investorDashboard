@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { textLinkClass } from '@/components/ui/text-link'
 import { DEMO_INVESTOR } from '@/data/demo-investor'
+import { usePageTitle } from '@/lib/usePageTitle'
 import { cn } from '@/lib/utils'
 import { useSessionStore } from '@/store/sessionStore'
 
@@ -16,6 +17,7 @@ interface LocationState {
 
 // Step one of two: the password. The layout around it lives in AuthLayout.
 export default function LoginPage() {
+  usePageTitle('Login')
   const { isAuthenticated, submitPassword } = useSessionStore()
   const navigate = useNavigate()
   const routeState = useLocation().state as LocationState | null

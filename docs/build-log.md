@@ -622,3 +622,9 @@ Entry format:
 - Checks: documentation only; no code changed.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-21: Per-page document titles
+- Built: every page calls `usePageTitle` and reads "<Page> | Knight Frank". The suffix comes from `formatPageTitle` in the same file. The dashboard uses the region label (or "Region Not Found"); the property page uses the property name, and "Property" while loading, on error or for an unknown id. Favourites drops its longer suffix. CLAUDE.md updated.
+- Checks: 435 tests (2 new), lint (0 warnings) and build pass. Headless Chrome at 1440 on the production build: titles correct on every route, all 8 regions, the not-found cases, Back and Forward and a blocked data file; no console errors on the normal pass.
+- Tools / model: Claude Code, Claude Sonnet 5.5
+- Approximate time: [fill in]

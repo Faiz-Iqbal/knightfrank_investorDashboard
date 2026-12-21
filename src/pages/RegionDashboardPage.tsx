@@ -28,6 +28,8 @@ import {
 } from '@/lib/filters'
 import { useAssistant } from '@/lib/useAssistant'
 import { DESKTOP_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
+import { regionLabel } from '@/lib/regionLabel'
+import { usePageTitle } from '@/lib/usePageTitle'
 import { useProperties } from '@/lib/useProperties'
 import { useAssistantStore } from '@/store/assistantStore'
 
@@ -36,6 +38,7 @@ const pageClass = 'flex flex-col gap-6 py-10'
 export default function RegionDashboardPage() {
   const { slug } = useParams()
   const region = getRegionBySlug(slug)
+  usePageTitle(region ? regionLabel(region.name) : 'Region Not Found')
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const { status, properties } = useProperties()

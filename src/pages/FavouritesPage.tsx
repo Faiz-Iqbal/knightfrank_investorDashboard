@@ -20,7 +20,7 @@ const textButtonClass = 'min-h-11 self-start lg:min-h-0'
 const removeClass = `${textButtonClass} h-auto px-3 border-kf-red text-kf-red active:text-ink`
 
 export default function FavouritesPage() {
-  usePageTitle('Favourites | Knight Frank Global Investment Portal')
+  usePageTitle('Favourites')
   const { status, properties } = useProperties()
   const ids = useFavouritesStore((s) => s.ids)
   const remove = useFavouritesStore((s) => s.remove)
