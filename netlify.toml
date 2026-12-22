@@ -2,6 +2,12 @@
   command = "npm run build"
   publish = "dist"
 
+# Asks search engines and AI crawlers not to index or archive anything on the site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, noimageindex"
+
 # Vite gives the files in /assets a hash in their name, so a changed file gets a new name
 # and can be cached for a year.
 [[headers]]

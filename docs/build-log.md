@@ -652,3 +652,9 @@ Entry format:
 - Checks: documentation only; no code changed.
 - Tools / model: Claude Code, Claude Sonnet 5.6
 - Approximate time: [fill in]
+
+## 2026-12-22: Crawler and rights protection
+- Built: `public/robots.txt` disallows all crawlers and names the main AI crawlers; a robots meta tag in `index.html` and an `X-Robots-Tag` header in `netlify.toml` ask for no indexing or archiving; a `NOTICE` file and a "Rights and Use" section in `readme.md` state the rights. These are requests to well-behaved crawlers, not access control.
+- Checks: tests, lint and build; `dist/robots.txt` compared with `public/robots.txt`. No app code changed.
+- Tools / model: Claude Code, Claude Sonnet 5.6
+- Approximate time: [fill in]
