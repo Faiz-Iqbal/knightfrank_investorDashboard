@@ -1,9 +1,14 @@
 
-Copyright (c) 2026 Mohammed Faiz
+Copyright (c) 2026 Mohammed Faiz. All rights reserved.
 
-All Rights Reserved.
+This repository and the live prototype were created for the Knight Frank AI Intern
+Technical Challenge and are shared for evaluation only. No licence is granted to copy,
+reuse, redistribute, or use any part of the code, data, or content to train or fine-tune
+machine learning or AI models, without written permission.
 
-This software and its source code are proprietary.
-No permission is granted to use, copy, modify, distribute,
-sublicense, or commercially exploit this software without
-prior written permission from the copyright holder.
+Third-party material is not covered by any permission given to the author and remains
+the property of its owners: the Knight Frank name, logos and brand assets, the brochure
+data and photographs supplied by Knight Frank, and the stock photographs listed in
+docs/image-credits.md.
+
+Properties outside the UK are fictional sample data.
