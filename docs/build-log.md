@@ -658,3 +658,9 @@ Entry format:
 - Checks: tests, lint and build; `dist/robots.txt` compared with `public/robots.txt`. No app code changed.
 - Tools / model: Claude Code, Claude Sonnet 5.6
 - Approximate time: [fill in]
+
+## 2026-12-22: Properties open in the same tab
+- Built: property cards open the detail page in the same tab. A new tab asked for the login again when the browser blocked site storage, or when another tab was part-way through signing in. Back to Results still uses the `from` parameter.
+- Checks: 443 tests, lint and build pass. Headless Chrome: opening a property works in both cases above, and browser Back returns to the same scroll position.
+- Tools / model: Claude (project thread), Claude Opus 5.6
+- Approximate time: [fill in]

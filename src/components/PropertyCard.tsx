@@ -48,7 +48,7 @@ interface Props {
 export function PropertyCard({ property: p, entryIndex, footer }: Props) {
   const image = p.images[0]
   const { pathname, search } = useLocation()
-  // Opens in a new tab, which has no router state, so the dashboard address travels in the URL.
+  // The dashboard address travels in the URL, so Back to Results survives a refresh.
   const href = propertyHref(p.id, pathname + search)
   // The entrance plays once, when the card mounts. Afterwards the animation class comes off: a browser
   // restarts a CSS animation whenever its element is moved, and sorting moves cards that stay in the list.
@@ -71,8 +71,6 @@ export function PropertyCard({ property: p, entryIndex, footer }: Props) {
           overflow-hidden keeps the zoom inside the frame; ivory shows while the photo loads. */}
       <Link
         to={href}
-        target="_blank"
-        rel="noopener noreferrer"
         tabIndex={-1}
         aria-hidden="true"
         className="block overflow-hidden bg-surface"
@@ -93,12 +91,9 @@ export function PropertyCard({ property: p, entryIndex, footer }: Props) {
           <h2 className="text-lg font-bold leading-snug">
             <Link
               to={href}
-              target="_blank"
-              rel="noopener noreferrer"
               className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current"
             >
               {p.name}
-              <span className="sr-only"> (opens in a new tab)</span>
             </Link>
           </h2>
           <p className="text-sm text-muted">

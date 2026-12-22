@@ -18,7 +18,7 @@ Built:
 - Region gateway with 8 photo tiles, counts and yield ranges computed from the data.
 - Region dashboard: Region and Country dropdowns, asset class tabs with counts, filter rail and
   mobile sheet, removable chips, Sort, Show More, URL-driven state.
-- Property cards (open the detail page in a new tab).
+- Property cards (open the detail page in the same tab).
 - Property detail with the sticky action panel and three simulated modals (memorandum, NDA, contact).
 - Rule-based assistant: query parser, answer engine, 2000ms thinking pause, understood chips,
   zero-result recovery, compare table, compact and expanded chat layout, keyboard-following phone sheet.

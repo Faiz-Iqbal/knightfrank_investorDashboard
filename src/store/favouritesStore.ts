@@ -22,7 +22,7 @@ function storedIds(persisted: unknown): string[] {
 }
 
 // Saved in localStorage, not the URL: favourites are the investor's own list, shared by every tab
-// (property links open in new tabs) and kept across refreshes. No server, no accounts.
+// (an investor may open several) and kept across refreshes. No server, no accounts.
 // Separate from the session store, so Log Out leaves them alone: in this prototype they belong to the browser.
 export const useFavouritesStore = create<FavouritesState>()(
   persist(
