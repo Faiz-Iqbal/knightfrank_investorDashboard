@@ -646,3 +646,9 @@ Entry format:
 - Checks: 443 tests, lint (0 warnings) and build pass. Headless Chrome on the production build at 1440 and 390: all 95 cards and 95 property pages match the data, no figure wraps or spills, compare table and three assistant answers read USD, no console errors. The gateway fits one screen at 1440, 1280 and 1024.
 - Tools / model: Claude Code, Claude Sonnet 5.5
 - Approximate time: [fill in]
+
+## 2026-12-22: Live site address
+- Built: `readme.md` now gives the live site as https://kf-project.netlify.app, in the live demo line and the Netlify badge link. The badge image uses the site id, so it is unchanged.
+- Checks: documentation only; no code changed.
+- Tools / model: Claude Code, Claude Sonnet 5.6
+- Approximate time: [fill in]
