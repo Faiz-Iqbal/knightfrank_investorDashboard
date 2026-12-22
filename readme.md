@@ -1,4 +1,4 @@
-# Knight Frank Global Investment Portal (Prototype)
+# Knight Frank Global Investment Portal (Prototype).
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/e19d2ae6-8ff3-49c5-865a-8f53df4b4c08/deploy-status)](https://app.netlify.com/projects/kf-project/deploys)
 
