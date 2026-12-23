@@ -664,3 +664,9 @@ Entry format:
 - Checks: 443 tests, lint and build pass. Headless Chrome: opening a property works in both cases above, and browser Back returns to the same scroll position.
 - Tools / model: Claude (project thread), Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-23: Snowflake button (Easter egg)
+- Built: a snowflake button at the right of the greeting bar plays one snowfall of 40 grey flakes, about 5 seconds, then removes them. `SnowButton` holds the flakes in state, `Snowfall` draws them and reports when the last one lands, and `src/lib/snowflakes.ts` picks each flake's random size, position and speed. The fall time is the `--motion-snow` token. CLAUDE.md: one new motion exception.
+- Checks: 446 tests (3 new), lint and build pass. Headless Chrome on the production build at 1440 and 390: repeat presses do not add flakes, the snow clears and can be played again, clicks pass through it, the page size does not change, no console errors. The button is hidden under reduced motion. Not verified: a real iPhone.
+- Tools / model: Claude (project thread), Claude Opus 5.6
+- Approximate time: [fill in]

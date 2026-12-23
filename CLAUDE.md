@@ -156,6 +156,9 @@ Style rules:
   sheet from the right, modals rise in over a fading backdrop (when one modal hands over to another
   the backdrop stays as it is). The Thinking sparkle is the only looping animation besides the
   assistant bar glow; it stops under reduced motion (`animation: none`, not a 0ms loop).
+- One playful exception: the snowflake button at the right of the greeting bar plays one short
+  snowfall (`--motion-snow`, grey flakes, about 5 seconds, never loops). Presses while it is snowing
+  are ignored, clicks pass through the flakes, and button and snow are hidden under reduced motion.
 - Cards rise in with a stagger (`--motion-stagger`, counted from 0 within each page of 12)
   whenever they mount: first load, region, tab, filter, sort, assistant search, Show More and Back.
   A card that stays in the results stays mounted (keyed by property id) and never replays. The

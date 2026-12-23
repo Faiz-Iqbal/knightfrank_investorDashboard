@@ -54,6 +54,7 @@
   --motion-zoom: 1.03; /* image scale on card and tile hover */
   --motion-loop: 1400ms; /* one lap of the Thinking sparkles */
   --motion-loop-step: 250ms; /* delay between one sparkle and the next */
+  --motion-snow: 3600ms; /* the slowest snowflake's fall; a whole snowfall is at most 1.5 times this */
   --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* state changes */
   --motion-ease-enter: cubic-bezier(0, 0, 0.2, 1); /* arrivals: slow down, no overshoot */
 }

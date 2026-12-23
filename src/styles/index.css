@@ -107,6 +107,17 @@
   }
 }
 
+/* One snowflake of the greeting bar's snowfall. Each sets its own --drift, --pace and --wait inline
+   (see lib/snowflakes.ts). Falls once, never loops; Snowfall.tsx is hidden under reduced motion. */
+@keyframes snow-fall {
+  from { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
+  80% { opacity: 0.7; }
+  to { transform: translate(var(--drift), calc(100vh + 3rem)) rotate(180deg); opacity: 0; }
+}
+.snowflake {
+  animation: snow-fall calc(var(--motion-snow) * var(--pace)) linear calc(var(--motion-snow) * var(--wait)) both;
+}
+
 @layer base {
   /* scrollbar-gutter: the page keeps its width when the expanded assistant hides the scrollbar. */
   html { font-family: var(--font-sans); color: var(--ink); background: var(--white); scrollbar-gutter: stable; }
