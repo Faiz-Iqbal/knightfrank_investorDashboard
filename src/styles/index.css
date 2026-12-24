@@ -5,6 +5,28 @@
    gateway page is laid out to fill the window with no vertical scroll. */
 @custom-variant fit (@media (min-width: 1000px) and (min-height: 700px));
 
+/* "paper" = the comparison being printed. It applies only while the comparison table is on the page
+   (the table carries data-comparison), so printing any other page is left alone. */
+@custom-variant paper {
+  @media print {
+    body:has([data-comparison]) & {
+      @slot;
+    }
+  }
+}
+@page comparison {
+  size: A4 portrait;
+  margin: 12mm;
+}
+@media print {
+  /* Browsers drop background colours to save ink; the bars are backgrounds, so ask for them. */
+  body:has([data-comparison]) {
+    page: comparison;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
 /* Switch off Tailwind defaults so only brand values exist:
    no stock colours, no rounded corners, no shadows. */
 @theme {

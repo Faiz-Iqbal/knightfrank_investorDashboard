@@ -670,3 +670,42 @@ Entry format:
 - Checks: 446 tests (3 new), lint and build pass. Headless Chrome on the production build at 1440 and 390: repeat presses do not add flakes, the snow clears and can be played again, clicks pass through it, the page size does not change, no console errors. The button is hidden under reduced motion. Not verified: a real iPhone.
 - Tools / model: Claude (project thread), Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-24: Compare page, slice 1 of 5: saved compare list
+- Built (on the `preview` branch): the list behind the coming Compare page; nothing visible changes. `src/lib/compareList.ts` holds the rules (at most 3 ids, new ones last, a fourth refused) and reuses `removeId` and `sanitiseIds` from favourites. `src/store/compareStore.ts` saves the ids in localStorage under `compare`, syncs open tabs and keeps the list on Log Out. CLAUDE.md updated.
+- Checks: 474 tests (28 new), lint and build pass. No browser check: no page uses the store yet.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
+
+## 2026-12-24: Compare page, slice 2 of 5: property button and header tab
+- Built (on the `preview` branch): `CompareButton` beside the heart on the property page ("Compare", "Added to Compare", or a "Compare Is Full" link); a Compare item with its count in the header; and a protected `/compare` page that lists the added names, with empty, loading and error states. The comparison itself is slice 3. CLAUDE.md updated.
+- Checks: 483 tests (9 new), lint and build pass. Headless Chrome on the production build at 1440, 768, 390 and 360: add, remove, re-add, a fourth property, refresh, Log Out, a second tab, Tab, Enter and Space, the longest property name, no sideways scroll, no console errors. With counts of 12 and 3 the header stays on one row at every width tried (67px, 77px below 640px); the tightest is 33px to spare, at 640px, so no gap was changed. Not verified: a real phone, a screen reader, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
+
+## 2026-12-24: Compare page, slice 3 of 5: the desktop comparison
+- Built (on the `preview` branch): `/compare` shows 2 or 3 properties side by side at 768px and wider. `src/lib/comparison.ts` works out every row, tag and bar; `ComparisonTable` and `ComparisonCell` draw them in one real table whose names row stays at the top while scrolling. An X removes a property, one property shows an explanation, and phones keep the simple list. The property page says "Back to Compare". The button styles moved to `ui/button-variants.ts`, so a link can look like a button. CLAUDE.md and `readme.md` updated.
+- Known limit: UK sizes use mixed area measures. Two records give net sales area and one gross internal area, and the rest do not say. Size is ranked anyway, with the measure in the note under the figure. Price Per sqm has the same limit, without a note.
+- Checks: 523 tests (40 new), lint and build pass. Headless Chrome on the production build at 1440, 1024 and 768: two and three properties, the longest names, missing figures, a confidential record, passing rent beside a sample record, pinned names, no text outside its cell, no sideways scroll. Also removal from 3 to 0 with focus, View Property and back, the names Chrome gives a screen reader, the list at 390, and no console errors. Not verified: a real screen reader, a real tablet, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
+
+## 2026-12-24: Compare page, slice 4 of 5: controls and printable comparison
+- Built (on the `preview` branch): Add Property (a modal of the favourites not yet compared), Show Differences Only (hides rows that read the same and counts them) and Download Comparison (the browser's print window, A4 portrait, no package). The rules are `differencesOnly` in `src/lib/comparison.ts` and `addableFavourites` in `src/lib/compareList.ts`. The print styles use a `paper:` variant that applies only while the comparison table is on the page. CSS, not `useMediaQuery`, now chooses between the table and the phone list. CLAUDE.md updated.
+- Checks: 544 tests (21 new), lint and build pass. Headless Chrome on the production build at 1440, 1024, 768 and 390: adding from 0 to 3, focus, Esc, Close and Tab, the empty messages, changes from another browsing context while the modal is open, the checkbox by mouse and keyboard, no sideways scroll, no console errors. PDFs with 2 and 3 properties, differences only, a 390px window and the longest records: one page each; at 150% no row is cut. Two property pages and the UK dashboard print exactly as before. Not verified: the print window itself, a real screen reader, a real phone or tablet, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
+
+## 2026-12-24: Compare page, slice 5 of 5: phone layout and accessibility
+- Built (on the `preview` branch): below 768px, a comparison of two properties at a time (`ComparisonPhoneTable`), with a native picker for each column when there are three (`PropertyPicker`) and a pure rule for which two are shown (`src/lib/shownPair.ts`). All three controls now show on phones. On the property page, the heart and Compare button sit below the city line under 640px. The text shown with 0 or 1 property now mentions Add Property. CLAUDE.md and readme.md updated.
+- Accessibility fixes: text links on the Compare page and in its modal are 44px tall below 1024px; the property count is announced as a whole line, also to and from 0; buttons grow instead of cutting off their words when text is enlarged to 200%.
+- Known limits: the modals' shared Close button is 40.5px wide on phones (44px tall), left because every modal uses it. Show Differences Only compares two properties on a phone but all of them on paper. The longest names take three lines on a phone, four at 320px.
+- Checks: 563 tests (19 new), lint and build pass. Headless Chrome on the production build at 360, 390, 430 and 700: pick, swap, remove, add, another browsing context changing the list, pinned names, Tab order both ways, accessibility tree, contrast, live regions, reduced motion. Also 320px, 844x390, crossing 768px and 200% text. At 1440, 1024 and 768 the full table looks the same as before, and the comparison prints exactly as before. Not verified: a real screen reader, a real phone and its picker, the print window itself, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
+
+## 2026-12-24: 44px Close buttons on phones and tablets
+- Fixed (on the `preview` branch): below 1024px, Close is now 44x44 in every modal (was 40.5px wide) and in the Filters sheet (was 43 by 24.5px). This resolves the Close button limit in the slice 5 entry. The words and the content below them stay where they were (within 0.5px).
+- Checks: 563 tests, lint and build pass. Headless Chrome, old build against new, for all four modals and the Filters sheet at 390, 768 and 1023, and the modals at 1024 and 1440, where nothing changed. Not verified: a real phone, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]

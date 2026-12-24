@@ -26,10 +26,12 @@ Built:
 - Favourites (proof of concept, browser only): a heart on the property page, the header link with
   the saved count, and a `/favourites` page listing saved properties from every region (Remove per
   card, Clear All), shared between tabs and kept across refreshes.
+- Compare page (complete on the `preview` branch, not on `main` yet): up to 3 properties side by side,
+  two at a time on phones, with Add Property, Show Differences Only and a printable Download
+  Comparison.
 
-Not built: compare as a page, recently viewed, recommended for you, map view, follow-up suggestion
-chips in assistant replies, admin back-office. Data: only the UK has real records and photos (48);
-the other 47 are fictional, 6 to 8 per region, so every region has every asset class. Their photos
+Not built: recently viewed, recommended for you, map view, follow-up suggestion chips in assistant
+replies, admin back-office. Data: only the UK has real records and photos (48); the other 47 are fictional, 6 to 8 per region, so every region has every asset class. Their photos
 are chosen by asset class and may be shared between records, but not within one region.
 
 Account menu: Profile, Settings and Dark Mode are non-functional prototype placeholders (they
@@ -53,10 +55,12 @@ Every image needs a row in `docs/image-credits.md`; the stock photo credits are 
 - React + Vite + TypeScript (strict mode)
 - Tailwind CSS + shadcn/ui, lucide-react for icons
 - React Router (client-side routing)
-- Zustand for app state. The session and favourites stores are persisted to localStorage (keys
-  `session` and `favourites`); the favourites store also listens for the browser `storage` event
-  and rehydrates, so every open tab stays in sync. The assistant store is in memory only. Compare
-  and recently viewed stores do not exist yet (planned).
+- Zustand for app state. The session, favourites and compare stores are persisted to localStorage
+  (keys `session`, `favourites` and `compare`); the favourites and compare stores also listen for
+  the browser `storage` event and rehydrate, so every open tab stays in sync. The compare store
+  holds at most 3 property ids (`COMPARE_LIMIT` in `src/lib/compareList.ts`), oldest first; a fourth
+  is refused, and Log Out keeps the list. The assistant store is in memory
+  only. The recently viewed store does not exist yet (planned).
 - Static JSON dataset at `src/data/properties.json`, filtered client-side
 - No backend and no paid APIs. The AI assistant is a rule-based natural-language parser that runs in the browser
 - Hosting: Netlify (static). `public/_redirects` contains `/* /index.html 200`
@@ -134,7 +138,9 @@ Logo and tagline:
 Style rules:
 - Generous white space, disciplined grid, SQUARE corners everywhere (border-radius 0, per the brand
   guide), thin borders, no shadows, no gradients.
-- Header is white with the red logo, ink text and a thin bottom border. Below it, a full-width
+- Header is white with the red logo, ink text and a thin bottom border. Its items are Regions,
+  Favourites, Compare and Account, always on one row; Favourites and Compare always show their count
+  (0 included). Below 640px they are icon only (44px targets). Below it, a full-width
   black greeting bar ("Hi, {name}") with white text appears on every signed-in page. Never red
   text on black; anything focusable on black gets a white focus outline.
 - Photography does the visual work. Cards lead with metrics, not marketing text.
@@ -218,8 +224,13 @@ Style rules:
 4. Property detail: hero image, key metrics strip, summary, highlights, advisor (name in red),
    sticky action panel (Download Investment Memorandum, Request Access / Sign NDA, Speak to
    Knight Frank) with simple mock modals. The favourite heart (44px; black outline, red when
-   saved) sits beside the title. Opened from Favourites, the back link reads "Back to Favourites"
-   (`backLink` trusts only `/region/...` paths and exactly `/favourites`).
+   saved) sits beside the title, with the Compare button next to it; below 640px both take their own
+   row under the city and country line. The Compare button (44px, white, thin border, never red or solid black) has
+   three states: "Compare" adds the property, "Added to Compare" (check icon) removes it, also when
+   the list is full, and "Compare Is Full" is a link to `/compare`. Its words change, so it has no
+   `aria-pressed`. Opened from Favourites, the back link reads "Back to Favourites";
+   opened from Compare, "Back to Compare" (`backLink` trusts only `/region/...` paths and exactly
+   `/favourites` or `/compare`).
 5. AI assistant: a full-width AI search bar on the dashboard only, not on the gateway. There is
    no floating button and no slide-over panel. Details are in the "AI assistant" section below.
 6. Favourites (`/favourites`, protected): "Favourites" heading, "N Saved Opportunities across all
@@ -228,6 +239,34 @@ Style rules:
    card's footer on this page only (focus then moves to the heading). Loading, empty ("No Favourites Yet" with Browse Regions)
    and error states. The header Favourites link shows the count (0 included) and is the current
    page here.
+7. Compare (`/compare`, protected): one real table, a column per property, in three sections
+   (Returns, Income Security, The Property). The rules are pure, in `src/lib/comparison.ts`; the page
+   only draws them. The assistant's own compare table is separate.
+   - Tags are facts (Highest, Lowest, Longest, Largest), never advice. The tagged cell's bar is
+     black, the others stone; a bar is the figure divided by the largest in the row. Price Per sqm and
+     Occupancy have a tag but no bar.
+   - Only stated figures are ranked, and at least two are needed. A tie for the lead, judged on the
+     text shown, gets no tag.
+   - Net Income is ranked only when every stated figure has the same `incomeBasis`.
+   - Tenure shows "N years remaining" unless the tenure note already gives that number.
+   - The names row is sticky, so nothing around it may have a transform, an animation or an `overflow`.
+   - The X removes a property and moves focus to the heading. One property shows an explanation, not
+     a table.
+   - Add Property (secondary) opens a modal of the favourites not yet compared, newest first. When the
+     list is full it is disabled, with a visible note. It is the only control with 0 or 1 property.
+   - Show Differences Only hides rows where every property shows the same text, notes included, and
+     says how many. Page state only: not in the URL or the store.
+   - Download Comparison (the primary button) opens the browser's print window; no file is generated.
+     Print styles use the `paper:` variant in `index.css`, which applies only while the comparison
+     table is on the page, so other pages print as before. A4 portrait, no header or controls.
+   - Below 768px `ComparisonPhoneTable` shows two properties. With 3, each name is a native select;
+     picking the one in the other column swaps them. The pair rule is `src/lib/shownPair.ts`; the pair
+     is page state only. Tags, bars and Show Differences Only compare just those two, but the printed
+     page always holds every property.
+   - The phone table is a real table laid out with CSS grid, so its ARIA roles are written out: keep
+     them. Only the names are sticky there.
+   - The full table and the phone table are both in the page and CSS shows one, never `useMediaQuery`:
+     paper is narrower than 768px but needs the full table, with its photos already loaded.
 
 Build order (steps 1 to 6 are finished, and the property detail page is built too): 1 docs,
 2 filter engine and data (netIncomeUSD), 3 dashboard shell and cards, 4 filter rail and chips,
@@ -241,7 +280,7 @@ Use the brand tokens in this file, not the mockup's placeholder fonts. Placehold
 "[Investor Name]" becomes a demo investor name.
 
 Stretch (future work, in this order): favourites (done, browser-only proof of concept), compare
-(as a page), recently viewed, recommended for you, map view. Admin back-office is NOT built;
+(done, as a page), recently viewed, recommended for you, map view. Admin back-office is NOT built;
 describe it in the tech note.
 
 ## Data and domain rules
@@ -266,8 +305,8 @@ describe it in the tech note.
 - Asset classes: Industrial, Logistics & Data Centres; Retail; Offices; Hotels; Mixed Use; Other.
   "All" is a UI filter, not a data value. Only one asset class can be filtered at a time.
 - Display prices and net income in USD with a "USD" prefix ("USD 13.6m", `formatUSD`): cards,
-  Favourites, the compare table and the assistant's answers. The property page leads with USD and
-  shows the local figure as a muted line under it ("Local price: AED 445m", "Local income: £421k";
+  Favourites, the compare table and the assistant's answers. The property and Compare pages lead with
+  USD and show the local figure as a muted line under it ("Local price: AED 445m", "Local income: £421k";
   nothing extra for USD records). Amounts a user types are echoed as typed. A null USD figure shows
   "Not stated", never the local one.
 - Filter and sort price on `askingPriceUSD` and net income on `netIncomeUSD` so cross-currency
@@ -288,11 +327,11 @@ describe it in the tech note.
   `incomeProducing` (stated net income above zero) and `limit` (top N after sorting) come from the
   assistant, not the rail; they show as page chips, Apply keeps them and Clear All removes them.
 - Zustand holds only things that are not in the URL: session, favourites, compare list,
-  recently viewed, and the assistant thread and its expanded state (in memory only). Favourites
-  are the investor's own list, not the state of a view, so they are not in the URL; the
-  Favourites page has no filters or sort.
-- Routes: `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`.
-  Every page sets its tab title with `usePageTitle` (`src/lib/usePageTitle.ts`), as
+  recently viewed (planned), and the assistant thread and its expanded state (in memory only).
+  Favourites and the compare list are the investor's own lists, not the state of a view, so they
+  are not in the URL; the Favourites page has no filters or sort.
+- Routes: `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`,
+  `/compare` (protected). Every page sets its tab title with `usePageTitle` (`src/lib/usePageTitle.ts`), as
   "`<Page>` | Knight Frank": the region label on the dashboard, the property name on the property
   page ("Property" until it is known).
 - The persistent top bar appears on all authenticated pages. Changing a selector must

@@ -41,7 +41,13 @@ export function Modal({ open, title, onClose, fadeBackdrop = true, children }: P
         <h2 id={titleId} className="text-xl font-bold leading-snug">
           {title}
         </h2>
-        <Button type="button" variant="text" className="min-h-11 text-sm lg:min-h-0" onClick={onClose}>
+        {/* 44px for touch below 1024px; the extra width goes on the left, so the word keeps its edge. */}
+        <Button
+          type="button"
+          variant="text"
+          className="min-h-11 min-w-11 justify-end text-sm lg:min-h-0 lg:min-w-0"
+          onClick={onClose}
+        >
           Close
         </Button>
       </div>

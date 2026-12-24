@@ -204,4 +204,14 @@ describe('backLink', () => {
       expect(backLink(from, 'UK')).toEqual({ href: '/region/uk', label: 'Back to Results' })
     }
   })
+
+  it('goes back to the Compare page when the property was opened from there', () => {
+    expect(backLink('/compare', 'Asia')).toEqual({ href: '/compare', label: 'Back to Compare' })
+  })
+
+  it('trusts only the exact Compare path', () => {
+    for (const from of ['/compare/x', '/compare?x=1', '/compareX', '/compare/', '//compare', 'https://example.com/compare']) {
+      expect(backLink(from, 'UK')).toEqual({ href: '/region/uk', label: 'Back to Results' })
+    }
+  })
 })

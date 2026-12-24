@@ -36,7 +36,7 @@ Institutional investors don't browse property, they screen deals. The portal is 
 | AI assistant (rule-based, natural language to filters) | Built |
 | Property detail page | Built |
 | Compare side by side, in the assistant | Built |
-| Compare page | Not built |
+| Compare page | Built |
 | Favourites (saved in this browser only) | Built |
 | Recently viewed | Not built |
 | Mock IM download, NDA request and enquiry flow | Built |
