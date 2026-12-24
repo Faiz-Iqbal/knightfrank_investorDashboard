@@ -27,8 +27,8 @@ Built:
   the saved count, and a `/favourites` page listing saved properties from every region (Remove per
   card, Clear All), shared between tabs and kept across refreshes.
 
-Not built: compare as a page, recently viewed, recommended for you, map view, follow-up suggestion
-chips in assistant replies, admin back-office. Data: only the UK has real records and photos (48);
+Not built: compare as a page (in progress on the preview branch, saved list only), recently viewed,
+recommended for you, map view, follow-up suggestion chips in assistant replies, admin back-office. Data: only the UK has real records and photos (48);
 the other 47 are fictional, 6 to 8 per region, so every region has every asset class. Their photos
 are chosen by asset class and may be shared between records, but not within one region.
 
@@ -53,10 +53,12 @@ Every image needs a row in `docs/image-credits.md`; the stock photo credits are 
 - React + Vite + TypeScript (strict mode)
 - Tailwind CSS + shadcn/ui, lucide-react for icons
 - React Router (client-side routing)
-- Zustand for app state. The session and favourites stores are persisted to localStorage (keys
-  `session` and `favourites`); the favourites store also listens for the browser `storage` event
-  and rehydrates, so every open tab stays in sync. The assistant store is in memory only. Compare
-  and recently viewed stores do not exist yet (planned).
+- Zustand for app state. The session, favourites and compare stores are persisted to localStorage
+  (keys `session`, `favourites` and `compare`); the favourites and compare stores also listen for
+  the browser `storage` event and rehydrate, so every open tab stays in sync. The compare store
+  holds at most 3 property ids (`COMPARE_LIMIT` in `src/lib/compareList.ts`), oldest first; a fourth
+  is refused, and Log Out keeps the list. No page uses it yet. The assistant store is in memory
+  only. The recently viewed store does not exist yet (planned).
 - Static JSON dataset at `src/data/properties.json`, filtered client-side
 - No backend and no paid APIs. The AI assistant is a rule-based natural-language parser that runs in the browser
 - Hosting: Netlify (static). `public/_redirects` contains `/* /index.html 200`
@@ -241,7 +243,7 @@ Use the brand tokens in this file, not the mockup's placeholder fonts. Placehold
 "[Investor Name]" becomes a demo investor name.
 
 Stretch (future work, in this order): favourites (done, browser-only proof of concept), compare
-(as a page), recently viewed, recommended for you, map view. Admin back-office is NOT built;
+(as a page, in progress), recently viewed, recommended for you, map view. Admin back-office is NOT built;
 describe it in the tech note.
 
 ## Data and domain rules
@@ -288,9 +290,9 @@ describe it in the tech note.
   `incomeProducing` (stated net income above zero) and `limit` (top N after sorting) come from the
   assistant, not the rail; they show as page chips, Apply keeps them and Clear All removes them.
 - Zustand holds only things that are not in the URL: session, favourites, compare list,
-  recently viewed, and the assistant thread and its expanded state (in memory only). Favourites
-  are the investor's own list, not the state of a view, so they are not in the URL; the
-  Favourites page has no filters or sort.
+  recently viewed (planned), and the assistant thread and its expanded state (in memory only).
+  Favourites and the compare list are the investor's own lists, not the state of a view, so they
+  are not in the URL; the Favourites page has no filters or sort.
 - Routes: `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`.
   Every page sets its tab title with `usePageTitle` (`src/lib/usePageTitle.ts`), as
   "`<Page>` | Knight Frank": the region label on the dashboard, the property name on the property

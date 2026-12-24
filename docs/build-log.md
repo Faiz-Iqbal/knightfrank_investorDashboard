@@ -670,3 +670,9 @@ Entry format:
 - Checks: 446 tests (3 new), lint and build pass. Headless Chrome on the production build at 1440 and 390: repeat presses do not add flakes, the snow clears and can be played again, clicks pass through it, the page size does not change, no console errors. The button is hidden under reduced motion. Not verified: a real iPhone.
 - Tools / model: Claude (project thread), Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-24: Compare page, slice 1 of 5: saved compare list
+- Built (on the `preview` branch): the list behind the coming Compare page; nothing visible changes. `src/lib/compareList.ts` holds the rules (at most 3 ids, new ones last, a fourth refused) and reuses `removeId` and `sanitiseIds` from favourites. `src/store/compareStore.ts` saves the ids in localStorage under `compare`, syncs open tabs and keeps the list on Log Out. CLAUDE.md updated.
+- Checks: 474 tests (28 new), lint and build pass. No browser check: no page uses the store yet.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
