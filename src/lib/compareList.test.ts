@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { addToCompare, COMPARE_LIMIT, isCompareFull, sanitiseCompareIds, toggleCompare } from './compareList'
+import raw from '@/data/properties.json'
+import {
+  addableFavourites,
+  addToCompare,
+  COMPARE_LIMIT,
+  isCompareFull,
+  sanitiseCompareIds,
+  toggleCompare,
+} from './compareList'
+import type { Property } from '@/types/property'
 
 const full = ['a', 'b', 'c']
 
@@ -41,6 +50,25 @@ describe('toggleCompare', () => {
 
   it('does not add to a full list', () => {
     expect(toggleCompare(full, 'd')).toBe(full)
+  })
+})
+
+describe('addableFavourites', () => {
+  const properties = raw as unknown as Property[]
+  const addable = (favourites: string[], compared: string[]) =>
+    addableFavourites(favourites, compared, properties).map((p) => p.id)
+
+  it('keeps the favourites order, newest first', () => {
+    expect(addable(['me-003', 'uk-001', 'eu-002'], [])).toEqual(['me-003', 'uk-001', 'eu-002'])
+  })
+
+  it('leaves out properties already being compared', () => {
+    expect(addable(['me-003', 'uk-001', 'eu-002'], ['uk-001', 'as-001'])).toEqual(['me-003', 'eu-002'])
+    expect(addable(['uk-001'], ['uk-001'])).toEqual([])
+  })
+
+  it('skips ids that are not in the data', () => {
+    expect(addable(['gone-1', 'uk-001'], [])).toEqual(['uk-001'])
   })
 })
 

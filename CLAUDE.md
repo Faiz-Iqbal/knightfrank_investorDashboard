@@ -27,8 +27,8 @@ Built:
   the saved count, and a `/favourites` page listing saved properties from every region (Remove per
   card, Clear All), shared between tabs and kept across refreshes.
 - Compare page (on the `preview` branch, not on `main` yet): up to 3 properties side by side at 768px
-  and wider. Still to come: Add Property, Show Differences Only, Download Comparison and the phone
-  layout (phones show a simple list of names for now).
+  and wider, with Add Property, Show Differences Only and a printable Download Comparison. Still to
+  come: the phone layout (phones show Add Property and a simple list of names for now).
 
 Not built: recently viewed, recommended for you, map view, follow-up suggestion chips in assistant
 replies, admin back-office. Data: only the UK has real records and photos (48); the other 47 are fictional, 6 to 8 per region, so every region has every asset class. Their photos
@@ -252,6 +252,15 @@ Style rules:
    - The names row is sticky, so nothing around it may have a transform, an animation or an `overflow`.
    - The X removes a property and moves focus to the heading. One property shows an explanation, not
      a table.
+   - Add Property (secondary) opens a modal of the favourites not yet compared, newest first. When the
+     list is full it is disabled, with a visible note. It is the only control with 0 or 1 property.
+   - Show Differences Only hides rows where every property shows the same text, notes included, and
+     says how many. Page state only: not in the URL or the store.
+   - Download Comparison (the primary button) opens the browser's print window; no file is generated.
+     Print styles use the `paper:` variant in `index.css`, which applies only while the comparison
+     table is on the page, so other pages print as before. A4 portrait, no header or controls.
+   - The table and the phone list are both in the page and CSS shows one, never `useMediaQuery`: paper
+     is narrower than 768px but needs the table, with its photos already loaded.
 
 Build order (steps 1 to 6 are finished, and the property detail page is built too): 1 docs,
 2 filter engine and data (netIncomeUSD), 3 dashboard shell and cards, 4 filter rail and chips,

@@ -57,7 +57,7 @@ export function Header() {
 
   return (
     // The id lets the assistant's mobile sheet start just below the header.
-    <header id="site-header" className="border-b border-border bg-white py-4 text-ink">
+    <header id="site-header" className="border-b border-border bg-white py-4 text-ink paper:hidden">
       <PageContainer className="flex flex-wrap items-center justify-between gap-4">
       <Link to="/regions" aria-label="Knight Frank, regions">
         <Logo variant="red" />

@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { ComparisonTable } from '@/components/ComparisonTable'
 import raw from '@/data/properties.json'
+import { buildComparison } from '@/lib/comparison'
 import type { Property } from '@/types/property'
 
 // Server rendering is enough: these checks read the markup, and no DOM library is installed.
@@ -11,7 +12,7 @@ const pick = (...ids: string[]) => ids.map((id) => properties.find((p) => p.id =
 const render = (list: Property[]) =>
   renderToStaticMarkup(
     <MemoryRouter>
-      <ComparisonTable properties={list} onRemove={() => {}} />
+      <ComparisonTable properties={list} sections={buildComparison(list)} onRemove={() => {}} />
     </MemoryRouter>,
   )
 const all = (html: string, pattern: RegExp) => html.match(pattern) ?? []
@@ -58,7 +59,7 @@ describe('ComparisonTable', () => {
   })
 
   it('hides the bars from screen readers', () => {
-    const bars = all(html, /<div[^>]*class="mt-2 h-1 bg-surface"/g)
+    const bars = all(html, /<div[^>]*class="mt-2 h-1 bg-surface[^>]*>/g)
     expect(bars.length).toBeGreaterThan(0)
     for (const bar of bars) expect(bar).toContain('aria-hidden="true"')
   })

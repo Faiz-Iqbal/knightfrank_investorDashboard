@@ -689,3 +689,9 @@ Entry format:
 - Checks: 523 tests (40 new), lint and build pass. Headless Chrome on the production build at 1440, 1024 and 768: two and three properties, the longest names, missing figures, a confidential record, passing rent beside a sample record, pinned names, no text outside its cell, no sideways scroll. Also removal from 3 to 0 with focus, View Property and back, the names Chrome gives a screen reader, the list at 390, and no console errors. Not verified: a real screen reader, a real tablet, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-24: Compare page, slice 4 of 5: controls and printable comparison
+- Built (on the `preview` branch): Add Property (a modal of the favourites not yet compared), Show Differences Only (hides rows that read the same and counts them) and Download Comparison (the browser's print window, A4 portrait, no package). The rules are `differencesOnly` in `src/lib/comparison.ts` and `addableFavourites` in `src/lib/compareList.ts`. The print styles use a `paper:` variant that applies only while the comparison table is on the page. CSS, not `useMediaQuery`, now chooses between the table and the phone list. CLAUDE.md updated.
+- Checks: 544 tests (21 new), lint and build pass. Headless Chrome on the production build at 1440, 1024, 768 and 390: adding from 0 to 3, focus, Esc, Close and Tab, the empty messages, changes from another browsing context while the modal is open, the checkbox by mouse and keyboard, no sideways scroll, no console errors. PDFs with 2 and 3 properties, differences only, a 390px window and the longest records: one page each; at 150% no row is cut. Two property pages and the UK dashboard print exactly as before. Not verified: the print window itself, a real screen reader, a real phone or tablet, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]

@@ -6,7 +6,7 @@ import { DEMO_INVESTOR } from '@/data/demo-investor'
 // Anything focusable added here gets a white outline, because the default black one would vanish.
 export function GreetingBar() {
   return (
-    <div className="bg-primary text-sm text-white [&_:focus-visible]:outline-white">
+    <div className="bg-primary text-sm text-white paper:hidden [&_:focus-visible]:outline-white">
       <PageContainer className="flex h-11 items-center justify-between">
         <p>Hi, {DEMO_INVESTOR.name}</p>
         <SnowButton />

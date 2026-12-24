@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMoney, formatPricePerSqm, formatSize, formatUSD, formatYield } from './format'
+import { formatDate, formatMoney, formatPricePerSqm, formatSize, formatUSD, formatYield } from './format'
 
 describe('formatYield', () => {
   it('shows one decimal place with a percent sign', () => {
@@ -51,6 +51,12 @@ describe('formatUSD', () => {
 
   it('rounds up into the next unit', () => {
     expect(formatUSD(999_500)).toBe('USD 1m')
+  })
+})
+
+describe('formatDate', () => {
+  it('writes the month in words', () => {
+    expect(formatDate(new Date(2026, 11, 4))).toBe('4 December 2026')
   })
 })
 

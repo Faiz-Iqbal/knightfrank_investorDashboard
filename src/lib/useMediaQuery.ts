@@ -16,8 +16,5 @@ export function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches)
 }
 
-/** Tablet and wider: the Compare page has room for its side-by-side table. */
-export const TABLET_QUERY = '(min-width: 768px)'
-
 /** The desktop layout: the filter rail shows and the expanded conversation covers the cards. */
 export const DESKTOP_QUERY = '(min-width: 1024px)'

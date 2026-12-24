@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import raw from '@/data/properties.json'
-import { buildComparison, type FigureCell } from './comparison'
+import { buildComparison, differencesOnly, type FigureCell } from './comparison'
 import type { Property } from '@/types/property'
 
 const properties = raw as unknown as Property[]
@@ -222,6 +222,48 @@ describe('buildComparison: tenure', () => {
   it('adds nothing when the term is not stated, or the property is freehold', () => {
     expect(notes(real('uk-028'))).toEqual(['Long leasehold (term not stated)'])
     expect(notes(base)).toEqual([])
+  })
+})
+
+describe('differencesOnly', () => {
+  const show = (...list: Property[]) => {
+    const { sections, hidden } = differencesOnly(buildComparison(list))
+    return { titles: sections.map((s) => s.title), keys: sections.flatMap((s) => s.rows.map((r) => r.key)), hidden }
+  }
+
+  it('hides every row where all properties say the same, and counts them', () => {
+    const { keys, hidden } = show(base, make({ yieldPct: 8, occupancyPct: 90 }))
+    expect(keys).toEqual(['yield', 'occupancy'])
+    expect(hidden).toBe(10)
+  })
+
+  it('hides a section with no rows left, heading and all', () => {
+    expect(show(base, make({ yieldPct: 8 })).titles).toEqual(['Returns'])
+    expect(show(base, base)).toEqual({ titles: [], keys: [], hidden: 12 })
+  })
+
+  it('keeps a row with the same value but a different note', () => {
+    expect(show(base, make({ incomeBasis: 'Passing rent' })).keys).toEqual(['income'])
+  })
+
+  it('hides a row nobody states, and keeps one that only some state', () => {
+    const none = make({ occupancyPct: null })
+    expect(show(none, none).keys).not.toContain('occupancy')
+    expect(show(none, base).keys).toEqual(['occupancy'])
+  })
+
+  it('compares highlights and advisors by their text', () => {
+    const other = make({ highlights: ['Rail connection on site'], advisor: { ...base.advisor, phone: '+44 20 7946 0101' } })
+    expect(show(base, other).keys).toEqual(['highlights', 'advisor'])
+  })
+
+  it('keeps a row when only one of three differs', () => {
+    expect(show(base, base, make({ tenure: 'Leasehold' })).keys).toEqual(['tenure'])
+  })
+
+  it('leaves tags and bars as they were', () => {
+    const all = buildComparison([base, make({ yieldPct: 8 })])
+    expect(differencesOnly(all).sections[0].rows[0]).toBe(all[0].rows[0])
   })
 })
 

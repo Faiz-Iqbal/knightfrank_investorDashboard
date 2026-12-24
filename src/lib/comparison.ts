@@ -122,6 +122,34 @@ function sameIncomeBasis(properties: Property[]): boolean {
   return new Set(bases).size <= 1
 }
 
+/** Everything a cell says, as one string. The tag is left out: it follows from the figures. */
+function cellTexts(row: ComparisonRow): string[] {
+  switch (row.kind) {
+    case 'highlights':
+      return row.cells.map((highlights) => highlights.join('\n'))
+    case 'advisor':
+      return row.cells.map((advisor) => `${advisor.name}\n${advisor.phone}`)
+    case 'figures':
+      return row.cells.map((cell) => [cell.value, ...cell.notes].join('\n'))
+  }
+}
+
+export interface Differences {
+  sections: ComparisonSection[]
+  /** How many rows were left out because every property says the same. */
+  hidden: number
+}
+
+/** Only the rows where the properties differ. A section with nothing left goes, heading and all. */
+export function differencesOnly(sections: ComparisonSection[]): Differences {
+  const differs = (row: ComparisonRow) => new Set(cellTexts(row)).size > 1
+  const count = (list: ComparisonSection[]) => list.reduce((n, s) => n + s.rows.length, 0)
+  const kept = sections
+    .map((s) => ({ ...s, rows: s.rows.filter(differs) }))
+    .filter((s) => s.rows.length > 0)
+  return { sections: kept, hidden: count(sections) - count(kept) }
+}
+
 export function buildComparison(properties: Property[]): ComparisonSection[] {
   const row = (base: RowBase, text: (p: Property) => Text, ranking?: Ranking) =>
     figureRow(properties, base, text, ranking)

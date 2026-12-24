@@ -1,6 +1,7 @@
 // The rules for the compare list, kept pure so they are unit-tested without the store or a browser.
 // The list holds property ids, oldest first, so a new property never moves the columns already there.
-import { removeId, sanitiseIds } from '@/lib/favourites'
+import { removeId, sanitiseIds, savedProperties } from '@/lib/favourites'
+import type { Property } from '@/types/property'
 
 /** The most properties that can be compared at once. */
 export const COMPARE_LIMIT = 3
@@ -17,6 +18,11 @@ export function addToCompare(ids: string[], id: string): string[] {
 /** Removing always works, so a full list can be changed. */
 export function toggleCompare(ids: string[], id: string): string[] {
   return ids.includes(id) ? removeId(ids, id) : addToCompare(ids, id)
+}
+
+/** The favourites that can still be added: newest first, without those already being compared. */
+export function addableFavourites(favouriteIds: string[], compareIds: string[], properties: Property[]): Property[] {
+  return savedProperties(favouriteIds, properties).filter((p) => !compareIds.includes(p.id))
 }
 
 /** Whatever came out of localStorage, as a clean list within the limit. Cleaned first, so junk does not use up a place. */
