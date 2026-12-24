@@ -113,18 +113,19 @@ export default function PropertyDetailPage() {
         </Link>
 
         <div className={cn('flex flex-col gap-2', reveal.title)}>
-          {/* Below 640px the buttons take their own row, so a long name keeps the full width. Above it,
-              min-w-0 lets the name wrap beside them instead of pushing them off the row. */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-            <h1 className="min-w-0 wrap-break-word font-serif text-4xl leading-tight md:text-[44px]">{p.name}</h1>
-            <div className="flex shrink-0 items-center gap-2">
+          {/* Below 640px the buttons take their own row under the city, so a long name keeps the full
+              width. Above it they sit beside the name, in the grid's second column, and minmax(0,1fr)
+              lets the name wrap instead of pushing them off the row. */}
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-x-4">
+            <h1 className="wrap-break-word font-serif text-4xl leading-tight md:text-[44px]">{p.name}</h1>
+            <p className="text-muted sm:col-span-2">
+              {p.city}, {p.country}
+            </p>
+            <div className="flex items-center gap-2 pt-1 sm:col-start-2 sm:row-start-1 sm:pt-0">
               <FavouriteButton saved={saved} onToggle={() => toggleFavourite(p.id)} />
               <CompareButton added={added} full={compareFull} onToggle={() => toggleCompared(p.id)} />
             </div>
           </div>
-          <p className="text-muted">
-            {p.city}, {p.country}
-          </p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
             <span className="border border-border-strong px-2 py-0.5 text-xs text-ink">{p.assetClass}</span>
             <span className="text-sm text-muted">{p.subType}</span>

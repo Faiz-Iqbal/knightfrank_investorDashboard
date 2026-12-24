@@ -4,7 +4,7 @@ import { ComparisonControls } from '@/components/ComparisonControls'
 
 // Server rendering is enough: these checks read the markup, and no DOM library is installed.
 const noop = () => {}
-const render = (count: number, differencesOnly = false, hiddenRows = 0) =>
+const render = (count: number, differencesOnly = false, hiddenRows = 0, hiddenRowsOnPhone = hiddenRows) =>
   renderToStaticMarkup(
     <ComparisonControls
       ids={['a', 'b', 'c'].slice(0, count)}
@@ -12,6 +12,7 @@ const render = (count: number, differencesOnly = false, hiddenRows = 0) =>
       differencesOnly={differencesOnly}
       onDifferencesOnly={noop}
       hiddenRows={hiddenRows}
+      hiddenRowsOnPhone={hiddenRowsOnPhone}
       onDownload={noop}
     />,
   )
@@ -53,9 +54,21 @@ describe('ComparisonControls', () => {
   it('says how many rows are hidden, in a polite live region that is always there', () => {
     const status = (html: string) => html.match(/<p role="status"[^>]*>(.*?)<\/p>/)?.[1]
     expect(status(render(2))).toBe('')
-    expect(status(render(2, true, 4))).toBe('4 matching rows hidden')
-    expect(status(render(2, true, 1))).toBe('1 matching row hidden')
+    expect(status(render(2, true, 4))).toContain('>4 matching rows hidden<')
+    expect(status(render(2, true, 1))).toContain('>1 matching row hidden<')
     expect(status(render(1, true, 12))).toBe('')
+  })
+
+  it('counts the two on screen on a phone, and every property above that', () => {
+    const html = render(3, true, 2, 5)
+    expect(html).toContain('<span class="md:hidden">5 matching rows hidden</span>')
+    expect(html).toContain('<span class="hidden md:inline">2 matching rows hidden</span>')
+  })
+
+  it('shows every control on a phone too', () => {
+    for (const control of [...buttons(render(3)), ...(render(3).match(/<label[^>]*>/g) ?? [])]) {
+      expect(control).not.toMatch(/class="[^"]*\bhidden\b/)
+    }
   })
 
   it('ticks a real checkbox', () => {

@@ -39,7 +39,7 @@ export function AddPropertyList({ addable, hasFavourites, full, onAdd }: Props) 
             ? 'Every favourite is already in this comparison. To add another property, open it and select Compare.'
             : 'Open a property and select the heart to save it here, or select Compare to add it straight away.'}
         </p>
-        <Link to="/regions" className={textLinkClass}>
+        <Link to="/regions" className={`${textLinkClass} inline-flex min-h-11 items-center lg:min-h-0`}>
           Browse Regions
         </Link>
       </div>

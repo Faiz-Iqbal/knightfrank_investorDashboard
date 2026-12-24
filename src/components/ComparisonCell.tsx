@@ -41,12 +41,13 @@ export function ComparisonCell({ row, index }: Props) {
   const large = row.key === 'yield' && value !== NOT_STATED
   return (
     <div className="flex flex-col gap-0.5 paper:gap-0">
-      <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+      {/* Tighter on a phone, so the longest price and its tag fit on one line at 390px. */}
+      <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 paper:gap-x-2.5 md:gap-x-2.5">
         <span className={cn('min-w-0', large ? 'font-serif text-4xl leading-none paper:text-2xl paper:leading-none' : valueClass)}>
           {value}
         </span>
         {tag && (
-          <span className="border border-primary px-1.5 py-0.5 text-xs text-ink paper:px-1 paper:py-0 paper:text-[10px]">
+          <span className="border border-primary px-1 py-0.5 text-xs text-ink md:px-1.5 paper:px-1 paper:py-0 paper:text-[10px]">
             {tag}
           </span>
         )}

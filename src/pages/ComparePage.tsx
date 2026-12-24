@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { Link } from 'react-router'
 import { AddPropertyList } from '@/components/AddPropertyList'
 import { ComparisonControls } from '@/components/ComparisonControls'
+import { ComparisonPhoneTable } from '@/components/ComparisonPhoneTable'
 import { ComparisonPrintHeader } from '@/components/ComparisonPrintHeader'
 import { ComparisonTable } from '@/components/ComparisonTable'
 import { Modal } from '@/components/Modal'
@@ -14,10 +15,15 @@ import { addableFavourites, isCompareFull } from '@/lib/compareList'
 import { buildComparison, differencesOnly } from '@/lib/comparison'
 import { savedProperties } from '@/lib/favourites'
 import { COMPARE_PATH, propertyHref } from '@/lib/propertyDetail'
+import { pickShown, shownPair } from '@/lib/shownPair'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { useProperties } from '@/lib/useProperties'
+import { cn } from '@/lib/utils'
 import { useCompareStore } from '@/store/compareStore'
 import { useFavouritesStore } from '@/store/favouritesStore'
+
+// A text link that stands on its own line: 44px tall for touch below 1024px.
+const tapClass = 'inline-flex min-h-11 items-center lg:min-h-0'
 
 export default function ComparePage() {
   usePageTitle('Compare')
@@ -37,6 +43,16 @@ export default function ComparePage() {
   const compared = useMemo(() => savedProperties(ids, properties), [ids, properties])
   const all = useMemo(() => buildComparison(compared), [compared])
   const differences = useMemo(() => differencesOnly(all), [all])
+
+  // The two on screen on a phone. The list can change here or in another tab, so the pair is brought
+  // up to date while rendering: React starts again with the new pair before anything is drawn.
+  const [pair, setPair] = useState<string[]>([])
+  const currentPair = shownPair(compared.map((p) => p.id), pair)
+  if (currentPair !== pair) setPair(currentPair)
+  const shown = useMemo(() => savedProperties(currentPair, properties), [currentPair, properties])
+  // Built from those two alone, so the tags and bars compare only what is on screen.
+  const shownAll = useMemo(() => buildComparison(shown), [shown])
+  const shownDifferences = useMemo(() => differencesOnly(shownAll), [shownAll])
 
   // Once the data is in, ids that are no longer in it are dropped, so they do not use up a place.
   // Never on an error: missing data is not the same as a missing property.
@@ -89,14 +105,20 @@ export default function ComparePage() {
             >
               Compare
             </h1>
-            {count > 0 && (
-              <p aria-live="polite" className="paper:text-xs">
-                <b>
-                  {count} {count === 1 ? 'Opportunity' : 'Opportunities'}
-                </b>
-                {count > 1 && <span className="hidden paper:inline md:inline"> side by side</span>}
-              </p>
-            )}
+            {/* Always in the page, so a screen reader hears every change, to 0 and from 0 too; atomic,
+                so it hears the whole line and not just the new number. */}
+            <p aria-live="polite" aria-atomic="true" className={cn('paper:text-xs', count === 0 && 'sr-only')}>
+              <b>
+                {count} {count === 1 ? 'Opportunity' : 'Opportunities'}
+              </b>
+              {count === 2 && ' side by side'}
+              {count > 2 && (
+                <>
+                  <span className="paper:hidden md:hidden">, two shown at a time</span>
+                  <span className="hidden paper:inline md:inline"> side by side</span>
+                </>
+              )}
+            </p>
           </div>
           {status === 'ready' && (
             <ComparisonControls
@@ -106,6 +128,7 @@ export default function ComparePage() {
               differencesOnly={onlyDifferences}
               onDifferencesOnly={setOnlyDifferences}
               hiddenRows={differences.hidden}
+              hiddenRowsOnPhone={shownDifferences.hidden}
               onDownload={download}
             />
           )}
@@ -114,8 +137,10 @@ export default function ComparePage() {
         {count === 0 && (
           <div className="flex flex-col items-start gap-3 border border-border bg-surface p-8">
             <p className="text-lg font-bold">Nothing to Compare Yet</p>
-            <p className="text-muted">Open a property and select Compare to add it here.</p>
-            <Link to="/regions" className={textLinkClass}>
+            <p className="text-muted">
+              Use Add Property to choose from your favourites, or open a property and select Compare.
+            </p>
+            <Link to="/regions" className={cn(textLinkClass, tapClass)}>
               Browse Regions
             </Link>
           </div>
@@ -138,7 +163,10 @@ export default function ComparePage() {
           <div className="flex flex-col items-start gap-6 border border-border bg-surface p-8">
             <div className="flex w-full items-start justify-between gap-4">
               <div className="min-w-0">
-                <Link to={propertyHref(only.id, COMPARE_PATH)} className={`${textLinkClass} wrap-break-word text-lg`}>
+                <Link
+                  to={propertyHref(only.id, COMPARE_PATH)}
+                  className={cn(textLinkClass, tapClass, '-mt-2 max-w-full text-lg lg:mt-0')}
+                >
                   {only.name}
                 </Link>
                 <p className="pt-1 text-sm text-muted">
@@ -149,18 +177,19 @@ export default function ComparePage() {
             </div>
             <div className="flex flex-col items-start gap-3">
               <p className="text-muted">
-                A comparison needs at least two properties. Open another property and select Compare.
+                A comparison needs at least two properties. Use Add Property to choose from your favourites, or open
+                another property and select Compare.
               </p>
-              <Link to="/regions" className={textLinkClass}>
+              <Link to="/regions" className={cn(textLinkClass, tapClass)}>
                 Browse Regions
               </Link>
             </div>
           </div>
         )}
 
-        {/* The table and the phone list are both in the page and CSS shows one, because paper is
-            narrower than 768px but needs the table, with its photos already loaded. What is hidden
-            is hidden from screen readers too. */}
+        {/* Both tables are in the page and CSS shows one, because paper is narrower than 768px but needs
+            the full table, with its photos already loaded. What is hidden is hidden from screen
+            readers too. */}
         {count > 1 && status === 'ready' && (
           <>
             <ComparisonTable
@@ -169,18 +198,14 @@ export default function ComparePage() {
               onRemove={removeOne}
               className="hidden paper:table md:table"
             />
-            <ul className="flex flex-col gap-3 paper:hidden md:hidden">
-              {compared.map((p) => (
-                <li key={p.id}>
-                  <Link
-                    to={propertyHref(p.id, COMPARE_PATH)}
-                    className={`${textLinkClass} inline-flex min-h-11 items-center`}
-                  >
-                    {p.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <ComparisonPhoneTable
+              shown={shown}
+              compared={compared}
+              sections={onlyDifferences ? shownDifferences.sections : shownAll}
+              onPick={(column, id) => setPair(pickShown(currentPair, column, id))}
+              onRemove={removeOne}
+              className="paper:hidden md:hidden"
+            />
           </>
         )}
 

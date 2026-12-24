@@ -26,9 +26,9 @@ Built:
 - Favourites (proof of concept, browser only): a heart on the property page, the header link with
   the saved count, and a `/favourites` page listing saved properties from every region (Remove per
   card, Clear All), shared between tabs and kept across refreshes.
-- Compare page (on the `preview` branch, not on `main` yet): up to 3 properties side by side at 768px
-  and wider, with Add Property, Show Differences Only and a printable Download Comparison. Still to
-  come: the phone layout (phones show Add Property and a simple list of names for now).
+- Compare page (complete on the `preview` branch, not on `main` yet): up to 3 properties side by side,
+  two at a time on phones, with Add Property, Show Differences Only and a printable Download
+  Comparison.
 
 Not built: recently viewed, recommended for you, map view, follow-up suggestion chips in assistant
 replies, admin back-office. Data: only the UK has real records and photos (48); the other 47 are fictional, 6 to 8 per region, so every region has every asset class. Their photos
@@ -225,7 +225,7 @@ Style rules:
    sticky action panel (Download Investment Memorandum, Request Access / Sign NDA, Speak to
    Knight Frank) with simple mock modals. The favourite heart (44px; black outline, red when
    saved) sits beside the title, with the Compare button next to it; below 640px both take their own
-   row under the title. The Compare button (44px, white, thin border, never red or solid black) has
+   row under the city and country line. The Compare button (44px, white, thin border, never red or solid black) has
    three states: "Compare" adds the property, "Added to Compare" (check icon) removes it, also when
    the list is full, and "Compare Is Full" is a link to `/compare`. Its words change, so it has no
    `aria-pressed`. Opened from Favourites, the back link reads "Back to Favourites";
@@ -259,8 +259,14 @@ Style rules:
    - Download Comparison (the primary button) opens the browser's print window; no file is generated.
      Print styles use the `paper:` variant in `index.css`, which applies only while the comparison
      table is on the page, so other pages print as before. A4 portrait, no header or controls.
-   - The table and the phone list are both in the page and CSS shows one, never `useMediaQuery`: paper
-     is narrower than 768px but needs the table, with its photos already loaded.
+   - Below 768px `ComparisonPhoneTable` shows two properties. With 3, each name is a native select;
+     picking the one in the other column swaps them. The pair rule is `src/lib/shownPair.ts`; the pair
+     is page state only. Tags, bars and Show Differences Only compare just those two, but the printed
+     page always holds every property.
+   - The phone table is a real table laid out with CSS grid, so its ARIA roles are written out: keep
+     them. Only the names are sticky there.
+   - The full table and the phone table are both in the page and CSS shows one, never `useMediaQuery`:
+     paper is narrower than 768px but needs the full table, with its photos already loaded.
 
 Build order (steps 1 to 6 are finished, and the property detail page is built too): 1 docs,
 2 filter engine and data (netIncomeUSD), 3 dashboard shell and cards, 4 filter rail and chips,
@@ -274,7 +280,7 @@ Use the brand tokens in this file, not the mockup's placeholder fonts. Placehold
 "[Investor Name]" becomes a demo investor name.
 
 Stretch (future work, in this order): favourites (done, browser-only proof of concept), compare
-(as a page, in progress), recently viewed, recommended for you, map view. Admin back-office is NOT built;
+(done, as a page), recently viewed, recommended for you, map view. Admin back-office is NOT built;
 describe it in the tech note.
 
 ## Data and domain rules

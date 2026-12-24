@@ -11,14 +11,18 @@ interface Props {
   onAdd: () => void
   differencesOnly: boolean
   onDifferencesOnly: (on: boolean) => void
-  /** Rows hidden by Show Differences Only. */
+  /** Rows hidden by Show Differences Only, comparing every property. */
   hiddenRows: number
+  /** The same below 768px, where only two properties are on screen. */
+  hiddenRowsOnPhone: number
   onDownload: () => void
 }
 
+const hiddenText = (rows: number) => `${rows} matching ${rows === 1 ? 'row' : 'rows'} hidden`
+
 // The page passes the state in, so each state is plain to test. Never printed.
 // With fewer than two properties there is nothing to compare or download, so only Add Property shows.
-// Below 768px it is also on its own, because the table is not shown there.
+// Below 768px the controls are stacked at full width.
 export function ComparisonControls({
   ids,
   addRef,
@@ -26,6 +30,7 @@ export function ComparisonControls({
   differencesOnly,
   onDifferencesOnly,
   hiddenRows,
+  hiddenRowsOnPhone,
   onDownload,
 }: Props) {
   const uid = useId()
@@ -34,9 +39,9 @@ export function ComparisonControls({
 
   return (
     <div className="flex flex-col gap-2 paper:hidden lg:items-end">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:justify-end">
+      <div className="flex flex-col gap-x-6 gap-y-3 md:flex-row md:flex-wrap md:items-center lg:justify-end">
         {comparing && (
-          <label className="hidden min-h-11 cursor-pointer items-center gap-2.5 text-[15px] md:flex">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2.5 self-start text-[15px] md:self-auto">
             {/* A real checkbox, drawn square and black; the tick lies on top and ignores the pointer. */}
             <span className="relative flex size-5 shrink-0">
               <input
@@ -56,6 +61,7 @@ export function ComparisonControls({
         <Button
           ref={addRef}
           variant="secondary"
+          className="h-auto min-h-12 py-2"
           disabled={full}
           aria-describedby={full ? `${uid}-full` : undefined}
           onClick={onAdd}
@@ -64,7 +70,8 @@ export function ComparisonControls({
           Add Property
         </Button>
         {comparing && (
-          <Button className="hidden md:inline-flex" aria-describedby={`${uid}-print`} onClick={onDownload}>
+          // Grows instead of cutting its words off when a reader has made the text larger.
+          <Button className="h-auto min-h-12 py-2" aria-describedby={`${uid}-print`} onClick={onDownload}>
             Download Comparison
           </Button>
         )}
@@ -77,14 +84,18 @@ export function ComparisonControls({
           </p>
         )}
         {comparing && (
-          <p id={`${uid}-print`} className="hidden md:block">
-            Opens your print window. Choose Save as PDF.
-          </p>
+          <p id={`${uid}-print`}>Opens your print window. Choose Save as PDF.</p>
         )}
         {/* Always in the page, even when empty, so a screen reader hears the words when they appear.
-            The negative margin takes back the gap an empty one would leave. */}
+            The negative margin takes back the gap an empty one would leave. CSS shows one of the two
+            counts, as it does with the two tables. */}
         <p role="status" className="text-ink empty:-ml-6">
-          {comparing && differencesOnly && `${hiddenRows} matching ${hiddenRows === 1 ? 'row' : 'rows'} hidden`}
+          {comparing && differencesOnly && (
+            <>
+              <span className="md:hidden">{hiddenText(hiddenRowsOnPhone)}</span>
+              <span className="hidden md:inline">{hiddenText(hiddenRows)}</span>
+            </>
+          )}
         </p>
       </div>
     </div>
