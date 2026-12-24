@@ -682,3 +682,10 @@ Entry format:
 - Checks: 483 tests (9 new), lint and build pass. Headless Chrome on the production build at 1440, 768, 390 and 360: add, remove, re-add, a fourth property, refresh, Log Out, a second tab, Tab, Enter and Space, the longest property name, no sideways scroll, no console errors. With counts of 12 and 3 the header stays on one row at every width tried (67px, 77px below 640px); the tightest is 33px to spare, at 640px, so no gap was changed. Not verified: a real phone, a screen reader, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-24: Compare page, slice 3 of 5: the desktop comparison
+- Built (on the `preview` branch): `/compare` shows 2 or 3 properties side by side at 768px and wider. `src/lib/comparison.ts` works out every row, tag and bar; `ComparisonTable` and `ComparisonCell` draw them in one real table whose names row stays at the top while scrolling. An X removes a property, one property shows an explanation, and phones keep the simple list. The property page says "Back to Compare". The button styles moved to `ui/button-variants.ts`, so a link can look like a button. CLAUDE.md and `readme.md` updated.
+- Known limit: UK sizes use mixed area measures. Two records give net sales area and one gross internal area, and the rest do not say. Size is ranked anyway, with the measure in the note under the figure. Price Per sqm has the same limit, without a note.
+- Checks: 523 tests (40 new), lint and build pass. Headless Chrome on the production build at 1440, 1024 and 768: two and three properties, the longest names, missing figures, a confidential record, passing rent beside a sample record, pinned names, no text outside its cell, no sideways scroll. Also removal from 3 to 0 with focus, View Property and back, the names Chrome gives a screen reader, the list at 390, and no console errors. Not verified: a real screen reader, a real tablet, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]

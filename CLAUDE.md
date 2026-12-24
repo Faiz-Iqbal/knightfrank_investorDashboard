@@ -26,11 +26,12 @@ Built:
 - Favourites (proof of concept, browser only): a heart on the property page, the header link with
   the saved count, and a `/favourites` page listing saved properties from every region (Remove per
   card, Clear All), shared between tabs and kept across refreshes.
+- Compare page (on the `preview` branch, not on `main` yet): up to 3 properties side by side at 768px
+  and wider. Still to come: Add Property, Show Differences Only, Download Comparison and the phone
+  layout (phones show a simple list of names for now).
 
-Not built: compare as a page (in progress on the preview branch: the saved list, the button on the
-property page, the header tab and a simple `/compare` page that lists the names exist; the
-side-by-side comparison itself does not), recently viewed, recommended for you, map view, follow-up suggestion chips in assistant replies, admin back-office. Data: only the UK has real records and photos (48);
-the other 47 are fictional, 6 to 8 per region, so every region has every asset class. Their photos
+Not built: recently viewed, recommended for you, map view, follow-up suggestion chips in assistant
+replies, admin back-office. Data: only the UK has real records and photos (48); the other 47 are fictional, 6 to 8 per region, so every region has every asset class. Their photos
 are chosen by asset class and may be shared between records, but not within one region.
 
 Account menu: Profile, Settings and Dark Mode are non-functional prototype placeholders (they
@@ -227,8 +228,9 @@ Style rules:
    row under the title. The Compare button (44px, white, thin border, never red or solid black) has
    three states: "Compare" adds the property, "Added to Compare" (check icon) removes it, also when
    the list is full, and "Compare Is Full" is a link to `/compare`. Its words change, so it has no
-   `aria-pressed`. Opened from Favourites, the back link reads "Back to Favourites"
-   (`backLink` trusts only `/region/...` paths and exactly `/favourites`).
+   `aria-pressed`. Opened from Favourites, the back link reads "Back to Favourites";
+   opened from Compare, "Back to Compare" (`backLink` trusts only `/region/...` paths and exactly
+   `/favourites` or `/compare`).
 5. AI assistant: a full-width AI search bar on the dashboard only, not on the gateway. There is
    no floating button and no slide-over panel. Details are in the "AI assistant" section below.
 6. Favourites (`/favourites`, protected): "Favourites" heading, "N Saved Opportunities across all
@@ -237,6 +239,19 @@ Style rules:
    card's footer on this page only (focus then moves to the heading). Loading, empty ("No Favourites Yet" with Browse Regions)
    and error states. The header Favourites link shows the count (0 included) and is the current
    page here.
+7. Compare (`/compare`, protected): one real table, a column per property, in three sections
+   (Returns, Income Security, The Property). The rules are pure, in `src/lib/comparison.ts`; the page
+   only draws them. The assistant's own compare table is separate.
+   - Tags are facts (Highest, Lowest, Longest, Largest), never advice. The tagged cell's bar is
+     black, the others stone; a bar is the figure divided by the largest in the row. Price Per sqm and
+     Occupancy have a tag but no bar.
+   - Only stated figures are ranked, and at least two are needed. A tie for the lead, judged on the
+     text shown, gets no tag.
+   - Net Income is ranked only when every stated figure has the same `incomeBasis`.
+   - Tenure shows "N years remaining" unless the tenure note already gives that number.
+   - The names row is sticky, so nothing around it may have a transform, an animation or an `overflow`.
+   - The X removes a property and moves focus to the heading. One property shows an explanation, not
+     a table.
 
 Build order (steps 1 to 6 are finished, and the property detail page is built too): 1 docs,
 2 filter engine and data (netIncomeUSD), 3 dashboard shell and cards, 4 filter rail and chips,
@@ -275,8 +290,8 @@ describe it in the tech note.
 - Asset classes: Industrial, Logistics & Data Centres; Retail; Offices; Hotels; Mixed Use; Other.
   "All" is a UI filter, not a data value. Only one asset class can be filtered at a time.
 - Display prices and net income in USD with a "USD" prefix ("USD 13.6m", `formatUSD`): cards,
-  Favourites, the compare table and the assistant's answers. The property page leads with USD and
-  shows the local figure as a muted line under it ("Local price: AED 445m", "Local income: £421k";
+  Favourites, the compare table and the assistant's answers. The property and Compare pages lead with
+  USD and show the local figure as a muted line under it ("Local price: AED 445m", "Local income: £421k";
   nothing extra for USD records). Amounts a user types are echoed as typed. A null USD figure shows
   "Not stated", never the local one.
 - Filter and sort price on `askingPriceUSD` and net income on `netIncomeUSD` so cross-currency

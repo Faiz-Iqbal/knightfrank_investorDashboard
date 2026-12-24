@@ -57,6 +57,11 @@ export function formatYears(n: number): string {
   return `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 }).format(n)} years`
 }
 
+/** "USD 1,735": a price per sqm is small, so it is a whole number, never compacted to "USD 2k". */
+export function formatPricePerSqm(usd: number): string {
+  return `USD ${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(usd)}`
+}
+
 /** "58,000 sqm": lowercase unit, a space, thousands separator. */
 export function formatSize(sqm: number): string {
   return `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(sqm)} sqm`

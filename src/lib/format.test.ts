@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMoney, formatSize, formatUSD, formatYield } from './format'
+import { formatMoney, formatPricePerSqm, formatSize, formatUSD, formatYield } from './format'
 
 describe('formatYield', () => {
   it('shows one decimal place with a percent sign', () => {
@@ -51,6 +51,13 @@ describe('formatUSD', () => {
 
   it('rounds up into the next unit', () => {
     expect(formatUSD(999_500)).toBe('USD 1m')
+  })
+})
+
+describe('formatPricePerSqm', () => {
+  it('is a whole number of dollars, never compacted', () => {
+    expect(formatPricePerSqm(1735.448)).toBe('USD 1,735')
+    expect(formatPricePerSqm(41_020.6)).toBe('USD 41,021')
   })
 })
 
