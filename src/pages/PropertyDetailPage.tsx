@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ActionPanel } from '@/components/ActionPanel'
 import { AdvisorDetails } from '@/components/AdvisorDetails'
+import { CompareButton } from '@/components/CompareButton'
 import { DataLabels } from '@/components/DataLabels'
 import { FadeInImage } from '@/components/FadeInImage'
 import { FavouriteButton } from '@/components/FavouriteButton'
@@ -12,10 +13,12 @@ import { PageContainer } from '@/components/PageContainer'
 import { PropertyOverview } from '@/components/PropertyOverview'
 import { Button } from '@/components/ui/button'
 import { textLinkClass } from '@/components/ui/text-link'
+import { isCompareFull } from '@/lib/compareList'
 import { backLink } from '@/lib/propertyDetail'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { useProperties } from '@/lib/useProperties'
 import { cn } from '@/lib/utils'
+import { useCompareStore } from '@/store/compareStore'
 import { useFavouritesStore } from '@/store/favouritesStore'
 
 const pageClass = 'flex flex-col gap-8 py-10'
@@ -42,6 +45,9 @@ export default function PropertyDetailPage() {
   // Hooks run before the early returns below, so these read the store for whichever id is in the URL.
   const saved = useFavouritesStore((s) => id !== undefined && s.ids.includes(id))
   const toggleFavourite = useFavouritesStore((s) => s.toggle)
+  const added = useCompareStore((s) => id !== undefined && s.ids.includes(id))
+  const compareFull = useCompareStore((s) => isCompareFull(s.ids))
+  const toggleCompared = useCompareStore((s) => s.toggle)
 
   // BrowserRouter keeps the old scroll position on navigation, so start each property at the top.
   useEffect(() => {
@@ -107,10 +113,14 @@ export default function PropertyDetailPage() {
         </Link>
 
         <div className={cn('flex flex-col gap-2', reveal.title)}>
-          {/* min-w-0 lets a long name wrap beside the heart instead of pushing it off the row. */}
-          <div className="flex items-start justify-between gap-4">
+          {/* Below 640px the buttons take their own row, so a long name keeps the full width. Above it,
+              min-w-0 lets the name wrap beside them instead of pushing them off the row. */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <h1 className="min-w-0 wrap-break-word font-serif text-4xl leading-tight md:text-[44px]">{p.name}</h1>
-            <FavouriteButton saved={saved} onToggle={() => toggleFavourite(p.id)} />
+            <div className="flex shrink-0 items-center gap-2">
+              <FavouriteButton saved={saved} onToggle={() => toggleFavourite(p.id)} />
+              <CompareButton added={added} full={compareFull} onToggle={() => toggleCompared(p.id)} />
+            </div>
           </div>
           <p className="text-muted">
             {p.city}, {p.country}

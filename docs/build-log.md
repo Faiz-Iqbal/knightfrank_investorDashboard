@@ -676,3 +676,9 @@ Entry format:
 - Checks: 474 tests (28 new), lint and build pass. No browser check: no page uses the store yet.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-24: Compare page, slice 2 of 5: property button and header tab
+- Built (on the `preview` branch): `CompareButton` beside the heart on the property page ("Compare", "Added to Compare", or a "Compare Is Full" link); a Compare item with its count in the header; and a protected `/compare` page that lists the added names, with empty, loading and error states. The comparison itself is slice 3. CLAUDE.md updated.
+- Checks: 483 tests (9 new), lint and build pass. Headless Chrome on the production build at 1440, 768, 390 and 360: add, remove, re-add, a fourth property, refresh, Log Out, a second tab, Tab, Enter and Space, the longest property name, no sideways scroll, no console errors. With counts of 12 and 3 the header stays on one row at every width tried (67px, 77px below 640px); the tightest is 33px to spare, at 640px, so no gap was changed. Not verified: a real phone, a screen reader, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]

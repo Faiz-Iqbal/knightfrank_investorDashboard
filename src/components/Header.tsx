@@ -1,10 +1,11 @@
-import { ChevronDown, Globe, Heart, LogOut, Moon, Settings, UserRound } from 'lucide-react'
+import { ChevronDown, Columns3, Globe, Heart, LogOut, Moon, Settings, UserRound } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { IconLabel } from '@/components/IconLabel'
 import { Logo } from '@/components/Logo'
 import { PageContainer } from '@/components/PageContainer'
 import { cn } from '@/lib/utils'
+import { useCompareStore } from '@/store/compareStore'
 import { useFavouritesStore } from '@/store/favouritesStore'
 import { useSessionStore } from '@/store/sessionStore'
 
@@ -28,7 +29,9 @@ export function Header() {
   const { pathname } = useLocation()
   const onRegions = pathname.startsWith('/region')
   const onFavourites = pathname === '/favourites'
+  const onCompare = pathname === '/compare'
   const savedCount = useFavouritesStore((s) => s.ids.length)
+  const comparedCount = useCompareStore((s) => s.ids.length)
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const accountRef = useRef<HTMLButtonElement>(null)
@@ -82,6 +85,19 @@ export function Header() {
             {savedCount}
           </span>
           <span className="sr-only">, {savedCount} saved</span>
+        </Link>
+
+        <Link
+          to="/compare"
+          aria-current={onCompare ? 'page' : undefined}
+          title="Compare"
+          className={cn(navControl, onCompare ? 'border-primary font-semibold' : navHover)}
+        >
+          <IconLabel icon={Columns3} label="Compare" collapse />
+          <span aria-hidden="true" className="whitespace-nowrap tabular-nums">
+            {comparedCount}
+          </span>
+          <span className="sr-only">, {comparedCount} added</span>
         </Link>
 
         <div ref={menuRef} className="relative">

@@ -27,8 +27,9 @@ Built:
   the saved count, and a `/favourites` page listing saved properties from every region (Remove per
   card, Clear All), shared between tabs and kept across refreshes.
 
-Not built: compare as a page (in progress on the preview branch, saved list only), recently viewed,
-recommended for you, map view, follow-up suggestion chips in assistant replies, admin back-office. Data: only the UK has real records and photos (48);
+Not built: compare as a page (in progress on the preview branch: the saved list, the button on the
+property page, the header tab and a simple `/compare` page that lists the names exist; the
+side-by-side comparison itself does not), recently viewed, recommended for you, map view, follow-up suggestion chips in assistant replies, admin back-office. Data: only the UK has real records and photos (48);
 the other 47 are fictional, 6 to 8 per region, so every region has every asset class. Their photos
 are chosen by asset class and may be shared between records, but not within one region.
 
@@ -57,7 +58,7 @@ Every image needs a row in `docs/image-credits.md`; the stock photo credits are 
   (keys `session`, `favourites` and `compare`); the favourites and compare stores also listen for
   the browser `storage` event and rehydrate, so every open tab stays in sync. The compare store
   holds at most 3 property ids (`COMPARE_LIMIT` in `src/lib/compareList.ts`), oldest first; a fourth
-  is refused, and Log Out keeps the list. No page uses it yet. The assistant store is in memory
+  is refused, and Log Out keeps the list. The assistant store is in memory
   only. The recently viewed store does not exist yet (planned).
 - Static JSON dataset at `src/data/properties.json`, filtered client-side
 - No backend and no paid APIs. The AI assistant is a rule-based natural-language parser that runs in the browser
@@ -136,7 +137,9 @@ Logo and tagline:
 Style rules:
 - Generous white space, disciplined grid, SQUARE corners everywhere (border-radius 0, per the brand
   guide), thin borders, no shadows, no gradients.
-- Header is white with the red logo, ink text and a thin bottom border. Below it, a full-width
+- Header is white with the red logo, ink text and a thin bottom border. Its items are Regions,
+  Favourites, Compare and Account, always on one row; Favourites and Compare always show their count
+  (0 included). Below 640px they are icon only (44px targets). Below it, a full-width
   black greeting bar ("Hi, {name}") with white text appears on every signed-in page. Never red
   text on black; anything focusable on black gets a white focus outline.
 - Photography does the visual work. Cards lead with metrics, not marketing text.
@@ -220,7 +223,11 @@ Style rules:
 4. Property detail: hero image, key metrics strip, summary, highlights, advisor (name in red),
    sticky action panel (Download Investment Memorandum, Request Access / Sign NDA, Speak to
    Knight Frank) with simple mock modals. The favourite heart (44px; black outline, red when
-   saved) sits beside the title. Opened from Favourites, the back link reads "Back to Favourites"
+   saved) sits beside the title, with the Compare button next to it; below 640px both take their own
+   row under the title. The Compare button (44px, white, thin border, never red or solid black) has
+   three states: "Compare" adds the property, "Added to Compare" (check icon) removes it, also when
+   the list is full, and "Compare Is Full" is a link to `/compare`. Its words change, so it has no
+   `aria-pressed`. Opened from Favourites, the back link reads "Back to Favourites"
    (`backLink` trusts only `/region/...` paths and exactly `/favourites`).
 5. AI assistant: a full-width AI search bar on the dashboard only, not on the gateway. There is
    no floating button and no slide-over panel. Details are in the "AI assistant" section below.
@@ -293,8 +300,8 @@ describe it in the tech note.
   recently viewed (planned), and the assistant thread and its expanded state (in memory only).
   Favourites and the compare list are the investor's own lists, not the state of a view, so they
   are not in the URL; the Favourites page has no filters or sort.
-- Routes: `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`.
-  Every page sets its tab title with `usePageTitle` (`src/lib/usePageTitle.ts`), as
+- Routes: `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`,
+  `/compare` (protected). Every page sets its tab title with `usePageTitle` (`src/lib/usePageTitle.ts`), as
   "`<Page>` | Knight Frank": the region label on the dashboard, the property name on the property
   page ("Property" until it is known).
 - The persistent top bar appears on all authenticated pages. Changing a selector must
