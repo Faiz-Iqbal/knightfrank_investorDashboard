@@ -38,8 +38,10 @@ export function FilterSheet({ filters, appliedCount, onApply, onClearAll }: Prop
         // The entry animations start each time [open] makes it visible; close hides it at once.
         className="fixed inset-y-0 right-0 left-auto m-0 hidden h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto bg-white p-6 text-ink backdrop:animate-fade-in backdrop:bg-black/40 open:flex open:animate-sheet-in sm:max-w-[400px]"
       >
-        <div className="mb-4 flex justify-end">
-          <Button type="button" variant="text" onClick={() => setOpen(false)}>
+        {/* A 44px target. The smaller margins take back its extra height, so the word and the filters
+            below stay where they were. */}
+        <div className="-mt-2.5 mb-1.5 flex justify-end">
+          <Button type="button" variant="text" className="min-h-11 min-w-11 justify-end" onClick={() => setOpen(false)}>
             Close
           </Button>
         </div>

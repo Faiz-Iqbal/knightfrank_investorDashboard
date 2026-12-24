@@ -703,3 +703,9 @@ Entry format:
 - Checks: 563 tests (19 new), lint and build pass. Headless Chrome on the production build at 360, 390, 430 and 700: pick, swap, remove, add, another browsing context changing the list, pinned names, Tab order both ways, accessibility tree, contrast, live regions, reduced motion. Also 320px, 844x390, crossing 768px and 200% text. At 1440, 1024 and 768 the full table looks the same as before, and the comparison prints exactly as before. Not verified: a real screen reader, a real phone and its picker, the print window itself, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-24: 44px Close buttons on phones and tablets
+- Fixed (on the `preview` branch): below 1024px, Close is now 44x44 in every modal (was 40.5px wide) and in the Filters sheet (was 43 by 24.5px). This resolves the Close button limit in the slice 5 entry. The words and the content below them stay where they were (within 0.5px).
+- Checks: 563 tests, lint and build pass. Headless Chrome, old build against new, for all four modals and the Filters sheet at 390, 768 and 1023, and the modals at 1024 and 1440, where nothing changed. Not verified: a real phone, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
