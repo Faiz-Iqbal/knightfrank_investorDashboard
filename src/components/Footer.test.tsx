@@ -10,4 +10,8 @@ describe('Footer', () => {
       'Asking prices and net income are shown in US dollars at fixed indicative exchange rates; each property page also shows the local currency.',
     )
   })
+
+  it('states the copyright', () => {
+    expect(renderToStaticMarkup(<Footer />)).toContain('© 2026 Mohammed Faiz. All rights reserved.')
+  })
 })

@@ -709,3 +709,9 @@ Entry format:
 - Checks: 563 tests, lint and build pass. Headless Chrome, old build against new, for all four modals and the Filters sheet at 390, 768 and 1023, and the modals at 1024 and 1440, where nothing changed. Not verified: a real phone, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-27: Copyright line in the footer
+- Built: "© 2026 Mohammed Faiz. All rights reserved." in small grey text under the tagline on every signed-in page, the same owner as "Rights and Use" in readme.md. It is not printed, so the comparison PDF stays the same.
+- Checks: 564 tests (1 new), lint and build pass. Headless Chrome at 1440, 1280, 768 and 390: the footer is at most 20px taller, the region page still fits a 1440x900 screen without scrolling, and nothing runs off the side. Not verified: a real phone, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
