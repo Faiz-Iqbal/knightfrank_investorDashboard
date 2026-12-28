@@ -1,7 +1,7 @@
 import { Loader2, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
-import { DemoDetail } from '@/components/DemoDetail'
+import { DemoCode } from '@/components/DemoCode'
 import { Button } from '@/components/ui/button'
 import { textLinkClass } from '@/components/ui/text-link'
 import { DEMO_INVESTOR } from '@/data/demo-investor'
@@ -45,7 +45,7 @@ export default function VerifyPage() {
       </p>
 
       <dl className="mb-5">
-        <DemoDetail label="Demo Code" value={DEMO_INVESTOR.authenticatorCode} />
+        <DemoCode label="Demo Code" code={DEMO_INVESTOR.authenticatorCode} />
       </dl>
 
       <div className="flex items-center justify-between gap-4">

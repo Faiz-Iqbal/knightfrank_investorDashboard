@@ -3,8 +3,10 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { DemoDetail } from '@/components/DemoDetail'
 import { Button } from '@/components/ui/button'
+import { textLinkClass } from '@/components/ui/text-link'
 import { DEMO_INVESTOR } from '@/data/demo-investor'
 import { usePageTitle } from '@/lib/usePageTitle'
+import { cn } from '@/lib/utils'
 import { useSessionStore } from '@/store/sessionStore'
 
 // Step one of two: the demo password. The layout around it lives in AuthLayout.
@@ -14,6 +16,7 @@ export default function LoginPage() {
   const { isAuthenticated, submitPassword } = useSessionStore()
   const navigate = useNavigate()
   const routeState: unknown = useLocation().state
+  const [notice, setNotice] = useState('')
   const [loading, setLoading] = useState(false)
 
   if (isAuthenticated) return <Navigate to="/regions" replace />
@@ -38,10 +41,24 @@ export default function LoginPage() {
         <DemoDetail label="Demo Password" value={DEMO_INVESTOR.password} />
       </dl>
 
-      <Button type="button" onClick={logIn} disabled={loading}>
-        {loading && <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
-        {loading ? 'Signing In' : 'Login'}
-      </Button>
+      {/* Always in the page, so screen readers announce the text when it appears. */}
+      <div role="status" className="mb-5 text-sm text-muted">
+        {notice}
+      </div>
+
+      <div className="flex items-center justify-between gap-4">
+        <Button type="button" onClick={logIn} disabled={loading}>
+          {loading && <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
+          {loading ? 'Signing In' : 'Login'}
+        </Button>
+        <button
+          type="button"
+          onClick={() => setNotice('Password resets are not available in this prototype.')}
+          className={cn(textLinkClass, 'text-sm')}
+        >
+          Forgot Password
+        </button>
+      </div>
     </section>
   )
 }

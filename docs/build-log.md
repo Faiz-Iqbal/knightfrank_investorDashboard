@@ -724,3 +724,9 @@ Entry format:
 - Checks: 566 tests, lint and build pass. Headless Chrome at 1440, 768, 390 and 360: both login steps, Back To Login, returning to the page first asked for, and the page without JavaScript. The region page still fits 1440x900 without scrolling, and the comparison still prints on one page. Not verified: the live site, a real phone, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-28: Login design restored, details still fixed
+- Built: the demo username and password are back in white bordered boxes, the code is back in six boxes (`DemoCode`), and Forgot Password is back with its "not available in this prototype" message. All of it is still text, so the site still has no field for login details.
+- Checks: 567 tests (1 new), lint and build pass. Headless Chrome at 1440, 768, 390 and 360: both login steps, Forgot Password, Back To Login and returning to the page first asked for. Not verified: a real phone, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]

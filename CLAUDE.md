@@ -190,10 +190,11 @@ Style rules:
   parser's synonyms ("UK", "U.K.", "Britain") stay as they are.
 
 ## Screens (core scope)
-1. Demo Login: branded, with the demo username and password shown as text (`DemoDetail`), never as
-   fields, so nobody can type real details. Loading state only; there is nothing to get wrong.
+1. Demo Login: branded, with the demo username and password shown as text in boxes that look like
+   fields (`DemoDetail`), never as real fields, so nobody can type real details. Forgot Password only
+   says resets are not available. Loading state only; there is nothing to get wrong.
    Tagline and vision line at the foot. A second step at `/login/verify` shows the simulated 6-digit
-   code the same way. Both steps share one layout (`UnofficialNotice` across the top, cover photo,
+   code the same way, one box per digit (`DemoCode`). Both steps share one layout (`UnofficialNotice` across the top, cover photo,
    logo, tagline, vision line); only the middle changes. A refresh in the middle of the flow returns
    to `/login`. Signed-in pages say "Unofficial prototype, not a Knight Frank website" in the greeting
    bar, and so does the printed comparison.
