@@ -110,7 +110,10 @@ How colour is used:
   - the sparkle icon on the AI Assistant bar and the animated sparkle in the assistant's Thinking
     bubble (on ivory, never on black)
 - Never put red text on black (poor contrast). Red text on white is fine.
-- No gradients. No bright success or error colours; use muted tones.
+- One narrow exception, form messages only (the verify error and Forgot Password): a very pale red
+  tint (`--error-surface`) with dark red text (`--error-ink`), a thin red border and an alert icon.
+  Not for any other surface, button or state.
+- No gradients. No bright success or error colours; use muted tones (form errors: see the exception above).
 
 Typography:
 - Official fonts: Suisse Int'l (sans, primary for digital) and Romain Headline (serif, for
@@ -192,9 +195,9 @@ Style rules:
 ## Screens (core scope)
 1. Demo Login: branded, with the demo username and password shown as text in boxes that look like
    fields (`DemoDetail`), never as real fields, so nobody can type real details. Forgot Password only
-   says resets are not available. Loading state only; there is nothing to get wrong.
-   Tagline and vision line at the foot. A second step at `/login/verify` shows the simulated 6-digit
-   code the same way, one box per digit (`DemoCode`). Both steps share one layout (`UnofficialNotice` across the top, cover photo,
+   says, in the form message banner, that resets are not available. Tagline and vision line at the foot. A second step at
+   `/login/verify` asks for the simulated 6-digit code, which is shown on the page and typed into six
+   boxes (`CodeInput`, autofill off), with loading and error states. Both steps share one layout (`UnofficialNotice` across the top, cover photo,
    logo, tagline, vision line); only the middle changes. A refresh in the middle of the flow returns
    to `/login`. Signed-in pages say "Unofficial prototype, not a Knight Frank website" in the greeting
    bar, and so does the printed comparison.

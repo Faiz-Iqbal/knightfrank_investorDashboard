@@ -19,6 +19,11 @@
   --border-strong: #cfc8bd; /* input and select borders */
   --surface: #f5f2ed; /* ivory panels */
 
+  /* Form messages only (the verify error and Forgot Password), not for any other surface or state.
+     Text on tint 7.81:1; the --kf-red border on tint 4.88:1. */
+  --error-surface: #fcf0f3; /* very pale tint of Knight Frank red */
+  --error-ink: #9b0025; /* dark red text and icon */
+
   /* The faint glow round the assistant bar: the only place to tune it. It is the one shadow in the
      prototype (see Style rules in CLAUDE.md), derived from --kf-red, never a hard-coded colour.
      Blur and spread are the reach of the halo. Min and max are the layer's opacity (0 to 1) at the

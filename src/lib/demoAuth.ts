@@ -13,3 +13,8 @@ export function isPasswordCorrect(identifier: string, password: string): boolean
 export function isCodeCorrect(code: string): boolean {
   return code === DEMO_INVESTOR.authenticatorCode
 }
+
+/** Keeps only 0 to 9, for typing and pasting into the code field. */
+export function digitsOnly(text: string): string {
+  return text.replace(/\D/g, '')
+}

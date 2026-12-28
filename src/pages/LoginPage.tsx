@@ -2,6 +2,7 @@ import { Loader2 } from 'lucide-react'
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { DemoDetail } from '@/components/DemoDetail'
+import { FormError } from '@/components/FormError'
 import { Button } from '@/components/ui/button'
 import { textLinkClass } from '@/components/ui/text-link'
 import { DEMO_INVESTOR } from '@/data/demo-investor'
@@ -42,8 +43,8 @@ export default function LoginPage() {
       </dl>
 
       {/* Always in the page, so screen readers announce the text when it appears. */}
-      <div role="status" className="mb-5 text-sm text-muted">
-        {notice}
+      <div className="mb-5">
+        <FormError id="login-feedback" message={notice} />
       </div>
 
       <div className="flex items-center justify-between gap-4">

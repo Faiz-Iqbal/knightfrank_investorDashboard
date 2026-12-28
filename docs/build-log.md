@@ -730,3 +730,9 @@ Entry format:
 - Checks: 567 tests (1 new), lint and build pass. Headless Chrome at 1440, 768, 390 and 360: both login steps, Forgot Password, Back To Login and returning to the page first asked for. Not verified: a real phone, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-28: The demo code is typed again
+- Built: the six boxes on `/login/verify` take typing and pasting again, with the error message for a wrong code. The demo code is shown on the page. `CodeInput`, `FormError`, `digitsOnly` and the form error colours are back from history; `DemoCode` is gone. Autofill is off, so a phone never offers a real code from a text message. The username and password are still fixed text. The Forgot Password message now uses the same tinted banner with an icon.
+- Checks: 567 tests, lint and build pass. Headless Chrome at 1440, 768, 390 and 360: letters ignored, a wrong code, the right code, and returning to the page first asked for. Not verified: a real phone, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
