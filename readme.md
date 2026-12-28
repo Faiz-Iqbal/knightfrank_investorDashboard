@@ -4,11 +4,12 @@
 
 A working prototype of a global real estate investment portal for institutional investors, built for the Knight Frank AI Intern Technical Challenge.
 
+> **Unofficial prototype.** This is not a Knight Frank website, and it never asks for real login details.
+
 > UK listings are real and come from a Knight Frank brochure (October 2024). All other property data in this prototype is **fictional sample data**. The interface labels which is which.
 
 **Live demo:** https://kf-project.netlify.app  
-**Demo login:** username `investor` or email `investor@example.com`, password `Welcome2026`  
-**Demo code (simulated authenticator step):** 482913
+**Demo login:** the demo username, password and authenticator code are already filled in. Select Login, then Verify.
 
 ---
 
@@ -27,7 +28,7 @@ Institutional investors don't browse property, they screen deals. The portal is 
 
 | Feature | Status |
 |---|---|
-| Branded login page with simulated authenticator step | Built |
+| Branded demo login page with simulated authenticator step | Built |
 | Global landing page with 8 regions | Built |
 | Asset class navigation (7 categories) | Built |
 | Property listing cards | Built |

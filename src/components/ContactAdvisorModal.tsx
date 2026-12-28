@@ -20,7 +20,9 @@ export function ContactAdvisorModal({ advisor }: { advisor: Advisor }) {
     <form onSubmit={submit} className="flex flex-col gap-5">
       <p className="text-[15px]">
         Your message goes to <span className="font-semibold text-kf-red">{advisor.name}</span>, {advisor.title}.
-        <span className="block text-xs text-muted">Fictional advisor for demonstration</span>
+        <span className="block text-xs text-muted">
+          Fictional advisor for demonstration. Nothing is sent or saved, so please do not enter real details.
+        </span>
       </p>
       <div className="flex flex-col gap-2">
         <Label htmlFor={messageId}>Message</Label>

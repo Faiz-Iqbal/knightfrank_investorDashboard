@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { digitsOnly, isCodeCorrect, isPasswordCorrect } from './demoAuth'
+import { isCodeCorrect, isPasswordCorrect } from './demoAuth'
 
 describe('isCodeCorrect', () => {
   it('accepts exactly the demo code', () => {
@@ -10,15 +10,6 @@ describe('isCodeCorrect', () => {
     for (const bad of ['', '48291', '4829130', '123456', ' 482913', '482913 ', '482 913']) {
       expect(isCodeCorrect(bad), `"${bad}"`).toBe(false)
     }
-  })
-})
-
-describe('digitsOnly', () => {
-  it('keeps only digits', () => {
-    expect(digitsOnly('482 913')).toBe('482913')
-    expect(digitsOnly('48-29-13')).toBe('482913')
-    expect(digitsOnly('abc4d8e2')).toBe('482')
-    expect(digitsOnly('')).toBe('')
   })
 })
 

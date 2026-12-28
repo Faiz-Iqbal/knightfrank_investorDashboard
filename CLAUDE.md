@@ -14,7 +14,9 @@ over-engineer, and cut scope before quality.
 ## Current status (checked against the code, 2026-12-21)
 
 Built:
-- Login and `/login/verify` (simulated authenticator code), protected routes, persisted session.
+- Demo login and `/login/verify` (simulated authenticator code), protected routes, persisted session.
+- Unofficial prototype notices on every page, added after Google Safe Browsing flagged the live site
+  as phishing (2026-12-28). Never remove or soften them, and never add a field that takes a password.
 - Region gateway with 8 photo tiles, counts and yield ranges computed from the data.
 - Region dashboard: Region and Country dropdowns, asset class tabs with counts, filter rail and
   mobile sheet, removable chips, Sort, Show More, URL-driven state.
@@ -108,10 +110,7 @@ How colour is used:
   - the sparkle icon on the AI Assistant bar and the animated sparkle in the assistant's Thinking
     bubble (on ivory, never on black)
 - Never put red text on black (poor contrast). Red text on white is fine.
-- One narrow exception, form error messages only (the login and verify banners): a very pale red
-  tint (`--error-surface`) with dark red text (`--error-ink`), a thin red border and an alert icon.
-  Not for any other surface, button or state.
-- No gradients. No bright success or error colours; use muted tones (form errors: see the exception above).
+- No gradients. No bright success or error colours; use muted tones.
 
 Typography:
 - Official fonts: Suisse Int'l (sans, primary for digital) and Romain Headline (serif, for
@@ -191,11 +190,13 @@ Style rules:
   parser's synonyms ("UK", "U.K.", "Britain") stay as they are.
 
 ## Screens (core scope)
-1. Login: branded, demo credentials shown in a small note, error and loading states.
-   Tagline and vision line at the foot. A second step at `/login/verify` asks for a simulated
-   6-digit authenticator code (the demo code is shown on both screens). Both steps share one layout
-   (cover photo, logo, tagline, vision line); only the form area changes. A refresh in the middle
-   of the flow returns to `/login`.
+1. Demo Login: branded, with the demo username and password shown as text (`DemoDetail`), never as
+   fields, so nobody can type real details. Loading state only; there is nothing to get wrong.
+   Tagline and vision line at the foot. A second step at `/login/verify` shows the simulated 6-digit
+   code the same way. Both steps share one layout (`UnofficialNotice` across the top, cover photo,
+   logo, tagline, vision line); only the middle changes. A refresh in the middle of the flow returns
+   to `/login`. Signed-in pages say "Unofficial prototype, not a Knight Frank website" in the greeting
+   bar, and so does the printed comparison.
 2. Region landing (gateway): header, greeting, 8 square region tiles (Asia, Australia, Europe, UK,
    USA, Africa, Middle East, Rest of the World) each with an image, opportunity count and yield
    range. No AI assistant here. The goal is investment OPPORTUNITIES, not existing holdings.
@@ -332,7 +333,7 @@ describe it in the tech note.
   are not in the URL; the Favourites page has no filters or sort.
 - Routes: `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`,
   `/compare` (protected). Every page sets its tab title with `usePageTitle` (`src/lib/usePageTitle.ts`), as
-  "`<Page>` | Knight Frank": the region label on the dashboard, the property name on the property
+  "`<Page>` | Unofficial Prototype": the region label on the dashboard, the property name on the property
   page ("Property" until it is known).
 - The persistent top bar appears on all authenticated pages. Changing a selector must
   never lose the other active filters unless they no longer apply.
@@ -470,6 +471,8 @@ I am new to React and must be able to explain every part of this code in a live 
 ## Deployment (Netlify, static site)
 - The app deploys as a static Vite site on Netlify from the repo root. Build command
   `npm run build`, publish directory `dist`.
+- `index.html` holds the Google Search Console verification tag: keep it. `robots.txt` lets Googlebot in
+  so Google can review the site; the noindex header and tag keep it out of search results.
 - Include `public/_redirects` with `/* /index.html 200` so deep links and refreshes work.
 - `.nvmrc` pins Node 26, the same major version used locally, so Netlify builds match.
   `netlify.toml` exists and sets the cache headers.

@@ -1,4 +1,5 @@
 import { Logo } from '@/components/Logo'
+import { UNOFFICIAL_LINE } from '@/data/notice'
 import { formatDate } from '@/lib/format'
 
 interface Props {
@@ -14,6 +15,7 @@ export function ComparisonPrintHeader({ preparedOn, differencesOnly }: Props) {
       <Logo />
       <p className="text-right">
         Prepared {formatDate(preparedOn)}
+        <span className="block">{UNOFFICIAL_LINE}</span>
         {differencesOnly && <span className="block font-semibold text-ink">Showing differences only</span>}
       </p>
     </div>

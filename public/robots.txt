@@ -1,5 +1,9 @@
 # Prototype built for evaluation. Content includes material owned by third parties.
-# No crawling, indexing, or use for AI or machine learning training.
+# No indexing, or use for AI or machine learning training.
+# Googlebot may read the pages so that Google can review the site and see the noindex header.
+
+User-agent: Googlebot
+Allow: /
 
 User-agent: *
 Disallow: /

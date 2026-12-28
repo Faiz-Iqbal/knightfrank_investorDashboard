@@ -715,3 +715,12 @@ Entry format:
 - Checks: 564 tests (1 new), lint and build pass. Headless Chrome at 1440, 1280, 768 and 390: the footer is at most 20px taller, the region page still fits a 1440x900 screen without scrolling, and nothing runs off the side. Not verified: a real phone, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-28: Labelled as an unofficial prototype
+- Why: Google Safe Browsing flagged the live site as phishing. The likely cause is a login page with Knight Frank's logo and a password field on another domain.
+- Built: a notice across the top of both login steps, a line in the greeting bar on every signed-in page and on the printed comparison, "Unofficial Prototype" in every tab title, and a notice for browsers without JavaScript. The demo username, password and code are now shown as text, so the site has no password field. The contact form says nothing is sent.
+- Removed because nothing uses them now: `FormError`, `CodeInput`, `digitsOnly`, the form error colours and Forgot Password.
+- For Google's review: the Search Console tag in `index.html`, and Googlebot is allowed in `robots.txt`. The noindex header and tag stay.
+- Checks: 566 tests, lint and build pass. Headless Chrome at 1440, 768, 390 and 360: both login steps, Back To Login, returning to the page first asked for, and the page without JavaScript. The region page still fits 1440x900 without scrolling, and the comparison still prints on one page. Not verified: the live site, a real phone, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
