@@ -56,17 +56,19 @@ export default function VerifyPage() {
     }, 700)
   }
 
+  // Same minimum height as the login step, so the heading starts at the same place on both.
   return (
-    <section className="w-full max-w-md self-center">
-      <ShieldCheck className="mb-4 size-8 text-primary" aria-hidden="true" />
-      <h1 className="mb-3 font-serif text-5xl">Two-Step Verification</h1>
+    <section className="relative w-full max-w-md self-center lg:min-h-[25.5rem]">
+      {/* -ml-1 cancels the empty space inside the icon's own box. From lg up it sits above the heading without pushing it down. */}
+      <ShieldCheck className="mb-4 -ml-1 size-8 text-primary lg:absolute lg:-top-11 lg:left-0" aria-hidden="true" />
+      <h1 className="mb-3 font-serif text-5xl lg:text-[44px]">Two-Step Verification</h1>
       <p id="verify-hint" className="mb-8 text-[15px] text-muted">
         This step is simulated and no real authenticator app is used. Enter the demo code{' '}
         <b className="text-ink">{DEMO_INVESTOR.authenticatorCode}</b>.
       </p>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate aria-busy={loading}>
-        <div className="flex flex-col gap-2">
+      <form onSubmit={handleSubmit} noValidate aria-busy={loading}>
+        <div className="mb-5 flex flex-col gap-2">
           <Label htmlFor="code">Demo Code</Label>
           <CodeInput
             id="code"
@@ -80,8 +82,11 @@ export default function VerifyPage() {
           />
         </div>
 
-        {/* Always in the page, so screen readers announce the error as an alert when it appears */}
-        <FormError id="verify-feedback" message={error} />
+        {/* Always in the page, so screen readers announce the error as an alert when it appears.
+            Margins, not a flex gap: while it is empty they collapse into one 20px space. */}
+        <div className="mb-5">
+          <FormError id="verify-feedback" message={error} />
+        </div>
 
         <div className="flex items-center justify-between gap-4">
           <Button type="submit" disabled={loading}>

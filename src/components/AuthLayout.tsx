@@ -18,7 +18,7 @@ export function AuthLayout() {
           <FadeInImage src="/images/login-cover.webp" alt="" className="absolute inset-0 size-full object-cover" />
         </div>
 
-        <main className="flex flex-col justify-between gap-12 px-6 py-8 sm:px-12 lg:px-20">
+        <main className="flex flex-col justify-between gap-12 px-6 py-8 sm:px-12 lg:gap-16 lg:px-20">
           <Logo className="h-8 self-start" />
 
           {/* Keyed by path, so moving between the two steps mounts a fresh wrapper and only the form area

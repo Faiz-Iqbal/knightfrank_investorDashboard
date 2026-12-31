@@ -32,9 +32,10 @@ export default function LoginPage() {
     }, 700)
   }
 
+  // From lg up both steps share one minimum height, tall enough for a message, so the centred heading stays put.
   return (
-    <section className="w-full max-w-md self-center">
-      <h1 className="mb-3 font-serif text-5xl">Demo Login</h1>
+    <section className="w-full max-w-md self-center lg:min-h-[25.5rem]">
+      <h1 className="mb-3 font-serif text-5xl lg:text-[44px]">Demo Login</h1>
       <p className="mb-8 text-[15px] text-muted">The demo details are already filled in. Select Login to continue.</p>
 
       <dl className="mb-5 flex flex-col gap-5">

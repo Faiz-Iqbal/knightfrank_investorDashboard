@@ -736,3 +736,10 @@ Entry format:
 - Checks: 567 tests, lint and build pass. Headless Chrome at 1440, 768, 390 and 360: letters ignored, a wrong code, the right code, and returning to the page first asked for. Not verified: a real phone, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-31: Verify step lines up with the login step
+- Fixed (layout only): from 1024px up, both login steps share a minimum height (408px) and a 44px heading, so the heading starts at the same place on both and stays there when a message appears. "Two-Step Verification" fits on one line from 1280px. The shield icon sits above the heading without pushing it down, and lines up with its left edge. The space above Verify is 20px, was 40px. Below 1024px only the icon and that space changed; at 768px the centred form also sits 10px lower as a result.
+- Accepted: both steps now scroll vertically by 82px at 1280x680 and 22px at 1024x768 (64px there with the Forgot Password message).
+- Checks: 567 tests, lint and build pass. Headless Chrome, old build against new, at 1440x900, 1280x680, 1024x768, 768, 390 and 360: heading positions, spacing, no sideways scroll, Forgot Password, a wrong code, Back To Login, signing in with the demo code, no console errors. Not verified: a real phone, a screen reader, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]
