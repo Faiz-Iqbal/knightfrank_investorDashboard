@@ -743,3 +743,11 @@ Entry format:
 - Checks: 567 tests, lint and build pass. Headless Chrome, old build against new, at 1440x900, 1280x680, 1024x768, 768, 390 and 360: heading positions, spacing, no sideways scroll, Forgot Password, a wrong code, Back To Login, signing in with the demo code, no console errors. Not verified: a real phone, a screen reader, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-31: Back to Regions link on region pages
+- Built: a "Back to Regions" link above the title on every region page, always to `/regions`. It is the property page's back link, moved into a shared component (`PageBackLink`); the property page looks and works the same.
+- Layout: the content below the link sits 32px lower on desktop and 44px lower below 1024px.
+- Known limit: at 1024x768 the expanded assistant's conversation area is 255px tall, was 287px. A normal question and answer still fits. The longest example query and the comparison table already scrolled there, and now scroll 32px more.
+- Checks: 573 tests (6 new), lint and build pass. Headless Chrome at 1440x900, 1024x768, 768, 390 and 360: the link from Asia, Europe and the United Kingdom with and without filters, keyboard focus, no sideways scroll, the assistant compact and expanded, and the three back links on the property page, old build against new. Not verified: a real phone, a screen reader, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]

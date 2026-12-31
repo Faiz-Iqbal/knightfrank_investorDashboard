@@ -5,6 +5,7 @@ import { AssistantPanel } from '@/components/AssistantPanel'
 import { ChipRow } from '@/components/ChipRow'
 import { FilterRail } from '@/components/FilterRail'
 import { FilterSheet } from '@/components/FilterSheet'
+import { PageBackLink } from '@/components/PageBackLink'
 import { PageContainer } from '@/components/PageContainer'
 import { GRID_CLASS } from '@/components/PropertyGrid'
 import { PropertyResults } from '@/components/PropertyResults'
@@ -94,14 +95,20 @@ export default function RegionDashboardPage() {
       <PageContainer className={`${pageClass} [overflow-anchor:none]`}>
       {/* Only the mobile sheet covers the title and tabs; on desktop they stay usable. */}
       <div className="flex flex-col gap-6" inert={covering && !wide}>
-        <RegionTitleBar
-          regionName={region.name}
-          regionSlug={region.slug}
-          countries={countries}
-          country={filters.country}
-          onRegionChange={changeRegion}
-          onCountryChange={(country) => update({ country })}
-        />
+        {/* Below 1024px the link's 44px tap area already leaves about 12px under its text, so no extra gap. */}
+        <div className="flex flex-col lg:gap-3">
+          {/* A fixed address, not browser history: each filter change is a history entry, so going back
+              would only undo a filter. */}
+          <PageBackLink to="/regions" label="Back to Regions" />
+          <RegionTitleBar
+            regionName={region.name}
+            regionSlug={region.slug}
+            countries={countries}
+            country={filters.country}
+            onRegionChange={changeRegion}
+            onCountryChange={(country) => update({ country })}
+          />
+        </div>
 
         <AssetClassTabs
           active={activeSlug}

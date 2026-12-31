@@ -1,4 +1,3 @@
-import { ArrowLeft } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ActionPanel } from '@/components/ActionPanel'
@@ -9,6 +8,7 @@ import { FadeInImage } from '@/components/FadeInImage'
 import { FavouriteButton } from '@/components/FavouriteButton'
 import { ImagePlaceholder } from '@/components/ImagePlaceholder'
 import { KeyMetrics } from '@/components/KeyMetrics'
+import { PageBackLink } from '@/components/PageBackLink'
 import { PageContainer } from '@/components/PageContainer'
 import { PropertyOverview } from '@/components/PropertyOverview'
 import { Button } from '@/components/ui/button'
@@ -103,14 +103,7 @@ export default function PropertyDetailPage() {
   return (
     <main>
       <PageContainer className={pageClass}>
-        {/* Hover: the underline fades in and the arrow steps 2px back, the way the link goes. */}
-        <Link
-          to={back.href}
-          className="group inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-primary underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current lg:min-h-0"
-        >
-          <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
-          {back.label}
-        </Link>
+        <PageBackLink to={back.href} label={back.label} />
 
         <div className={cn('flex flex-col gap-2', reveal.title)}>
           {/* Below 640px the buttons take their own row under the city, so a long name keeps the full

@@ -205,8 +205,9 @@ Style rules:
    USA, Africa, Middle East, Rest of the World) each with an image, opportunity count and yield
    range. No AI assistant here. The goal is investment OPPORTUNITIES, not existing holdings.
 3. Region dashboard (listings), top to bottom: white header with the red logo and the black
-   greeting bar; region title with Region and Country dropdowns (the UK country dropdown lists
-   England and Scotland); asset class TABS with counts (All Assets, Industrial Logistics & Data
+   greeting bar; a "Back to Regions" link (always `/regions`, never browser history, because each
+   filter change is a history entry; `PageBackLink`, shared with the property page); region title
+   with Region and Country dropdowns (the UK country dropdown lists England and Scotland); asset class TABS with counts (All Assets, Industrial Logistics & Data
    Centres, Retail, Offices, Hotels, Mixed Use, Other); the AI assistant (the conversation box once
    a question is asked, then the search bar, then a small "AI Assistant" caption saying it is
    simulated; see screen 5); left filter rail; results line
