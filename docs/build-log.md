@@ -758,3 +758,11 @@ Entry format:
 - Checks: 579 tests (6 new), lint and build pass. Headless Chrome at 1440 and 390 with held, failed and cached photos, old build against new: the timing, the pulse gone after loading and after a failure, none for cached photos or with reduced motion, no layout shift, no replayed cards on Sort and Show More, and the same HTML on the login, region, property and Compare pages. Not verified: a real phone on a slow connection, a screen reader, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-31: Welcome page before the demo login
+- Why: after the Safe Browsing flag, visitors should learn what the site is before they see a login form with Knight Frank's logo.
+- Built: a public page at `/welcome` with a heading, one paragraph and Continue to Demo; no logo, tagline or fields. `WelcomeGate` sends anyone not signed in there before either login step. The "has seen it" flag is in the session store and is never saved, so a refresh on a login step returns to `/welcome`. The page first asked for is still remembered. Log Out still goes to `/login`.
+- Also: a neutral browser tab icon (`public/tab-icon.svg`) replaces the one based on the Knight Frank logo. In a separate commit, the Google verification file moved into `public/`, because from the repo root it was never part of the build.
+- Checks: 597 tests (18 new), lint and build pass. Headless Chrome on the production build at 1440, 768, 390 and 360: the full path, direct visits to `/login`, `/login/verify` and `/property/uk-032`, a refresh on each step, Log Out, Back To Login, browser Back and Forward, keyboard focus, no sideways scroll, no console errors. Not verified: the live site, a real phone, a screen reader, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]

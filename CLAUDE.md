@@ -14,6 +14,7 @@ over-engineer, and cut scope before quality.
 ## Current status (checked against the code, 2026-12-21)
 
 Built:
+- Public welcome page at `/welcome`, always shown before the login.
 - Demo login and `/login/verify` (simulated authenticator code), protected routes, persisted session.
 - Unofficial prototype notices on every page, added after Google Safe Browsing flagged the live site
   as phishing (2026-12-28). Never remove or soften them, and never add a field that takes a password.
@@ -199,13 +200,17 @@ Style rules:
   parser's synonyms ("UK", "U.K.", "Britain") stay as they are.
 
 ## Screens (core scope)
+0. Welcome (`/welcome`, public): says what the site is before anyone sees a login form. A heading, one
+   paragraph and one button, "Continue to Demo". Never add a Knight Frank logo, tagline, vision line or
+   any field here, and show every visitor the same page (no bot or user agent checks). The browser tab
+   icon (`public/tab-icon.svg`) is neutral on every page: never base it on the Knight Frank logo.
 1. Demo Login: branded, with the demo username and password shown as text in boxes that look like
    fields (`DemoDetail`), never as real fields, so nobody can type real details. Forgot Password only
    says, in the form message banner, that resets are not available. Tagline and vision line at the foot. A second step at
    `/login/verify` asks for the simulated 6-digit code, which is shown on the page and typed into six
    boxes (`CodeInput`, autofill off), with loading and error states. Both steps share one layout (`UnofficialNotice` across the top, cover photo,
-   logo, tagline, vision line); only the middle changes. A refresh in the middle of the flow returns
-   to `/login`. Signed-in pages say "Unofficial prototype, not a Knight Frank website" in the greeting
+   logo, tagline, vision line); only the middle changes. A refresh on either step returns
+   to `/welcome`. Signed-in pages say "Unofficial prototype, not a Knight Frank website" in the greeting
    bar, and so does the printed comparison.
 2. Region landing (gateway): header, greeting, 8 square region tiles (Asia, Australia, Europe, UK,
    USA, Africa, Middle East, Rest of the World) each with an image, opportunity count and yield
@@ -342,7 +347,11 @@ describe it in the tech note.
   recently viewed (planned), and the assistant thread and its expanded state (in memory only).
   Favourites and the compare list are the investor's own lists, not the state of a view, so they
   are not in the URL; the Favourites page has no filters or sort.
-- Routes: `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`,
+- `WelcomeGate` wraps both login steps: not signed in and `hasSeenWelcome` false goes to `/welcome`.
+  The flag is in the session store, in memory only, never saved. Continue to Demo sets it, and so does
+  Log Out, so Log Out always goes to `/login`. `ProtectedRoute` still redirects to `/login`; the page
+  first asked for travels in the route state (`from`) through every step.
+- Routes: `/welcome`, `/login`, `/login/verify`, `/regions`, `/region/:slug`, `/property/:id`, `/favourites`,
   `/compare` (protected). Every page sets its tab title with `usePageTitle` (`src/lib/usePageTitle.ts`), as
   "`<Page>` | Unofficial Prototype": the region label on the dashboard, the property name on the property
   page ("Property" until it is known).
@@ -482,7 +491,8 @@ I am new to React and must be able to explain every part of this code in a live 
 ## Deployment (Netlify, static site)
 - The app deploys as a static Vite site on Netlify from the repo root. Build command
   `npm run build`, publish directory `dist`.
-- `index.html` holds the Google Search Console verification tag: keep it. `robots.txt` lets Googlebot in
+- `index.html` holds the Google Search Console verification tag, and
+  `public/google0766ddb401d87a82.html` is the matching file: keep both. `robots.txt` lets Googlebot in
   so Google can review the site; the noindex header and tag keep it out of search results.
 - Include `public/_redirects` with `/* /index.html 200` so deep links and refreshes work.
 - `.nvmrc` pins Node 26, the same major version used locally, so Netlify builds match.

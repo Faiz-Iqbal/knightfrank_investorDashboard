@@ -30,7 +30,7 @@ export default function VerifyPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  // Only reachable after the password step. A refresh or a direct visit starts again at /login.
+  // Only reachable after the password step. (A refresh or a direct visit never gets here: WelcomeGate sends it to /welcome.)
   // The state goes along so "Back To Login" (which clears the step first) still remembers the page they wanted.
   if (!passwordPassed && !isAuthenticated) return <Navigate to="/login" replace state={routeState} />
   if (isAuthenticated && !loading) return <Navigate to="/regions" replace />

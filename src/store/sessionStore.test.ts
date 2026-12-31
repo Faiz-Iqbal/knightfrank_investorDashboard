@@ -66,6 +66,27 @@ describe('session store: two steps', () => {
   })
 })
 
+describe('session store: the welcome page', () => {
+  it('starts as not seen, and Continue marks it as seen', () => {
+    expect(useSessionStore.getInitialState().hasSeenWelcome).toBe(false)
+    useSessionStore.setState({ hasSeenWelcome: false })
+    store().continueFromWelcome()
+    expect(store().hasSeenWelcome).toBe(true)
+  })
+
+  it('is never saved', () => {
+    store().continueFromWelcome()
+    expect(JSON.parse(saved.get('session') ?? '{}').state).toEqual({ isAuthenticated: false })
+    expect(saved.get('session')).not.toContain('hasSeenWelcome')
+  })
+
+  it('logOut marks it as seen, so Log Out goes to /login even after a refresh', () => {
+    useSessionStore.setState({ isAuthenticated: true, hasSeenWelcome: false })
+    store().logOut()
+    expect(store().hasSeenWelcome).toBe(true)
+  })
+})
+
 describe('session store: what is saved', () => {
   it('saves only isAuthenticated, never passwordPassed, the password or the code', () => {
     store().submitPassword('investor', 'Welcome2026')
