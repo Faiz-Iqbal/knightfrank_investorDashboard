@@ -751,3 +751,10 @@ Entry format:
 - Checks: 573 tests (6 new), lint and build pass. Headless Chrome at 1440x900, 1024x768, 768, 390 and 360: the link from Asia, Europe and the United Kingdom with and without filters, keyboard focus, no sideways scroll, the assistant compact and expanded, and the three back links on the property page, old build against new. Not verified: a real phone, a screen reader, Safari and Firefox.
 - Tools / model: Claude Code, Claude Opus 5.6
 - Approximate time: [fill in]
+
+## 2026-12-31: Loading pulse on property card photos
+- Built: while a card's photo loads (region pages and Favourites), its photo area pulses slowly between ivory and stone, 1.6 seconds a pulse, after a 300ms wait so quick loads never flicker. `FadeInImage` has a new optional `loadingLayer` prop, shown until the photo loads or fails; everything else that uses it is unchanged. With reduced motion the area stays still ivory.
+- Known limits: if the photo arrives in the middle of a pulse, the stone goes back to ivory at once while the photo fades in. Sorting while photos are still loading can restart the pulse on a card that moves; its entrance does not replay.
+- Checks: 579 tests (6 new), lint and build pass. Headless Chrome at 1440 and 390 with held, failed and cached photos, old build against new: the timing, the pulse gone after loading and after a failure, none for cached photos or with reduced motion, no layout shift, no replayed cards on Sort and Show More, and the same HTML on the login, region, property and Compare pages. Not verified: a real phone on a slow connection, a screen reader, Safari and Firefox.
+- Tools / model: Claude Code, Claude Opus 5.6
+- Approximate time: [fill in]

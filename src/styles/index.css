@@ -79,8 +79,9 @@
   --animate-menu-up: rise-in var(--motion-base) var(--motion-ease-enter) backwards;
   --animate-sheet-in: sheet-in var(--motion-slow) var(--motion-ease-enter) backwards;
   --animate-modal-in: rise-in var(--motion-slow) var(--motion-ease-enter) backwards;
-  /* The one loop besides the assistant glow. backwards fill holds the first frame during the delay. */
+  /* The only loops besides the assistant glow. backwards fill holds the first frame during the delay. */
   --animate-sparkle-pulse: sparkle-pulse var(--motion-loop) ease-in-out infinite backwards;
+  --animate-photo-pulse: photo-pulse var(--motion-pulse) ease-in-out var(--motion-pulse-delay) infinite backwards;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -97,6 +98,10 @@
   @keyframes sparkle-pulse {
     0%, 100% { transform: scale(0.45); opacity: 0.35; }
     50% { transform: scale(1.05); opacity: 1; }
+  }
+  @keyframes photo-pulse {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
   }
 }
 

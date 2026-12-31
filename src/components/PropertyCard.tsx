@@ -68,19 +68,24 @@ export function PropertyCard({ property: p, entryIndex, footer }: Props) {
       }}
     >
       {/* A second way to click, not a second link to announce: the name link below is the real one.
-          overflow-hidden keeps the zoom inside the frame; ivory shows while the photo loads. */}
+          overflow-hidden keeps the zoom inside the frame; ivory shows while the photo loads, with a
+          slow stone pulse over it. The pulse rests invisible, so with its animation off (reduced
+          motion) only still ivory is left. The photo is relative so it always paints above the pulse. */}
       <Link
         to={href}
         tabIndex={-1}
         aria-hidden="true"
-        className="block overflow-hidden bg-surface"
+        className="relative block overflow-hidden bg-surface"
       >
         {image ? (
           <FadeInImage
             src={image.src}
             alt={image.alt}
             loading="lazy"
-            className="aspect-[16/10] w-full object-cover group-hover:scale-(--motion-zoom) group-has-focus-visible:scale-(--motion-zoom)"
+            loadingLayer={
+              <div aria-hidden="true" className="absolute inset-0 animate-photo-pulse bg-border opacity-0 motion-reduce:animate-none" />
+            }
+            className="relative aspect-[16/10] w-full object-cover group-hover:scale-(--motion-zoom) group-has-focus-visible:scale-(--motion-zoom)"
           />
         ) : (
           <ImagePlaceholder label="Image Not Available" className="aspect-[16/10] w-full" />

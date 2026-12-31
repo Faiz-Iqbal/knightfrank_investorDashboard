@@ -38,3 +38,30 @@ describe('PropertyCard money', () => {
     expect(html).not.toContain('USD')
   })
 })
+
+// Server rendering never loads the photo, so this markup is the card while its photo is loading.
+describe('PropertyCard photo pulse', () => {
+  const html = render(byId('me-001'))
+  const pulses = html.match(/<div[^>]*animate-photo-pulse[^>]*>/g) ?? []
+
+  it('has one pulse layer, behind the photo and hidden from screen readers', () => {
+    expect(pulses).toHaveLength(1)
+    expect(pulses[0]).toContain('aria-hidden="true"')
+    expect(html.indexOf('animate-photo-pulse')).toBeLessThan(html.indexOf('<img'))
+  })
+
+  it('rests invisible and switches the animation off under reduced motion', () => {
+    expect(pulses[0]).toContain('opacity-0')
+    expect(pulses[0]).toContain('motion-reduce:animate-none')
+  })
+
+  it('shows the name and figures while the photo loads', () => {
+    for (const text of [byId('me-001').name, 'Yield', 'USD 7.76m', 'USD 121.17m', 'sqm']) expect(html).toContain(text)
+  })
+
+  it('has no pulse on a record without a photo', () => {
+    const placeholder = render({ ...byId('me-001'), images: [] })
+    expect(placeholder).toContain('Image Not Available')
+    expect(placeholder).not.toContain('animate-photo-pulse')
+  })
+})

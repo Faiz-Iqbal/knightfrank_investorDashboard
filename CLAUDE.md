@@ -162,8 +162,14 @@ Style rules:
 - Animate only opacity, transform and colour, never layout.
 - Things animate in; closing is instant. Menus slide in from the side they open towards, the filter
   sheet from the right, modals rise in over a fading backdrop (when one modal hands over to another
-  the backdrop stays as it is). The Thinking sparkle is the only looping animation besides the
-  assistant bar glow; it stops under reduced motion (`animation: none`, not a 0ms loop).
+  the backdrop stays as it is). Only three animations loop: the assistant bar glow, the Thinking
+  sparkle and the photo pulse on property cards. All three stop under reduced motion
+  (`animation: none`, not a 0ms loop).
+- The photo pulse: while a card's photo loads (region pages and Favourites only), a stone layer behind
+  it fades in and out over the ivory (`--motion-pulse`), after a short wait (`--motion-pulse-delay`)
+  so quick loads never flicker. `FadeInImage` draws it through its optional `loadingLayer` prop and
+  removes it when the photo loads or fails; the card keeps no loading state of its own. The other
+  places that use `FadeInImage`, and the ivory blocks shown while data loads, stay still.
 - One playful exception: the snowflake button at the right of the greeting bar plays one short
   snowfall (`--motion-snow`, grey flakes, about 5 seconds, never loops). Presses while it is snowing
   are ignored, clicks pass through the flakes, and button and snow are hidden under reduced motion.
